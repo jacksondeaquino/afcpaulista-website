@@ -1,0 +1,881 @@
+{
+  "lang": "PT",
+  "nav": {
+    "inicio": "Início",
+    "clube": "O Clube",
+    "escolinha": "Escolinha",
+    "categorias": "Categorias",
+    "alojamento": "Alojamento",
+    "metodologia": "Metodologia",
+    "patrocinio": "Patrocínio",
+    "cadastro": "Cadastro",
+    "avaliacao_video": "Vídeo",
+    "pagamentos": "Pagamentos",
+    "doacoes": "AFC Coração",
+    "contato": "Contato",
+    "cta": "Seja AFC",
+    "galeria": "Galeria",
+    "reviews": "Depoimentos"
+  },
+  "hero": {
+    "badge": "Futebol Clube Familiar",
+    "title1": "AFC",
+    "title2": "Paulista",
+    "subtitle": "Mais que um clube, uma família. Formamos jogadores para o futuro e homens para a vida, com disciplina, respeito e propósito.",
+    "location": "Bom Jesus dos Perdões, SP",
+    "opening": "Abertura: 22 de Junho 2026",
+    "cta1": "Inscreva-se na Escolinha",
+    "cta2": "Avaliação de Atletas",
+    "scroll": "Role para explorar"
+  },
+  "stats": {
+    "escolinha": "ESCOLINHA SUB 7 AO SUB 14 + BASE SUB 15/17/20",
+    "categorias": "CATEGORIAS SUB 15 / 17 / 20",
+    "atletas": "120 ATLETAS ALOJADOS",
+    "refeicoes": "4 REFEIÇÕES POR DIA",
+    "abertura": "ABERTURA 22 DE JUNHO 2026",
+    "local": "BOM JESUS DOS PERDÕES - SP",
+    "familia": "MAIS QUE UM CLUBE, UMA FAMÍLIA"
+  },
+  "sobre": {
+    "label": "Quem Somos",
+    "title1": "Mais Que Um",
+    "title2": "Clube",
+    "title3": "Uma",
+    "title4": "Família",
+    "description": "O AFC Paulista nasceu de uma grande vontade de fazer diferente no futebol. Estamos mexendo com sonhos de meninos e famílias inteiras que depositam suas pedras preciosas — seus filhos — em nossas mãos. Pais e mães que confiam, que pedem a Deus que seus filhos estejam bem assistidos, com carinho, amor, segurança, alimentação de qualidade, disciplina e futebol de verdade. Aqui eles aprendem a parte tática, física, teórica e tudo que o futebol entrega para a vida. Somos um clube de família para famílias. Um lugar onde cada atleta é tratado como filho, onde a palavra 'abandono' não existe e onde o sonho de jogar futebol é construído com responsabilidade, respeito e muito amor.",
+    "diretoria_title": "A Família AFC Paulista",
+    "diretoria_sub": "Quem cuida do seu filho como se fosse nosso",
+    "pilares": {
+      "disciplina": {
+        "title": "Disciplina",
+        "desc": "Dentro e fora de campo, cultivamos o hábito da disciplina para formar atletas comprometidos."
+      },
+      "respeito": {
+        "title": "Respeito",
+        "desc": "Sempre. Respeito aos companheiros, adversários, árbitros e à história do futebol."
+      },
+      "equipe": {
+        "title": "Trabalho em Equipe",
+        "desc": "Ninguém vence sozinho. Ensinamos a força da união e da colaboração desde cedo."
+      },
+      "desenvolvimento": {
+        "title": "Desenvolvimento",
+        "desc": "Formação técnica, física, tática e psicológica para atletas completos."
+      },
+      "sonhos": {
+        "title": "Sonhos",
+        "desc": "Acreditamos que o esporte pode mudar o futuro de uma criança."
+      },
+      "humana": {
+        "title": "Formação Humana",
+        "desc": "Formamos jogadores para o futuro e homens para a vida, com propósito."
+      }
+    },
+    "missao": {
+      "title": "Nossa Missão",
+      "text": "Acreditamos que o esporte pode mudar o futuro de uma criança! Formamos jogadores para o futuro e homens para a vida, com disciplina, respeito e propósito. Aqui, seu filho aprende, se diverte e cresce no esporte com disciplina, respeito e amor ao futebol!"
+    },
+    "paragraph1": "O AFC Paulista nasceu de uma grande vontade de fazer diferente no futebol. Estamos mexendo com sonhos de meninos e famílias inteiras que depositam suas pedras preciosas — seus filhos — em nossas mãos.",
+    "paragraph2": "Pais e mães que confiam e que pedem a Deus que seus filhos estejam bem assistidos. Com carinho, amor, segurança, alimentação de qualidade, disciplina e futebol de verdade. Aqui eles aprendem a parte tática, física, teórica e tudo que o futebol entrega para a vida.",
+    "paragraph3": "Somos um clube de família para famílias. Um lugar onde cada atleta é tratado como filho, onde a palavra \"abandono\" não existe em nosso vocabulário e onde o sonho de jogar futebol é construído com responsabilidade, respeito e muito amor.",
+    "stat1": "Atletas Alojados",
+    "stat2": "Categorias",
+    "stat3": "Refeições/Dia",
+    "stat4": "Fundado em"
+  },
+  "escolinha": {
+    "label": "Escolinha AFC",
+    "title1": "Do",
+    "title2": "Sub 7",
+    "title3": "ao",
+    "title4": "Sub 14",
+    "subtitle": "O lugar onde talentos se desenvolvem e sonhos se tornam realidade! Para meninos e meninas.",
+    "geral_label": "Público Geral",
+    "geral_price": "219",
+    "geral_period": "/mês",
+    "morador_label": "Moradores de Bom Jesus dos Perdões",
+    "morador_price": "169",
+    "morador_period": "/mês",
+    "morador_note": "*Comprovante de residência necessário",
+    "features": [
+      "Acesso a todos os treinos",
+      "Acompanhamento técnico",
+      "Metodologia de desenvolvimento",
+      "Avaliação de desempenho"
+    ],
+    "morador_features": [
+      "Tudo do plano geral",
+      "Desconto especial de R$50/mês",
+      "Condições facilitadas"
+    ],
+    "not_included": "Não incluído",
+    "uniforme": "Uniforme (obrigatório)",
+    "uniforme_desc": "Kit AFC - R$ 179,00",
+    "campeonatos": "Campeonatos",
+    "campeonatos_desc": "Taxa de inscrição à parte",
+    "kit_title": "Kit AFC - Obrigatório para Todos",
+    "kit_subtitle": "1 Jogo de Uniforme + 1 Garrafa de Água",
+    "kit_geral_label": "Público Geral",
+    "kit_geral_price": "179",
+    "kit_morador_label": "Moradores Bom Jesus dos Perdões",
+    "kit_morador_price": "129",
+    "kit_geral_desc": "Kit AFC completo",
+    "kit_morador_desc": "Com comprovante de residência",
+    "melhor_preco": "Melhor Preço",
+    "beneficios_title": "Aqui, Seu Filho Muito Mais Que Joga Futebol",
+    "beneficios": {
+      "humana": {
+        "title": "Formação Humana",
+        "desc": "Desenvolvimento integral do atleta como ser humano."
+      },
+      "familiar": {
+        "title": "Ambiente Familiar",
+        "desc": "Um lar para os atletas, com acolhimento e carinho."
+      },
+      "acompanhamento": {
+        "title": "Acompanhamento",
+        "desc": "Acompanhamento constante de cada atleta."
+      },
+      "disciplina": {
+        "title": "Disciplina",
+        "desc": "Educação para a vida através do esporte."
+      },
+      "preparacao": {
+        "title": "Preparação Real",
+        "desc": "Metodologia moderna para o futebol de alto nível."
+      },
+      "avaliacoes": {
+        "title": "Avaliações",
+        "desc": "Possibilidade de avaliações periódicas de desempenho."
+      }
+    }
+  },
+  "categorias": {
+    "label": "Categorias de Base",
+    "title1": "Semana de",
+    "title2": "Avaliação",
+    "subtitle": "Mostre seu talento e faça parte do nosso projeto! Convocamos atletas para as categorias de base.",
+    "abertura_label": "Abertura Oficial do Clube",
+    "abertura_data": "22 de Junho",
+    "abertura_ano": "de 2026",
+    "abertura_text": "Venha fazer parte de uma nova história! Venha ser AFC!",
+    "nascidos": "Nascidos em",
+    "anos": "anos",
+    "valor_semanal": "Valor Semanal",
+    "semanal_price": "750",
+    "semanal_period": "por semana de avaliação",
+    "pagar_agora": "Pagar Agora",
+    "morador_label": "Para Atletas de Bom Jesus dos Perdões",
+    "morador_price": "375",
+    "morador_period": "por semana (50% de desconto!)",
+    "morador_note": "*Necessário comprovante de residência",
+    "info1": "1 Semana de Avaliação",
+    "info2": "CT: Bom Jesus dos Perdões",
+    "info3": "Comissão Técnica Experiente"
+  },
+  "alojamento": {
+    "label": "Alojamento & Estrutura",
+    "title1": "Casa dos",
+    "title2": "Atletas",
+    "description": "Estrutura completa para 120 atletas com alojamento, alimentação, acompanhamento e tudo que o jogador precisa para se desenvolver.",
+    "escolha_title1": "Escolha Seu",
+    "escolha_title2": "Pacote",
+    "escolha_subtitle": "Do básico ao premium, o pacote ideal para o desenvolvimento do atleta",
+    "pacotes": {
+      "essencial": {
+        "name": "Essencial",
+        "price": "1.100",
+        "includes": [
+          "Alojamento completo",
+          "4 refeições/dia",
+          "Wi-Fi & Estudos",
+          "Ambiente familiar"
+        ],
+        "extras": [
+          "Academia",
+          "Acompanhamento nutricional",
+          "Natação",
+          "Condicionamento caixa de areia",
+          "Preparador físico privado",
+          "Aulas de futebol privadas"
+        ]
+      },
+      "performance": {
+        "name": "Performance",
+        "price": "1.250",
+        "includes": [
+          "Tudo do Essencial",
+          "Academia completa",
+          "Acompanhamento nutricional",
+          "Acompanhamento médico"
+        ],
+        "extras": [
+          "Natação",
+          "Condicionamento caixa de areia",
+          "Preparador físico privado",
+          "Aulas de futebol privadas"
+        ]
+      },
+      "elite": {
+        "name": "Elite",
+        "price": "1.500",
+        "includes": [
+          "Tudo do Performance",
+          "Natação inclusa",
+          "Condicionamento caixa de areia",
+          "Preparador físico privado (2x/semana)"
+        ],
+        "extras": [
+          "Aulas de futebol privadas"
+        ]
+      },
+      "premium": {
+        "name": "Premium",
+        "price": "1.800",
+        "includes": [
+          "Tudo do Elite",
+          "Aulas de futebol privadas",
+          "Preparador físico privado (ilimitado)",
+          "Psicologia esportiva",
+          "Fisioterapia preventiva"
+        ],
+        "extras": []
+      }
+    },
+    "recomendado": "Recomendado",
+    "incluido": "Incluído",
+    "nao_incluido": "Não incluso",
+    "completo": "Pacote completo - sem limitações",
+    "mes": "/mês",
+    "comodidades": {
+      "alojamento": {
+        "title": "Alojamento para 120",
+        "desc": "Capacidade para 120 atletas com conforto e segurança."
+      },
+      "refeicoes": {
+        "title": "4 Refeições/Dia",
+        "desc": "Café da manhã, almoço, lanche pré-treino e jantar completos."
+      },
+      "wifi": {
+        "title": "Wi-Fi & Estudos",
+        "desc": "Internet de qualidade e espaço para estudos."
+      },
+      "familiar": {
+        "title": "Ambiente Familiar",
+        "desc": "Um lar acolhedor onde cada atleta se sente em família."
+      }
+    },
+    "cardapio_title1": "Cardápio Semanal do",
+    "cardapio_title2": "Jogador",
+    "cardapio_subtitle": "4 refeições por dia para mais desempenho, recuperação muscular e energia!",
+    "cardapio_header": {
+      "dia": "Dia",
+      "cafe": "Café da Manhã",
+      "almoco": "Almoço",
+      "lanche": "Lanche (Pré-Treino)",
+      "jantar": "Jantar"
+    },
+    "cardapio_disclaimer": "*Cardápio pode sofrer alterações semanais. Cardápio completo disponível na secretaria."
+  },
+  "metodologia": {
+    "label": "Metodologia",
+    "title1": "Jogos",
+    "title2": "Reduzidos",
+    "subtitle": "Para o desenvolvimento do futebol de base. Nossa metodologia moderna utiliza jogos reduzidos (SSG) como ferramenta principal de formação.",
+    "beneficios": {
+      "title": "Benefícios dos Jogos Reduzidos",
+      "list": [
+        "Melhora capacidade aeróbia",
+        "Desenvolve tomada de decisão",
+        "Integra físico + técnico + tático",
+        "Aumenta ações técnicas",
+        "Estimula comportamento coletivo"
+      ],
+      "note": "SSG ≈ HIIT para capacidade aeróbia"
+    },
+    "limitacoes": {
+      "title": "Limitações Importantes",
+      "list": [
+        "Baixa exposição a velocidade máxima",
+        "Pouco estímulo de sprint longo",
+        "Não substitui treino de força/potência",
+        "Pode aumentar fadiga mecânica",
+        "Não replica totalmente o jogo formal"
+      ],
+      "note": "SSG não é solução única!"
+    },
+    "manipulacao": {
+      "title": "Manipulação das Restrições",
+      "items": {
+        "campo": {
+          "title": "Campo Maior",
+          "desc": "Alta velocidade e demandas locomotoras"
+        },
+        "jogadores": {
+          "title": "Menos Jogadores",
+          "desc": "Intensidade e ações técnicas"
+        },
+        "toques": {
+          "title": "Limite de Toques",
+          "desc": "Velocidade de decisão e circulação"
+        },
+        "superioridade": {
+          "title": "Superioridade Numérica",
+          "desc": "Sucesso de passes e manutenção da posse"
+        }
+      }
+    },
+    "monitoramento": {
+      "title": "Monitoramento é Essencial",
+      "items": {
+        "aceleracoes": {
+          "label": "Acelerações",
+          "value": "++"
+        },
+        "desaceleracoes": {
+          "label": "Desacelerações",
+          "value": "++"
+        },
+        "distancia": {
+          "label": "Distância",
+          "value": "++"
+        },
+        "carga": {
+          "label": "Carga Interna",
+          "value": "164 bpm"
+        },
+        "tatico": {
+          "label": "Comportamento Tático",
+          "value": "Análise"
+        }
+      }
+    },
+    "conclusao": {
+      "title": "Conclusão",
+      "text": "Jogos reduzidos devem fazer parte de um programa multifatorial. SSG são fundamentais, mas não substituem treinos específicos de alto rendimento. Complementar com sprint training, força, potência e exposição a alta velocidade."
+    }
+  },
+  "patrocinio": {
+    "label": "Seja um Patrocinador",
+    "title1": "Cotas de",
+    "title2": "Patrocínio",
+    "subtitle": "Sua empresa pode fazer parte dessa transformação! Juntos, podemos mudar a história de uma criança. Investir no esporte é investir no futuro.",
+    "custo": {
+      "label": "Custo mensal do projeto AFC Paulista",
+      "valor": "R$ 75.000",
+      "sub": "por mês (excluindo alimentação)",
+      "note": "Cada recurso é investido no futuro dos nossos atletas!"
+    },
+    "cta_pagamento": "Quero Ser Patrocinador",
+    "cta_sub": "Clique e fale conosco pelo WhatsApp para assinar sua cota",
+    "whatsapp_msg": "Olá! Tenho interesse em ser patrocinador do AFC Paulista. Gostaria de saber mais sobre as cotas de patrocínio.",
+    "cotas": {
+      "diamante": {
+        "name": "Diamante Master",
+        "price": "R$ 10K - 20K",
+        "features": [
+          "Logo em destaque (todas as camisas)",
+          "Destaque total na mídia",
+          "Presença em todos os eventos",
+          "Divulgação oficial exclusiva"
+        ]
+      },
+      "ouro": {
+        "name": "Ouro",
+        "price": "R$ 6K - 8K",
+        "features": [
+          "Logo em destaque (manga)",
+          "Presença nas redes sociais",
+          "Divulgação nos torneios e jogos",
+          "Eventos oficiais"
+        ]
+      },
+      "prata": {
+        "name": "Prata",
+        "price": "R$ 4K - 5K",
+        "features": [
+          "Logo na camisa (inferior)",
+          "Divulgação nas redes sociais",
+          "Banners nos torneios e jogos",
+          "Mídias oficiais"
+        ]
+      },
+      "bronze": {
+        "name": "Bronze",
+        "price": "R$ 2,5K",
+        "features": [
+          "Logo na parte inferior da camisa",
+          "Divulgação nas redes sociais",
+          "Menção em eventos"
+        ]
+      },
+      "lata": {
+        "name": "Lata",
+        "price": "R$ 1K",
+        "features": [
+          "Logo na lista de apoiadores",
+          "Menção nas redes sociais"
+        ]
+      }
+    },
+    "premium": "Premium",
+    "beneficios_title": "Benefícios para Sua",
+    "beneficios_title2": "Empresa",
+    "beneficios": [
+      {
+        "title": "Visibilidade da Marca",
+        "desc": "Em redes sociais, uniformes, banners e eventos"
+      },
+      {
+        "title": "Associação com a Causa Nobre",
+        "desc": "Sua marca será vista como apoiadora do esporte social"
+      },
+      {
+        "title": "Conexão com a Comunidade",
+        "desc": "Confiança das famílias e aproximação com quem ama"
+      },
+      {
+        "title": "Fortalecimento da Marca",
+        "desc": "Sua empresa ganha credibilidade e respeito"
+      }
+    ]
+  },
+  "avaliacao_video": {
+    "label": "Avaliação por Vídeo",
+    "badge": "NOVO - Para quem mora longe",
+    "title1": "Mostre Seu",
+    "title2": "Talent",
+    "title3": "o",
+    "subtitle": "Não pode vir à avaliação presencial? Sem problema! Grave seu vídeo e envie para nossa comissão técnica analisar. Seja mensalista AFC sem sair de casa!",
+    "cta_enviar": "Enviar Meu Vídeo",
+    "cta_como": "Como Funciona",
+    "scroll": "Role para ver mais",
+    "como_titulo": "Como Funciona",
+    "como_sub": "3 passos simples para ser avaliado",
+    "passos": [
+      {
+        "num": "01",
+        "title": "Grave Seu Vídeo",
+        "desc": "Use seu celular para gravar os exercícios que pedimos abaixo. Máximo 5 minutos."
+      },
+      {
+        "num": "02",
+        "title": "Preencha o Formulário",
+        "desc": "Envie seus dados, categoria desejada e o link ou arquivo do vídeo."
+      },
+      {
+        "num": "03",
+        "title": "Aguarde a Análise",
+        "desc": "Nossa comissão técnica avalia em até 7 dias úteis e entra em contato com o resultado!"
+      }
+    ],
+    "oque_gravar": "O Que Gravar no Vídeo",
+    "oque_sub": "Mostre suas habilidades em até 5 minutos",
+    "drills": [
+      {
+        "icon": "⚽",
+        "title": "Dribles em Cone",
+        "desc": "Grave driblando entre 5 cones (ou garrafas) em linha reta, ida e volta."
+      },
+      {
+        "icon": "🎯",
+        "title": "Chute ao Gol",
+        "desc": "5 chutes de dentro da área e 3 de fora. Mostre precisão e potência."
+      },
+      {
+        "icon": "🏃",
+        "title": "Sprint 30m",
+        "desc": "Corra 30 metros em linha reta. Filmagem de lado ou de frente."
+      },
+      {
+        "icon": "🦶",
+        "title": "Domínio de Bola",
+        "desc": "10 domínios de bola vinda de diferentes alturas (chute alto, rasteiro, lateral)."
+      },
+      {
+        "icon": "🤝",
+        "title": "Passe Curto e Longo",
+        "desc": "5 passes curtos (5m) e 5 passes longos (15m+). Mostre precisão."
+      },
+      {
+        "icon": "💪",
+        "title": "Físico e Agilidade",
+        "desc": "Polichinelo 20x, agachamento 10x, corrida com mudança de direção."
+      }
+    ],
+    "dicas_titulo": "Dicas para um Vídeo Top",
+    "dicas": [
+      "Grave em campo de grama ou grama sintética",
+      "Use bola oficial de futebol (n° 4 ou 5)",
+      "Filmagem horizontal (deitado), não vertical",
+      "Boa iluminação - de dia, ao ar livre",
+      "Peça a alguém para filmar ou use um tripé",
+      "Use camisa escura para destacar do fundo",
+      "Máximo 5 minutos, editado ou um take só",
+      "Fale seu nome completo e idade no início"
+    ],
+    "form_titulo": "Envie Seu Vídeo de Avaliação",
+    "form_sub": "Nossa comissão técnica analisará seu desempenho e retornará em até 7 dias úteis",
+    "nome": "Nome Completo do Atleta",
+    "nome_ph": "Seu nome completo",
+    "data_nasc": "Data de Nascimento",
+    "cidade": "Cidade / Estado",
+    "cidade_ph": "Ex: São Paulo / SP",
+    "categoria": "Categoria Desejada",
+    "cat_sel": "Selecione",
+    "posicao": "Sua Posição",
+    "pos_sel": "Sua posição",
+    "posicoes": [
+      "Goleiro",
+      "Zagueiro",
+      "Lateral",
+      "Volante",
+      "Meio-Campo",
+      "Ponta",
+      "Atacante",
+      "A definir"
+    ],
+    "video_opcao": "Como quer enviar o vídeo?",
+    "video_link": "Link do vídeo (YouTube, Drive, etc.)",
+    "video_link_ph": "Cole o link aqui",
+    "video_upload": "Ou faça upload do arquivo",
+    "video_obs": "Vídeos aceitos: MP4, MOV, AVI. Máx: 100MB. Se for maior, use o link.",
+    "experiencia": "Experiência em Clubes",
+    "experiencia_ph": "Clubes anteriores, tempo de prática",
+    "mensagem": "Por que quer fazer parte do AFC Paulista?",
+    "mensagem_ph": "Conte-nos sobre seus sonhos e objetivos...",
+    "whatsapp_aviso": "Você também pode enviar direto pelo WhatsApp:",
+    "submit": "Enviar Vídeo de Avaliação",
+    "sucesso_titulo": "Vídeo Enviado com Sucesso!",
+    "sucesso_text": "Nossa comissão técnica recebeu seu vídeo e vai analisar com muita atenção. Em até 7 dias úteis entraremos em contato com o resultado da sua avaliação. Boa sorte!",
+    "sucesso_whats": "Enviar mais pelo WhatsApp",
+    "sucesso_novo": "Enviar outro vídeo"
+  },
+  "cadastro": {
+    "label": "Cadastro de Atletas",
+    "title1": "Inscreva-se no",
+    "title2": "AFC Paulista",
+    "subtitle": "Preencha o formulário abaixo para iniciar sua jornada no clube. Vamos analisar seu perfil e retornar em até 48h.",
+    "step1": "Escolha o Tipo de Cadastro",
+    "tipo_escolinha": "Escolinha",
+    "tipo_escolinha_sub": "Sub 7 ao Sub 14",
+    "tipo_escolinha_kit": "+ Kit obrigatório R$ 179 (R$ 129 BJ)",
+    "tipo_escolinha_preco": "A partir de R$ 169/mês",
+    "tipo_categoria": "Categorias de Base",
+    "tipo_categoria_sub": "Sub 15 / Sub 17 / Sub 20",
+    "tipo_categoria_preco_sem": "Semanal: R$ 750 (R$ 375 moradores)",
+    "tipo_categoria_preco": "A partir de R$ 375/semana",
+    "tipo_alojamento": "Alojamento",
+    "tipo_alojamento_sub": "4 pacotes disponíveis",
+    "tipo_alojamento_range": "De R$ 1.100 até R$ 1.800/mês",
+    "tipo_alojamento_preco": "A partir de R$ 1.100/mês",
+    "form_tipo_badge": {
+      "escolinha": "Escolinha - Sub 7 ao Sub 14",
+      "categoria": "Categorias de Base - Sub 15/17/20",
+      "alojamento": "Alojamento"
+    },
+    "dados_atleta": "Dados do Atleta",
+    "nome_atleta": "Nome Completo",
+    "nome_atleta_ph": "Nome do atleta",
+    "data_nasc": "Data de Nascimento",
+    "dados_resp": "Dados do Responsável",
+    "nome_resp": "Nome do Responsável",
+    "nome_resp_ph": "Nome completo",
+    "telefone": "Telefone/WhatsApp",
+    "telefone_ph": "(11) 99999-9999",
+    "email": "E-mail",
+    "email_ph": "email@exemplo.com",
+    "cidade": "Cidade",
+    "cidade_ph": "Bom Jesus dos Perdões",
+    "endereco": "Endereço Completo",
+    "endereco_ph": "Rua, número, bairro",
+    "dados_futebol": "Dados do Futebol",
+    "categoria": "Categoria Desejada",
+    "categoria_sel": "Selecione",
+    "posicao": "Posição",
+    "posicao_sel": "Selecione",
+    "plano": "Plano",
+    "plano_sel": "Selecione o plano",
+    "experiencia": "Experiência Prévia",
+    "experiencia_ph": "Clubes anteriores, tempo de prática",
+    "observacoes": "Observações",
+    "observacoes_ph": "Informações adicionais, necessidades especiais, etc.",
+    "posicoes": [
+      "Goleiro",
+      "Zagueiro",
+      "Lateral",
+      "Volante",
+      "Meio-Campo",
+      "Ponta",
+      "Atacante",
+      "A definir"
+    ],
+    "planos_escolinha": [
+      {
+        "label": "Público Geral - R$ 219,00/mês + Kit R$ 179,00",
+        "value": "escolinha-geral"
+      },
+      {
+        "label": "Moradores BJ Perdões - R$ 169,00/mês + Kit R$ 129,00",
+        "value": "escolinha-morador"
+      }
+    ],
+    "planos_categoria": [
+      {
+        "label": "Público Geral - R$ 750,00/semana",
+        "value": "categoria-geral"
+      },
+      {
+        "label": "Moradores BJ Perdões - R$ 375,00/semana",
+        "value": "categoria-morador"
+      }
+    ],
+    "planos_alojamento": [
+      {
+        "label": "Essencial - R$ 1.100,00/mês",
+        "value": "alojamento-essencial"
+      },
+      {
+        "label": "Performance - R$ 1.250,00/mês",
+        "value": "alojamento-performance"
+      },
+      {
+        "label": "Elite - R$ 1.500,00/mês",
+        "value": "alojamento-elite"
+      },
+      {
+        "label": "Premium - R$ 1.800,00/mês",
+        "value": "alojamento-premium"
+      }
+    ],
+    "submit": "Enviar Cadastro",
+    "cancelar": "Cancelar",
+    "obrigatorio": "* Campos obrigatórios. Ao enviar, você concorda com os termos do clube.",
+    "sucesso": {
+      "title": "Cadastro Recebido!",
+      "text": "Obrigado pelo interesse no AFC Paulista! Nossa equipe entrará em contato em até 48 horas para dar continuidade ao processo.",
+      "whatsapp": "WhatsApp: (11) 94740-8876",
+      "pagar": "Pagar pelo WhatsApp",
+      "novo": "Novo Cadastro"
+    }
+  },
+  "contato": {
+    "label": "Fale Conosco",
+    "title1": "Entre em",
+    "title2": "Contato",
+    "subtitle": "Faça parte da família AFC! Vagas limitadas, condições especiais de lançamento.",
+    "contato_principal": "Contato Principal",
+    "whatsapp": "WhatsApp",
+    "email_label": "E-mail",
+    "endereco": "Endereço",
+    "gps": "GPS",
+    "clique_gps": "clique para GPS",
+    "cep": "CEP: 12956-275",
+    "redes": "Redes Sociais",
+    "diretoria": "Diretoria",
+    "presidente": "Presidente",
+    "vice": "Vice-Presidente",
+    "diretor": "Diretor",
+    "diretor_int": "Diretor Internacional",
+    "cbf_agent": "CBF Agent",
+    "registro": "Registro CBF",
+    "footer_endereco": "Estrada Municipal Bento Rodrigues Dos Santos, 193 - Bom Jesus Dos Perdões, SP",
+    "form_titulo": "Envie uma mensagem",
+    "form_sucesso": "Mensagem enviada! Redirecionando para o WhatsApp...",
+    "form_nome": "Seu nome",
+    "form_email": "Seu e-mail",
+    "form_assunto": "Assunto",
+    "form_mensagem": "Sua mensagem",
+    "form_botao": "Enviar pelo WhatsApp"
+  },
+  "pagamentos": {
+    "label": "Pagamentos",
+    "title1": "Pague pelo",
+    "title2": "WhatsApp",
+    "subtitle": "É simples! Escolha seu plano, clique no botão e você será redirecionado para o WhatsApp do clube com a mensagem de pagamento já preenchida. Nossa equipe confirmará e enviará as instruções.",
+    "como_titulo": "Como Pagar",
+    "passo1_tit": "Escolha seu Plano",
+    "passo1_desc": "Selecione o plano ideal para você nas opções abaixo.",
+    "passo2_tit": "Clique no Botão Verde",
+    "passo2_desc": "Você será direcionado ao WhatsApp com a mensagem pronta.",
+    "passo3_tit": "Confirme com a Equipe",
+    "passo3_desc": "Nossa equipe responde e envia os dados para pagamento.",
+    "escolinha_tit": "Escolinha",
+    "escolinha_sub": "Sub 7 ao Sub 14",
+    "escolinha_geral": "Público Geral",
+    "escolinha_geral_valor": "R$ 219,00/mês",
+    "escolinha_morador": "Moradores BJ Perdões",
+    "escolinha_morador_valor": "R$ 169,00/mês",
+    "escolinha_kit": "+ Kit AFC R$ 179 (R$ 129 BJ)",
+    "categorias_tit": "Avaliação Semanal",
+    "categorias_sub": "Sub 15 / Sub 17 / Sub 20",
+    "cat_geral": "Público Geral",
+    "cat_geral_valor": "R$ 750,00/semana",
+    "cat_morador": "Moradores BJ Perdões",
+    "cat_morador_valor": "R$ 375,00/semana",
+    "alojamento_tit": "Alojamento",
+    "alojamento_sub": "Mensalidade dos Alojados",
+    "aloj_essencial": "Essencial",
+    "aloj_essencial_valor": "R$ 1.100,00/mês",
+    "aloj_performance": "Performance",
+    "aloj_performance_valor": "R$ 1.250,00/mês",
+    "aloj_elite": "Elite",
+    "aloj_elite_valor": "R$ 1.500,00/mês",
+    "aloj_premium": "Premium",
+    "aloj_premium_valor": "R$ 1.800,00/mês",
+    "kit_tit": "Kit AFC (Obrigatório)",
+    "kit_geral_valor": "R$ 179,00",
+    "kit_morador_valor": "R$ 129,00",
+    "pagar": "Pagar pelo WhatsApp",
+    "duvidas": "Dúvidas? Fale direto com a gente:",
+    "aviso": "Todos os pagamentos são processados via WhatsApp. Nossa equipe envia comprovante e confirma sua inscrição em até 24h."
+  },
+  "doacoes": {
+    "label": "Doações",
+    "badge": "AFC Coração",
+    "title1": "AFC",
+    "title2": "Coração",
+    "subtitle": "Nosso clube vive da generosidade de quem acredita no poder do futebol para transformar vidas. Cada doação, por menor que seja, ajuda a manter nossos 120 atletas treinando, alimentados e com um futuro no esporte.",
+    "cta_doar": "Quero Doar Agora",
+    "como_titulo": "Como Você Pode Ajudar",
+    "dinheiro_tit": "Doação em Dinheiro",
+    "dinheiro_sub": "Pacotes mensais a partir de R$ 50",
+    "materiais_tit": "Materiais Esportivos",
+    "materiais_sub": "Bolas, uniformes, chuteiras, cones",
+    "comida_tit": "Doação de Alimentos",
+    "comida_sub": "Refeições, lanches, suplementos",
+    "transporte_tit": "Transporte & Combustível",
+    "transporte_sub": "Gasolina, ônibus, vans para jogos",
+    "pacotes_mensais": "Pacotes Mensais de Doação",
+    "pacotes_sub": "Escolha o valor que cabe no seu bolso. Toda doação é direcionada 100% para os atletas.",
+    "pacote_bronze": "Bronze",
+    "pacote_bronze_valor": "R$ 50",
+    "pacote_bronze_desc": "Ajuda com lanches dos atletas por 1 semana",
+    "pacote_prata": "Prata",
+    "pacote_prata_valor": "R$ 100",
+    "pacote_prata_desc": "Contribui com refeições de 1 atleta por 1 semana",
+    "pacote_ouro": "Ouro",
+    "pacote_ouro_valor": "R$ 250",
+    "pacote_ouro_desc": "Cobre alimentação e transporte de 1 atleta/mês",
+    "pacote_diamante": "Diamante",
+    "pacote_diamante_valor": "R$ 500",
+    "pacote_diamante_desc": "Mantém 1 atleta completo por 1 mês inteiro",
+    "pacote_heroi": "Herói AFC",
+    "pacote_heroi_valor": "R$ 1.000",
+    "pacote_heroi_desc": "Patrocina 2 atletas completos por 1 mês",
+    "doar_agora": "Doar pelo WhatsApp",
+    "mensal": "/mês",
+    "impacto_titulo": "Seu Impacto",
+    "impacto_sub": "Veja o que sua doação proporciona",
+    "impactos": [
+      {
+        "valor": "R$ 50",
+        "desc": "Lanches para 10 atletas por 1 dia"
+      },
+      {
+        "valor": "R$ 100",
+        "desc": "Refeição completa para 5 atletas"
+      },
+      {
+        "valor": "R$ 250",
+        "desc": "Alimentação + transporte de 1 atleta/mês"
+      },
+      {
+        "valor": "R$ 500",
+        "desc": "Manutenção completa de 1 atleta/mês"
+      },
+      {
+        "valor": "R$ 1.000",
+        "desc": "Patrocínio de 2 atletas por 1 mês"
+      }
+    ],
+    "materiais_list": {
+      "titulo": "Materiais que Precisamos",
+      "itens": [
+        "Bolas de futebol (n° 4 e 5)",
+        "Chuteiras (todos os tamanhos)",
+        "Cones e coordenadores",
+        "Uniformes e meiões",
+        "Caneleiras",
+        "Redes de gol",
+        "Equipamentos de ginástica",
+        "Materiais de fisioterapia"
+      ]
+    },
+    "entrega_tit": "Como Entregar",
+    "entrega_desc": "Você pode entregar diretamente no CT ou enviar pelo correio. Entre em contato pelo WhatsApp para combinar:",
+    "whatsapp_btn": "Falar no WhatsApp",
+    "transparencia": "Transparência: 100% da sua doação vai diretamente para os atletas. Nenhum valor é desviado para despesas administrativas."
+  },
+  "footer": {
+    "privacidade": "Política de Privacidade"
+  },
+  "galeria": {
+    "label": "Nossa Galeria",
+    "title1": "Galeria de",
+    "title2": "Fotos",
+    "subtitle": "Conheça a estrutura do AFC Paulista, acompanhe nossa reforma e sinta a energia do nosso clube familiar.",
+    "filter": {
+      "all": "Todas",
+      "structure": "Estrutura",
+      "reform": "Reforma",
+      "identity": "Identidade",
+      "board": "Diretoria"
+    },
+    "photos": {
+      "logo_oficial": "Logo Oficial AFC Paulista",
+      "logo_parede": "Logo na parede do clube",
+      "bola": "Bola oficial Penalty",
+      "varanda": "Varanda do clube",
+      "piscina": "Piscina",
+      "cozinha": "Cozinha industrial",
+      "salao": "Salão de festas",
+      "area_externa": "Área externa com jardim",
+      "banco": "Banco de ferro restaurado",
+      "quarto_reforma": "Quarto em reforma",
+      "reforma_banheiro": "Reforma do banheiro",
+      "paredes": "Preparação das paredes",
+      "quarto_tinta": "Pintura dos quartos",
+      "reforma_externa": "Limpeza e reforma externa",
+      "fundacao": "Fundação e estrutura",
+      "terreno": "Preparação do terreno",
+      "cacamba": "Limpeza do terreno",
+      "area_verde": "Área verde do clube",
+      "diretoria_4": "Diretoria AFC Paulista",
+      "diretoria_3": "Família AFC Paulista"
+    },
+    "photos_count": "fotos"
+  },
+  "patrocinadores": {
+    "label": "Patrocinadores"
+  },
+  "reviews": {
+    "label": "O que dizem sobre nós",
+    "title1": "Depoimentos",
+    "title2": "de Famílias",
+    "subtitle": "Pais e responsáveis que confiam o futuro de seus filhos ao AFC Paulista. Leia o que eles têm a dizer.",
+    "cta_text": "Quer deixar seu depoimento? Fale conosco pelo WhatsApp!",
+    "cta_button": "Enviar Depoimento"
+  },
+  "privacidade": {
+    "label": "LGPD",
+    "title1": "Política de",
+    "title2": "Privacidade",
+    "subtitle": "Compromisso do AFC Paulista com a proteção dos dados pessoais de atletas, familiares e responsáveis, em conformidade com a Lei Geral de Proteção de Dados (LGPD).",
+    "atualizado": "Última atualização: 01 de Junho de 2026",
+    "coleta_titulo": "1. Coleta de Dados",
+    "coleta_texto": "Coletamos dados pessoais fornecidos voluntariamente pelos pais ou responsáveis no momento da inscrição do atleta, incluindo: nome completo, data de nascimento, documento de identidade, endereço, telefone de contato, e-mail do responsável legal, informações médicas relevantes e autorização de imagem.",
+    "uso_titulo": "2. Uso das Informações",
+    "uso_texto": "Os dados são utilizados exclusivamente para fins de cadastro escolar, organização de treinos e competições, comunicação com responsáveis, segurança do atleta e cumprimento de obrigações legais. Não vendemos, alugamos ou compartilhamos dados com terceiros para fins comerciais.",
+    "menores_titulo": "3. Proteção de Menores",
+    "menores_texto": "Todos os atletas do AFC Paulista são menores de idade. A coleta de dados só é realizada com consentimento expresso dos pais ou responsáveis legais. Imagens e vídeos dos atletas só são utilizados para fins institucionais do clube com autorização prévia por escrito.",
+    "seguranca_titulo": "4. Segurança dos Dados",
+    "seguranca_texto": "Adotamos medidas técnicas e administrativas para proteger os dados pessoais contra acesso não autorizado, alteração, divulgação ou destruição. Os dados são armazenados em ambiente seguro e com acesso restrito à diretoria autorizada.",
+    "direitos_titulo": "5. Direitos dos Titulares",
+    "direitos_texto": "Os pais ou responsáveis podem solicitar a qualquer momento: acesso aos dados cadastrados, correção de informações incorretas, exclusão de dados pessoais, revogação do consentimento de uso de imagem e portabilidade dos dados. Para exercer esses direitos, entre em contato pelo WhatsApp (11) 94740-8876.",
+    "contato_titulo": "6. Contato do DPO",
+    "contato_texto": "O Encarregado de Proteção de Dados (DPO) do AFC Paulista pode ser contactado pelo e-mail contato@afcpaulista.com.br ou pelo WhatsApp (11) 94740-8876. Dúvidas sobre esta política serão respondidas em até 10 dias úteis.",
+    "concordancia": "Ao utilizar os serviços do AFC Paulista e cadastrar um atleta menor de idade, o responsável legal declara estar ciente e de acordo com os termos desta Política de Privacidade e Proteção de Dados."
+  }
+}
