@@ -2,7 +2,16 @@ import { useState, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { X, ChevronLeft, ChevronRight, Grid3X3, Building2, Wrench, Users, Award } from 'lucide-react'
+import {
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Grid3X3,
+  Building2,
+  Wrench,
+  Users,
+  Award,
+} from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -27,45 +36,127 @@ export default function Galeria() {
   ]
 
   const photos: Photo[] = [
-    { src: '/images/galeria/logo-oficial.jpg', title: t('galeria.photos.logo_oficial'), category: 'identity' },
-    { src: '/images/galeria/logo-parede.jpg', title: t('galeria.photos.logo_parede'), category: 'identity' },
+    {
+      src: '/images/galeria/logo-oficial.jpg',
+      title: t('galeria.photos.logo_oficial'),
+      category: 'identity',
+    },
+    {
+      src: '/images/galeria/logo-parede.jpg',
+      title: t('galeria.photos.logo_parede'),
+      category: 'identity',
+    },
     { src: '/images/galeria/bola.jpg', title: t('galeria.photos.bola'), category: 'identity' },
-    { src: '/images/galeria/varanda.jpg', title: t('galeria.photos.varanda'), category: 'structure' },
-    { src: '/images/galeria/piscina.jpg', title: t('galeria.photos.piscina'), category: 'structure' },
-    { src: '/images/galeria/cozinha.jpg', title: t('galeria.photos.cozinha'), category: 'structure' },
+    {
+      src: '/images/galeria/varanda.jpg',
+      title: t('galeria.photos.varanda'),
+      category: 'structure',
+    },
+    {
+      src: '/images/galeria/piscina.jpg',
+      title: t('galeria.photos.piscina'),
+      category: 'structure',
+    },
+    {
+      src: '/images/galeria/cozinha.jpg',
+      title: t('galeria.photos.cozinha'),
+      category: 'structure',
+    },
     { src: '/images/galeria/salao.jpg', title: t('galeria.photos.salao'), category: 'structure' },
-    { src: '/images/galeria/area-externa.jpg', title: t('galeria.photos.area_externa'), category: 'structure' },
+    {
+      src: '/images/galeria/area-externa.jpg',
+      title: t('galeria.photos.area_externa'),
+      category: 'structure',
+    },
     { src: '/images/galeria/banco.jpg', title: t('galeria.photos.banco'), category: 'structure' },
-    { src: '/images/galeria/quarto-reforma.jpg', title: t('galeria.photos.quarto_reforma'), category: 'reform' },
-    { src: '/images/galeria/reforma-banheiro.jpg', title: t('galeria.photos.reforma_banheiro'), category: 'reform' },
+    {
+      src: '/images/galeria/quarto-reforma.jpg',
+      title: t('galeria.photos.quarto_reforma'),
+      category: 'reform',
+    },
+    {
+      src: '/images/galeria/reforma-banheiro.jpg',
+      title: t('galeria.photos.reforma_banheiro'),
+      category: 'reform',
+    },
     { src: '/images/galeria/paredes.jpg', title: t('galeria.photos.paredes'), category: 'reform' },
-    { src: '/images/galeria/quarto-tinta.jpg', title: t('galeria.photos.quarto_tinta'), category: 'reform' },
-    { src: '/images/galeria/reforma-externa.jpg', title: t('galeria.photos.reforma_externa'), category: 'reform' },
-    { src: '/images/galeria/fundacao.jpg', title: t('galeria.photos.fundacao'), category: 'reform' },
+    {
+      src: '/images/galeria/quarto-tinta.jpg',
+      title: t('galeria.photos.quarto_tinta'),
+      category: 'reform',
+    },
+    {
+      src: '/images/galeria/reforma-externa.jpg',
+      title: t('galeria.photos.reforma_externa'),
+      category: 'reform',
+    },
+    {
+      src: '/images/galeria/fundacao.jpg',
+      title: t('galeria.photos.fundacao'),
+      category: 'reform',
+    },
     { src: '/images/galeria/terreno.jpg', title: t('galeria.photos.terreno'), category: 'reform' },
     { src: '/images/galeria/cacamba.jpg', title: t('galeria.photos.cacamba'), category: 'reform' },
-    { src: '/images/galeria/area-verde.jpg', title: t('galeria.photos.area_verde'), category: 'reform' },
-    { src: '/images/galeria/diretoria-4.jpg', title: t('galeria.photos.diretoria_4'), category: 'board' },
-    { src: '/images/galeria/diretoria-3.jpg', title: t('galeria.photos.diretoria_3'), category: 'board' },
+    {
+      src: '/images/galeria/area-verde.jpg',
+      title: t('galeria.photos.area_verde'),
+      category: 'reform',
+    },
+    {
+      src: '/images/galeria/diretoria-4.jpg',
+      title: t('galeria.photos.diretoria_4'),
+      category: 'board',
+    },
+    {
+      src: '/images/galeria/diretoria-3.jpg',
+      title: t('galeria.photos.diretoria_3'),
+      category: 'board',
+    },
   ]
 
-  const filteredPhotos = filter === 'all' ? photos : photos.filter(p => p.category === filter)
+  const filteredPhotos = filter === 'all' ? photos : photos.filter((p) => p.category === filter)
 
   useEffect(() => {
     if (!sectionRef.current) return
-    const ctx = gsap.context(() => {
-      gsap.fromTo('.gal-card', { opacity: 0, scale: 0.9 }, {
-        opacity: 1, scale: 1, duration: 0.5, stagger: 0.05, ease: 'power3.out',
-        scrollTrigger: { trigger: '.gal-grid', start: 'top 90%' }
+    const showAll = () => {
+      sectionRef.current?.querySelectorAll<HTMLElement>('.gal-card').forEach((el) => {
+        el.style.opacity = '1'
+        el.style.transform = 'none'
       })
-    }, sectionRef)
-    return () => ctx.revert()
+    }
+    let ctx: gsap.Context | null = null
+    try {
+      ctx = gsap.context(() => {
+        gsap.fromTo(
+          '.gal-card',
+          { opacity: 0, scale: 0.9 },
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.5,
+            stagger: 0.05,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: '.gal-grid', start: 'top 95%', once: true },
+          }
+        )
+      }, sectionRef)
+    } catch {
+      showAll()
+    }
+    return () => {
+      ctx?.revert()
+      showAll()
+    }
   }, [filter])
 
   const openLightbox = (index: number) => setLightbox(index)
   const closeLightbox = () => setLightbox(null)
-  const prevPhoto = () => setLightbox(prev => prev !== null ? (prev - 1 + filteredPhotos.length) % filteredPhotos.length : null)
-  const nextPhoto = () => setLightbox(prev => prev !== null ? (prev + 1) % filteredPhotos.length : null)
+  const prevPhoto = () =>
+    setLightbox((prev) =>
+      prev !== null ? (prev - 1 + filteredPhotos.length) % filteredPhotos.length : null
+    )
+  const nextPhoto = () =>
+    setLightbox((prev) => (prev !== null ? (prev + 1) % filteredPhotos.length : null))
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -81,7 +172,10 @@ export default function Galeria() {
     <section id="galeria" ref={sectionRef} className="relative w-full bg-[#0A0A0A] py-24 md:py-32">
       <div className="max-w-[1280px] mx-auto px-6 md:px-12 pt-8">
         {/* Filter buttons */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
+        <div
+          className="flex overflow-x-auto gap-3 mb-12 pb-2 justify-start sm:justify-center sm:flex-wrap"
+          style={{ scrollbarWidth: 'none' }}
+        >
           {categories.map((cat) => {
             const Icon = cat.icon
             return (
@@ -102,7 +196,7 @@ export default function Galeria() {
         </div>
 
         {/* Photo grid */}
-        <div className="gal-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+        <div className="gal-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
           {filteredPhotos.map((photo, i) => (
             <button
               key={photo.src}
@@ -145,20 +239,29 @@ export default function Galeria() {
           </button>
 
           <button
-            onClick={(e) => { e.stopPropagation(); prevPhoto() }}
+            onClick={(e) => {
+              e.stopPropagation()
+              prevPhoto()
+            }}
             className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors z-10"
           >
             <ChevronLeft size={24} />
           </button>
 
           <button
-            onClick={(e) => { e.stopPropagation(); nextPhoto() }}
+            onClick={(e) => {
+              e.stopPropagation()
+              nextPhoto()
+            }}
             className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors z-10"
           >
             <ChevronRight size={24} />
           </button>
 
-          <div className="max-w-[90vw] max-h-[85vh] flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="max-w-[90vw] max-h-[85vh] flex flex-col items-center"
+            onClick={(e) => e.stopPropagation()}
+          >
             <img
               src={filteredPhotos[lightbox].src}
               alt={filteredPhotos[lightbox].title}

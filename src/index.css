@@ -26,13 +26,13 @@
     --input: 0 0% 20%;
     --ring: 45 100% 50%;
     --radius: 0.625rem;
-    
-    --afc-black: #0A0A0A;
+
+    --afc-black: #0a0a0a;
     --afc-dark: #111111;
-    --afc-gold: #D4A017;
-    --afc-gold-light: #FFD700;
-    --afc-gold-dark: #B8860B;
-    --afc-white: #FFFFFF;
+    --afc-gold: #d4a017;
+    --afc-gold-light: #ffd700;
+    --afc-gold-dark: #b8860b;
+    --afc-white: #ffffff;
     --afc-gray: #888888;
   }
 }
@@ -61,7 +61,12 @@
 
 /* Gold text gradient */
 .text-gold-gradient {
-  background: linear-gradient(135deg, var(--afc-gold) 0%, var(--afc-gold-light) 50%, var(--afc-gold) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--afc-gold) 0%,
+    var(--afc-gold-light) 50%,
+    var(--afc-gold) 100%
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -69,13 +74,19 @@
 
 /* Gold glow */
 .gold-glow {
-  text-shadow: 0 0 20px rgba(212, 160, 23, 0.4), 0 0 40px rgba(212, 160, 23, 0.2);
+  text-shadow:
+    0 0 20px rgba(212, 160, 23, 0.4),
+    0 0 40px rgba(212, 160, 23, 0.2);
 }
 
 /* Marquee animation */
 @keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .animate-marquee {
@@ -109,7 +120,9 @@
 
 /* Gold border glow */
 .border-gold-glow {
-  box-shadow: 0 0 15px rgba(212, 160, 23, 0.3), inset 0 0 15px rgba(212, 160, 23, 0.05);
+  box-shadow:
+    0 0 15px rgba(212, 160, 23, 0.3),
+    inset 0 0 15px rgba(212, 160, 23, 0.05);
 }
 
 /* Card hover effect */

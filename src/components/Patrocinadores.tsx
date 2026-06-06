@@ -15,7 +15,9 @@ export default function Patrocinadores() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-2 flex-shrink-0">
             <Award className="text-[#D4A017]" size={18} />
-            <span className="font-body text-xs uppercase tracking-[0.15em] text-white/50">{t('patrocinadores.label', 'Patrocinadores')}</span>
+            <span className="font-body text-xs uppercase tracking-[0.15em] text-white/50">
+              {t('patrocinadores.label', 'Patrocinadores')}
+            </span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
             {sponsors.map((s) => (

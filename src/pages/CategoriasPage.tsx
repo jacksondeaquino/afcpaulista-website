@@ -20,7 +20,12 @@ export default function CategoriasPage() {
 
       <PageHeader
         label={t('categorias.label')}
-        title={<>{t('categorias.title1')} <span className="text-gold-gradient">{t('categorias.title2')}</span></>}
+        title={
+          <>
+            {t('categorias.title1')}{' '}
+            <span className="text-gold-gradient">{t('categorias.title2')}</span>
+          </>
+        }
         subtitle={t('categorias.subtitle')}
       />
       <Categorias />

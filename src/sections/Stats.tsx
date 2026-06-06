@@ -19,8 +19,12 @@ export default function Stats() {
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
           {stats.map((stat, i) => (
             <span key={i} className="flex items-center gap-2">
-              <span className="font-display text-sm sm:text-base text-white/70 tracking-[0.04em] uppercase">{stat}</span>
-              {i < stats.length - 1 && <span className="w-1.5 h-1.5 rounded-full bg-[#D4A017] hidden sm:inline" />}
+              <span className="font-display text-sm sm:text-base text-white/70 tracking-[0.04em] uppercase">
+                {stat}
+              </span>
+              {i < stats.length - 1 && (
+                <span className="w-1.5 h-1.5 rounded-full bg-[#D4A017] hidden sm:inline" />
+              )}
             </span>
           ))}
         </div>

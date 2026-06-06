@@ -8,7 +8,12 @@ export default function AlojamentoPage() {
     <>
       <PageHeader
         label={t('alojamento.label')}
-        title={<>{t('alojamento.title1')} <span className="text-gold-gradient">{t('alojamento.title2')}</span></>}
+        title={
+          <>
+            {t('alojamento.title1')}{' '}
+            <span className="text-gold-gradient">{t('alojamento.title2')}</span>
+          </>
+        }
         subtitle={t('alojamento.description')}
       />
       <Alojamento />

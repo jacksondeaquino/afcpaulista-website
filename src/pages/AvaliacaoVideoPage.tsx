@@ -8,7 +8,12 @@ export default function AvaliacaoVideoPage() {
     <>
       <PageHeader
         label={t('avaliacao_video.label')}
-        title={<>{t('avaliacao_video.title1')} <span className="text-gold-gradient">{t('avaliacao_video.title2')}</span></>}
+        title={
+          <>
+            {t('avaliacao_video.title1')}{' '}
+            <span className="text-gold-gradient">{t('avaliacao_video.title2')}</span>
+          </>
+        }
         subtitle={t('avaliacao_video.subtitle')}
       />
       <AvaliacaoVideo />

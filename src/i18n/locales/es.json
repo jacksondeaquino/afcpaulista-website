@@ -226,9 +226,7 @@
           "Acondicionamiento caja de arena",
           "Preparador físico privado (2x/semana)"
         ],
-        "extras": [
-          "Clases de fútbol privadas"
-        ]
+        "extras": ["Clases de fútbol privadas"]
       },
       "premium": {
         "name": "Premium",
@@ -413,10 +411,7 @@
       "lata": {
         "name": "Lata",
         "price": "R$ 1K",
-        "features": [
-          "Logo en lista de apoyadores",
-          "Mención en redes sociales"
-        ]
+        "features": ["Logo en lista de apoyadores", "Mención en redes sociales"]
       }
     },
     "premium": "Premium",

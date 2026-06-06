@@ -14,45 +14,51 @@ const reviewsIniciais: Review[] = [
   {
     nome: 'Roberto Silva',
     role: 'Pai do Lucas, Sub 9',
-    texto: 'Meu filho chegou tímido e sem confiança. Em 3 meses na escolinha do AFC Paulista, ele se transformou. Agora acorda cedo aos sábados só pra não perder o treino. A dedicação dos treinadores é impressionante.',
+    texto:
+      'Meu filho chegou tímido e sem confiança. Em 3 meses na escolinha do AFC Paulista, ele se transformou. Agora acorda cedo aos sábados só pra não perder o treino. A dedicação dos treinadores é impressionante.',
     estrelas: 5,
-    data: 'Maio 2026'
+    data: 'Maio 2026',
   },
   {
     nome: 'Maria Fernanda',
     role: 'Mãe do Pedro, Sub 12',
-    texto: 'Como mãe, minha maior preocupação era a segurança e o cuidado com meu filho. No AFC Paulista, ele é tratado como família. Recebo fotos dos treinos, a alimentação é de qualidade e o carinho é verdadeiro.',
+    texto:
+      'Como mãe, minha maior preocupação era a segurança e o cuidado com meu filho. No AFC Paulista, ele é tratado como família. Recebo fotos dos treinos, a alimentação é de qualidade e o carinho é verdadeiro.',
     estrelas: 5,
-    data: 'Abril 2026'
+    data: 'Abril 2026',
   },
   {
     nome: 'Carlos Eduardo',
     role: 'Pai do João, Sub 15',
-    texto: 'Meu filho está no alojamento e a evolução dele é visível. Não só no futebol, mas como pessoa. A disciplina, o respeito e a rotina que ele aprendeu aqui mudaram nossa relação em casa.',
+    texto:
+      'Meu filho está no alojamento e a evolução dele é visível. Não só no futebol, mas como pessoa. A disciplina, o respeito e a rotina que ele aprendeu aqui mudaram nossa relação em casa.',
     estrelas: 5,
-    data: 'Maio 2026'
+    data: 'Maio 2026',
   },
   {
     nome: 'Ana Paula',
     role: 'Mãe da Isabela, Sub 7',
-    texto: 'Minha filha é a única menina na turma dela e foi recebida com muito carinho. O ambiente é inclusivo e acolhedor. Ela ama os treinos e já fez amizades pra vida toda.',
+    texto:
+      'Minha filha é a única menina na turma dela e foi recebida com muito carinho. O ambiente é inclusivo e acolhedor. Ela ama os treinos e já fez amizades pra vida toda.',
     estrelas: 5,
-    data: 'Maio 2026'
+    data: 'Maio 2026',
   },
   {
     nome: 'Fernando Gomes',
     role: 'Pai do Matheus, Sub 17',
-    texto: 'Sou patrocinador e pai de atleta. O clube é transparente com os recursos e realmente investe nos meninos. Ver o desenvolvimento dos garotos é a maior recompensa. Parabéns à diretoria!',
+    texto:
+      'Sou patrocinador e pai de atleta. O clube é transparente com os recursos e realmente investe nos meninos. Ver o desenvolvimento dos garotos é a maior recompensa. Parabéns à diretoria!',
     estrelas: 5,
-    data: 'Maio 2026'
+    data: 'Maio 2026',
   },
   {
     nome: 'Patrícia Lima',
     role: 'Mãe do Rafael, Sub 10',
-    texto: 'O valor da escolinha é justo e o kit que recebemos tem qualidade profissional. Meu filho se sente parte de algo maior. O clube realmente cumpre o que promete: família e futebol.',
+    texto:
+      'O valor da escolinha é justo e o kit que recebemos tem qualidade profissional. Meu filho se sente parte de algo maior. O clube realmente cumpre o que promete: família e futebol.',
     estrelas: 5,
-    data: 'Abril 2026'
-  }
+    data: 'Abril 2026',
+  },
 ]
 
 export default function Reviews() {
@@ -74,7 +80,9 @@ export default function Reviews() {
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 mb-4">
             <Star className="text-[#D4A017]" size={16} fill="#D4A017" />
-            <span className="font-body text-xs uppercase tracking-[0.2em] text-[#D4A017]">{t('reviews.label')}</span>
+            <span className="font-body text-xs uppercase tracking-[0.2em] text-[#D4A017]">
+              {t('reviews.label')}
+            </span>
             <Star className="text-[#D4A017]" size={16} fill="#D4A017" />
           </div>
           <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-white uppercase leading-[1]">
@@ -110,7 +118,9 @@ export default function Reviews() {
               </div>
 
               <div className="border-t border-white/[0.06] pt-4">
-                <p className="font-display text-sm uppercase tracking-[0.04em] text-white">{review.nome}</p>
+                <p className="font-display text-sm uppercase tracking-[0.04em] text-white">
+                  {review.nome}
+                </p>
                 <p className="font-body text-xs text-[#D4A017]">{review.role}</p>
                 <p className="font-body text-[10px] text-white/30 mt-1">{review.data}</p>
               </div>
@@ -122,7 +132,7 @@ export default function Reviews() {
         {totalPages > 1 && (
           <div className="flex items-center justify-center gap-4 mb-12">
             <button
-              onClick={() => setCurrentPage(p => Math.max(0, p - 1))}
+              onClick={() => setCurrentPage((p) => Math.max(0, p - 1))}
               disabled={currentPage === 0}
               className="w-10 h-10 rounded-full bg-white/[0.05] flex items-center justify-center text-white/50 hover:bg-[#D4A017]/20 hover:text-[#D4A017] transition-all disabled:opacity-30"
             >
@@ -132,7 +142,7 @@ export default function Reviews() {
               {currentPage + 1} / {totalPages}
             </span>
             <button
-              onClick={() => setCurrentPage(p => Math.min(totalPages - 1, p + 1))}
+              onClick={() => setCurrentPage((p) => Math.min(totalPages - 1, p + 1))}
               disabled={currentPage === totalPages - 1}
               className="w-10 h-10 rounded-full bg-white/[0.05] flex items-center justify-center text-white/50 hover:bg-[#D4A017]/20 hover:text-[#D4A017] transition-all disabled:opacity-30"
             >

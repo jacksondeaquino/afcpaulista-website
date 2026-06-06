@@ -13,7 +13,8 @@ export function useScrollAnimation() {
     const ctx = gsap.context(() => {
       // Fade up animations
       gsap.utils.toArray<HTMLElement>('.animate-fade-up').forEach((el) => {
-        gsap.fromTo(el,
+        gsap.fromTo(
+          el,
           { opacity: 0, y: 50 },
           {
             opacity: 1,
@@ -23,8 +24,8 @@ export function useScrollAnimation() {
             scrollTrigger: {
               trigger: el,
               start: 'top 85%',
-              toggleActions: 'play none none none'
-            }
+              toggleActions: 'play none none none',
+            },
           }
         )
       })
@@ -32,7 +33,8 @@ export function useScrollAnimation() {
       // Stagger children animations
       gsap.utils.toArray<HTMLElement>('.animate-stagger').forEach((container) => {
         const children = container.querySelectorAll('.stagger-item')
-        gsap.fromTo(children,
+        gsap.fromTo(
+          children,
           { opacity: 0, y: 40 },
           {
             opacity: 1,
@@ -43,15 +45,16 @@ export function useScrollAnimation() {
             scrollTrigger: {
               trigger: container,
               start: 'top 80%',
-              toggleActions: 'play none none none'
-            }
+              toggleActions: 'play none none none',
+            },
           }
         )
       })
 
       // Scale in animations for cards
       gsap.utils.toArray<HTMLElement>('.animate-scale-in').forEach((el) => {
-        gsap.fromTo(el,
+        gsap.fromTo(
+          el,
           { opacity: 0, scale: 0.9 },
           {
             opacity: 1,
@@ -61,15 +64,16 @@ export function useScrollAnimation() {
             scrollTrigger: {
               trigger: el,
               start: 'top 85%',
-              toggleActions: 'play none none none'
-            }
+              toggleActions: 'play none none none',
+            },
           }
         )
       })
 
       // Slide from left
       gsap.utils.toArray<HTMLElement>('.animate-slide-left').forEach((el) => {
-        gsap.fromTo(el,
+        gsap.fromTo(
+          el,
           { opacity: 0, x: -60 },
           {
             opacity: 1,
@@ -79,15 +83,16 @@ export function useScrollAnimation() {
             scrollTrigger: {
               trigger: el,
               start: 'top 80%',
-              toggleActions: 'play none none none'
-            }
+              toggleActions: 'play none none none',
+            },
           }
         )
       })
 
       // Slide from right
       gsap.utils.toArray<HTMLElement>('.animate-slide-right').forEach((el) => {
-        gsap.fromTo(el,
+        gsap.fromTo(
+          el,
           { opacity: 0, x: 60 },
           {
             opacity: 1,
@@ -97,8 +102,8 @@ export function useScrollAnimation() {
             scrollTrigger: {
               trigger: el,
               start: 'top 80%',
-              toggleActions: 'play none none none'
-            }
+              toggleActions: 'play none none none',
+            },
           }
         )
       })

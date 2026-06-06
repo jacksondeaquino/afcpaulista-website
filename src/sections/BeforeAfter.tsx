@@ -35,12 +35,12 @@ const comparisons = [
   },
 ]
 
-function ComparisonSlider({ 
-  before, 
-  after, 
-  title, 
-  subtitle 
-}: { 
+function ComparisonSlider({
+  before,
+  after,
+  title,
+  subtitle,
+}: {
   before: string
   after: string
   title: string
@@ -50,20 +50,17 @@ function ComparisonSlider({
   const [isDragging, setIsDragging] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
 
-  const handleMove = useCallback(
-    (clientX: number) => {
-      if (!containerRef.current) return
-      const rect = containerRef.current.getBoundingClientRect()
-      const x = clientX - rect.left
-      const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100))
-      setSliderPosition(percentage)
-    },
-    []
-  )
+  const handleMove = useCallback((clientX: number) => {
+    if (!containerRef.current) return
+    const rect = containerRef.current.getBoundingClientRect()
+    const x = clientX - rect.left
+    const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100))
+    setSliderPosition(percentage)
+  }, [])
 
   const handleMouseDown = useCallback(() => setIsDragging(true), [])
   const handleMouseUp = useCallback(() => setIsDragging(false), [])
-  
+
   const handleMouseMove = useCallback(
     (e: React.MouseEvent) => {
       if (isDragging) handleMove(e.clientX)
@@ -95,14 +92,14 @@ function ComparisonSlider({
 
       <div
         ref={containerRef}
-        className="relative w-full aspect-video rounded-xl overflow-hidden cursor-col-reslect select-none"
+        className="relative w-full aspect-video rounded-xl overflow-hidden select-none"
         onMouseDown={handleMouseDown}
         onMouseUp={handleMouseUp}
         onMouseMove={handleMouseMove}
         onTouchMove={handleTouchMove}
         onTouchStart={handleMouseDown}
         onTouchEnd={handleMouseUp}
-        style={{ cursor: isDragging ? 'col-resize' : 'col-resize' }}
+        style={{ cursor: isDragging ? 'col-resize' : 'col-resize', touchAction: 'none' }}
       >
         {/* Before image (full) */}
         <img
@@ -112,7 +109,7 @@ function ComparisonSlider({
           draggable={false}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-        
+
         {/* Before label */}
         <div className="absolute top-4 left-4 bg-black/70 backdrop-blur-sm px-3 py-1.5 rounded-full">
           <span className="font-body text-xs uppercase tracking-[0.1em] text-white/80">Antes</span>
@@ -133,7 +130,7 @@ function ComparisonSlider({
         </div>
 
         {/* After label */}
-        <div 
+        <div
           className="absolute top-4 bg-[#FF0080]/90 backdrop-blur-sm px-3 py-1.5 rounded-full"
           style={{ left: `calc(${sliderPosition}% + 12px)` }}
         >
@@ -155,8 +152,20 @@ function ComparisonSlider({
           style={{ left: `${sliderPosition}%`, transform: `translate(-50%, -50%)` }}
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path d="M7 6L3 10L7 14" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M13 6L17 10L13 14" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path
+              d="M7 6L3 10L7 14"
+              stroke="white"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M13 6L17 10L13 14"
+              stroke="white"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </div>
       </div>
@@ -170,33 +179,45 @@ export default function BeforeAfter() {
 
   useEffect(() => {
     if (!sectionRef.current) return
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo('.beforeafter-title',
-        { opacity: 0, y: 40 },
-        {
-          opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' }
-        }
-      )
-    }, sectionRef)
-
-    return () => ctx.revert()
+    const showAll = () => {
+      sectionRef.current?.querySelectorAll<HTMLElement>('.beforeafter-title').forEach((el) => {
+        el.style.opacity = '1'
+        el.style.transform = 'none'
+      })
+    }
+    let ctx: gsap.Context | null = null
+    try {
+      ctx = gsap.context(() => {
+        gsap.fromTo(
+          '.beforeafter-title',
+          { opacity: 0, y: 40 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: sectionRef.current, start: 'top 95%', once: true },
+          }
+        )
+      }, sectionRef)
+    } catch {
+      showAll()
+    }
+    return () => {
+      ctx?.revert()
+      showAll()
+    }
   }, [])
 
   return (
-    <section
-      id="projeto"
-      ref={sectionRef}
-      className="relative w-full bg-[#0A0A0A] py-24 md:py-32"
-    >
+    <section id="projeto" ref={sectionRef} className="relative w-full bg-[#0A0A0A] py-24 md:py-32">
       {/* Background grid */}
-      <div 
+      <div
         className="absolute inset-0 opacity-5"
         style={{
           backgroundImage: `linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
                            linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)`,
-          backgroundSize: '80px 80px'
+          backgroundSize: '80px 80px',
         }}
       />
 
@@ -210,8 +231,8 @@ export default function BeforeAfter() {
             A <span className="text-[#FF0080] neon-glow-magenta">Transformação</span>
           </h2>
           <p className="font-body text-base text-white/60 mt-4 max-w-lg mx-auto">
-            Arraste o controle para comparar o espaço original com o projeto 
-            final da academia fitness.
+            Arraste o controle para comparar o espaço original com o projeto final da academia
+            fitness.
           </p>
         </div>
 
@@ -249,16 +270,12 @@ export default function BeforeAfter() {
               key={comp.id}
               onClick={() => setActiveIndex(idx)}
               className={`relative w-20 h-14 md:w-28 md:h-20 rounded-lg overflow-hidden transition-all duration-300 ${
-                idx === activeIndex 
-                  ? 'ring-2 ring-[#FF0080] ring-offset-2 ring-offset-[#0A0A0A]' 
+                idx === activeIndex
+                  ? 'ring-2 ring-[#FF0080] ring-offset-2 ring-offset-[#0A0A0A]'
                   : 'opacity-50 hover:opacity-80'
               }`}
             >
-              <img
-                src={comp.after}
-                alt={comp.title}
-                className="w-full h-full object-cover"
-              />
+              <img src={comp.after} alt={comp.title} className="w-full h-full object-cover" />
             </button>
           ))}
         </div>

@@ -8,7 +8,12 @@ export default function PatrocinioPage() {
     <>
       <PageHeader
         label={t('patrocinio.label')}
-        title={<>{t('patrocinio.title1')} <span className="text-gold-gradient">{t('patrocinio.title2')}</span></>}
+        title={
+          <>
+            {t('patrocinio.title1')}{' '}
+            <span className="text-gold-gradient">{t('patrocinio.title2')}</span>
+          </>
+        }
         subtitle={t('patrocinio.subtitle')}
       />
       <Patrocinio />

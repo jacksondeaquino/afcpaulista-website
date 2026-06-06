@@ -20,7 +20,14 @@ export default function EscolinhaPage() {
 
       <PageHeader
         label={t('escolinha.label')}
-        title={<>{t('escolinha.title1')} <span className="text-gold-gradient">{t('escolinha.title2')}</span> {t('escolinha.title3')} <span className="text-gold-gradient">{t('escolinha.title4')}</span></>}
+        title={
+          <>
+            {t('escolinha.title1')}{' '}
+            <span className="text-gold-gradient">{t('escolinha.title2')}</span>{' '}
+            {t('escolinha.title3')}{' '}
+            <span className="text-gold-gradient">{t('escolinha.title4')}</span>
+          </>
+        }
         subtitle={t('escolinha.subtitle')}
       />
       <Escolinha />

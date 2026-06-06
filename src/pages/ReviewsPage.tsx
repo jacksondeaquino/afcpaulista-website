@@ -8,7 +8,11 @@ export default function ReviewsPage() {
     <>
       <PageHeader
         label={t('reviews.label')}
-        title={<>{t('reviews.title1')} <span className="text-gold-gradient">{t('reviews.title2')}</span></>}
+        title={
+          <>
+            {t('reviews.title1')} <span className="text-gold-gradient">{t('reviews.title2')}</span>
+          </>
+        }
         subtitle={t('reviews.subtitle')}
       />
       <Reviews />

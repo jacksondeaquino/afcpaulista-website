@@ -186,12 +186,7 @@
       "essencial": {
         "name": "Essential",
         "price": "1,100",
-        "includes": [
-          "Complete housing",
-          "4 meals/day",
-          "Wi-Fi & Studies",
-          "Family environment"
-        ],
+        "includes": ["Complete housing", "4 meals/day", "Wi-Fi & Studies", "Family environment"],
         "extras": [
           "Gym",
           "Nutritional monitoring",
@@ -226,9 +221,7 @@
           "Sand box conditioning",
           "Private physical trainer (2x/week)"
         ],
-        "extras": [
-          "Private football classes"
-        ]
+        "extras": ["Private football classes"]
       },
       "premium": {
         "name": "Premium",
@@ -404,19 +397,12 @@
       "bronze": {
         "name": "Bronze",
         "price": "R$ 2.5K",
-        "features": [
-          "Logo on lower part of jersey",
-          "Social media promotion",
-          "Mention at events"
-        ]
+        "features": ["Logo on lower part of jersey", "Social media promotion", "Mention at events"]
       },
       "lata": {
         "name": "Tin",
         "price": "R$ 1K",
-        "features": [
-          "Logo on supporters list",
-          "Social media mention"
-        ]
+        "features": ["Logo on supporters list", "Social media mention"]
       }
     },
     "premium": "Premium",
