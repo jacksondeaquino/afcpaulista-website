@@ -86,7 +86,7 @@ export default function Layout() {
     <div className="relative min-h-screen bg-[#0A0A0A]">
       {/* Fixed Navigation */}
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled || location.pathname !== '/' ? 'glass-gold shadow-lg shadow-black/30' : 'bg-transparent'}`}
+        className={`fixed top-0 left-0 right-0 z-[200] transition-all duration-500 ${scrolled || location.pathname !== '/' ? 'glass-gold shadow-lg shadow-black/30' : 'bg-transparent'}`}
       >
         <div className="max-w-[1280px] mx-auto px-4 md:px-8 h-[64px] flex items-center justify-between">
           <button onClick={() => navigate('/')} className="flex items-center gap-2 group">
@@ -183,7 +183,7 @@ export default function Layout() {
 
       {/* Mobile overlay */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 bg-[#0A0A0A]/98 pt-20 px-6 pb-8 overflow-y-auto xl:hidden">
+        <div className="fixed inset-0 z-[190] bg-[#0A0A0A] pt-20 px-6 pb-8 overflow-y-auto xl:hidden">
           <div className="flex flex-col gap-2">
             {/* Standalone */}
             <button
