@@ -10,15 +10,13 @@ const resources = {
   es: { translation: es },
 }
 
-i18n
-  .use(initReactI18next)
-  .init({
-    resources,
-    lng: 'pt',
-    fallbackLng: 'pt',
-    interpolation: {
-      escapeValue: false,
-    },
-  })
+i18n.use(initReactI18next).init({
+  resources,
+  lng: 'pt',
+  fallbackLng: 'pt',
+  interpolation: {
+    escapeValue: false,
+  },
+})
 
 export default i18n

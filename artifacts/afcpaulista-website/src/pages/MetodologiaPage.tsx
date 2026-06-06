@@ -8,7 +8,12 @@ export default function MetodologiaPage() {
     <>
       <PageHeader
         label={t('metodologia.label')}
-        title={<>{t('metodologia.title1')} <span className="text-gold-gradient">{t('metodologia.title2')}</span></>}
+        title={
+          <>
+            {t('metodologia.title1')}{' '}
+            <span className="text-gold-gradient">{t('metodologia.title2')}</span>
+          </>
+        }
         subtitle={t('metodologia.subtitle')}
       />
       <Metodologia />

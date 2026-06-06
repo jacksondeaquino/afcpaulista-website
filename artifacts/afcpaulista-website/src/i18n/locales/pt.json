@@ -226,9 +226,7 @@
           "Condicionamento caixa de areia",
           "Preparador físico privado (2x/semana)"
         ],
-        "extras": [
-          "Aulas de futebol privadas"
-        ]
+        "extras": ["Aulas de futebol privadas"]
       },
       "premium": {
         "name": "Premium",
@@ -413,10 +411,7 @@
       "lata": {
         "name": "Lata",
         "price": "R$ 1K",
-        "features": [
-          "Logo na lista de apoiadores",
-          "Menção nas redes sociais"
-        ]
+        "features": ["Logo na lista de apoiadores", "Menção nas redes sociais"]
       }
     },
     "premium": "Premium",

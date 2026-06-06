@@ -8,7 +8,12 @@ export default function PagamentosPage() {
     <>
       <PageHeader
         label={t('pagamentos.label')}
-        title={<>{t('pagamentos.title1')} <span className="text-gold-gradient">{t('pagamentos.title2')}</span></>}
+        title={
+          <>
+            {t('pagamentos.title1')}{' '}
+            <span className="text-gold-gradient">{t('pagamentos.title2')}</span>
+          </>
+        }
         subtitle={t('pagamentos.subtitle')}
       />
       <Pagamentos />

@@ -55,28 +55,39 @@ export default function Gallery() {
   const [selectedImage, setSelectedImage] = useState<number | null>(null)
   const [activeCategory, setActiveCategory] = useState('Todas')
 
-  const filteredImages = activeCategory === 'Todas'
-    ? galleryImages
-    : galleryImages.filter(img => img.category === activeCategory)
+  const filteredImages =
+    activeCategory === 'Todas'
+      ? galleryImages
+      : galleryImages.filter((img) => img.category === activeCategory)
 
   useEffect(() => {
     if (!sectionRef.current) return
 
     const ctx = gsap.context(() => {
-      gsap.fromTo('.gallery-title',
+      gsap.fromTo(
+        '.gallery-title',
         { opacity: 0, y: 40 },
         {
-          opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
-          scrollTrigger: { trigger: '.gallery-title', start: 'top 85%' }
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.gallery-title', start: 'top 85%' },
         }
       )
 
       gsap.utils.toArray<HTMLElement>('.gallery-item').forEach((item, i) => {
-        gsap.fromTo(item,
+        gsap.fromTo(
+          item,
           { opacity: 0, y: 40, scale: 0.95 },
           {
-            opacity: 1, y: 0, scale: 1, duration: 0.6, delay: i * 0.08, ease: 'power3.out',
-            scrollTrigger: { trigger: item, start: 'top 92%' }
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.6,
+            delay: i * 0.08,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: item, start: 'top 92%' },
           }
         )
       })
@@ -96,11 +107,7 @@ export default function Gallery() {
   }
 
   return (
-    <section
-      id="galeria"
-      ref={sectionRef}
-      className="relative w-full bg-[#0A0A0A] py-24 md:py-32"
-    >
+    <section id="galeria" ref={sectionRef} className="relative w-full bg-[#0A0A0A] py-24 md:py-32">
       <div className="relative z-10 max-w-[1280px] mx-auto px-6 md:px-12">
         {/* Header */}
         <div className="gallery-title flex flex-col md:flex-row md:items-end md:justify-between mb-12">
@@ -141,29 +148,29 @@ export default function Gallery() {
               }`}
               onClick={() => setSelectedImage(idx)}
             >
-              <div className={`relative overflow-hidden ${idx === 0 ? 'aspect-[2/1]' : 'aspect-square'}`}>
+              <div
+                className={`relative overflow-hidden ${idx === 0 ? 'aspect-[2/1]' : 'aspect-square'}`}
+              >
                 <img
                   src={image.src}
                   alt={image.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
-                
+
                 {/* Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                
+
                 {/* Expand icon */}
                 <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
                   <Maximize2 className="text-white" size={18} />
                 </div>
-                
+
                 {/* Title */}
                 <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
                   <span className="font-body text-[10px] uppercase tracking-[0.1em] text-[#00E5FF]">
                     {image.category}
                   </span>
-                  <h3 className="font-display text-xl text-white uppercase mt-1">
-                    {image.title}
-                  </h3>
+                  <h3 className="font-display text-xl text-white uppercase mt-1">{image.title}</h3>
                 </div>
               </div>
             </div>
@@ -173,12 +180,12 @@ export default function Gallery() {
 
       {/* Lightbox */}
       {selectedImage !== null && (
-        <div 
+        <div
           className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center"
           onClick={() => setSelectedImage(null)}
         >
           {/* Close button */}
-          <button 
+          <button
             className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors z-10"
             onClick={() => setSelectedImage(null)}
           >
@@ -186,26 +193,29 @@ export default function Gallery() {
           </button>
 
           {/* Prev button */}
-          <button 
+          <button
             className="absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors z-10"
-            onClick={(e) => { e.stopPropagation(); prevImage() }}
+            onClick={(e) => {
+              e.stopPropagation()
+              prevImage()
+            }}
           >
             <ChevronLeft className="text-white" size={24} />
           </button>
 
           {/* Next button */}
-          <button 
+          <button
             className="absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors z-10"
-            onClick={(e) => { e.stopPropagation(); nextImage() }}
+            onClick={(e) => {
+              e.stopPropagation()
+              nextImage()
+            }}
           >
             <ChevronRight className="text-white" size={24} />
           </button>
 
           {/* Image */}
-          <div 
-            className="max-w-[90vw] max-h-[85vh]"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="max-w-[90vw] max-h-[85vh]" onClick={(e) => e.stopPropagation()}>
             <img
               src={filteredImages[selectedImage].src}
               alt={filteredImages[selectedImage].title}

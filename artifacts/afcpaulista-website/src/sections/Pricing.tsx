@@ -63,20 +63,30 @@ export default function Pricing() {
     if (!sectionRef.current) return
 
     const ctx = gsap.context(() => {
-      gsap.fromTo('.pricing-title',
+      gsap.fromTo(
+        '.pricing-title',
         { opacity: 0, y: 40 },
         {
-          opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
-          scrollTrigger: { trigger: '.pricing-title', start: 'top 85%' }
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.pricing-title', start: 'top 85%' },
         }
       )
 
       gsap.utils.toArray<HTMLElement>('.plan-card').forEach((card, i) => {
-        gsap.fromTo(card,
+        gsap.fromTo(
+          card,
           { opacity: 0, y: 50, scale: 0.95 },
           {
-            opacity: 1, y: 0, scale: 1, duration: 0.7, delay: i * 0.12, ease: 'power3.out',
-            scrollTrigger: { trigger: card, start: 'top 90%' }
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.7,
+            delay: i * 0.12,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: card, start: 'top 90%' },
           }
         )
       })
@@ -86,11 +96,7 @@ export default function Pricing() {
   }, [])
 
   return (
-    <section
-      id="planos"
-      ref={sectionRef}
-      className="relative w-full bg-[#F5F5F0] py-24 md:py-32"
-    >
+    <section id="planos" ref={sectionRef} className="relative w-full bg-[#F5F5F0] py-24 md:py-32">
       <div className="relative z-10 max-w-[1080px] mx-auto px-6 md:px-12">
         {/* Header */}
         <div className="pricing-title text-center mb-16">
@@ -123,46 +129,56 @@ export default function Pricing() {
               )}
 
               {/* Plan name */}
-              <h3 className={`font-display text-2xl uppercase tracking-[0.02em] ${
-                plan.highlighted ? 'text-white' : 'text-[#1A1A1A]'
-              }`}>
+              <h3
+                className={`font-display text-2xl uppercase tracking-[0.02em] ${
+                  plan.highlighted ? 'text-white' : 'text-[#1A1A1A]'
+                }`}
+              >
                 {plan.name}
               </h3>
 
               {/* Price */}
               <div className="mt-4 flex items-baseline">
-                <span className={`font-body text-4xl font-bold ${
-                  plan.highlighted ? 'text-white' : 'text-[#1A1A1A]'
-                }`}>
+                <span
+                  className={`font-body text-4xl font-bold ${
+                    plan.highlighted ? 'text-white' : 'text-[#1A1A1A]'
+                  }`}
+                >
                   {plan.price}
                 </span>
-                <span className={`font-body text-base ml-1 ${
-                  plan.highlighted ? 'text-white/60' : 'text-[#888]'
-                }`}>
+                <span
+                  className={`font-body text-base ml-1 ${
+                    plan.highlighted ? 'text-white/60' : 'text-[#888]'
+                  }`}
+                >
                   {plan.period}
                 </span>
               </div>
 
               {/* Description */}
-              <p className={`font-body text-sm mt-2 ${
-                plan.highlighted ? 'text-white/50' : 'text-[#888]'
-              }`}>
+              <p
+                className={`font-body text-sm mt-2 ${
+                  plan.highlighted ? 'text-white/50' : 'text-[#888]'
+                }`}
+              >
                 {plan.description}
               </p>
 
               {/* Divider */}
-              <div className={`my-6 h-[1px] ${
-                plan.highlighted ? 'bg-white/10' : 'bg-[#E0E0E0]'
-              }`} />
+              <div
+                className={`my-6 h-[1px] ${plan.highlighted ? 'bg-white/10' : 'bg-[#E0E0E0]'}`}
+              />
 
               {/* Features */}
               <ul className="space-y-3">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-3">
                     <Check className="text-[#00E5FF] flex-shrink-0 mt-0.5" size={16} />
-                    <span className={`font-body text-sm ${
-                      plan.highlighted ? 'text-white/70' : 'text-[#666]'
-                    }`}>
+                    <span
+                      className={`font-body text-sm ${
+                        plan.highlighted ? 'text-white/70' : 'text-[#666]'
+                      }`}
+                    >
                       {feature}
                     </span>
                   </li>

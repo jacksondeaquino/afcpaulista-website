@@ -8,7 +8,11 @@ export default function GaleriaPage() {
     <>
       <PageHeader
         label={t('galeria.label')}
-        title={<>{t('galeria.title1')} <span className="text-gold-gradient">{t('galeria.title2')}</span></>}
+        title={
+          <>
+            {t('galeria.title1')} <span className="text-gold-gradient">{t('galeria.title2')}</span>
+          </>
+        }
         subtitle={t('galeria.subtitle')}
       />
       <Galeria />

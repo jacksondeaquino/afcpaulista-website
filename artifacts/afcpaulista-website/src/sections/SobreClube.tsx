@@ -12,17 +12,48 @@ export default function SobreClube() {
 
   useEffect(() => {
     if (!sectionRef.current) return
-    const ctx = gsap.context(() => {
-      gsap.fromTo('.sobre-texto', { opacity: 0, x: -40 }, {
-        opacity: 1, x: 0, duration: 0.8, ease: 'power3.out',
-        scrollTrigger: { trigger: '.sobre-texto', start: 'top 85%' }
-      })
-      gsap.fromTo('.sobre-foto', { opacity: 0, x: 40 }, {
-        opacity: 1, x: 0, duration: 0.8, delay: 0.2, ease: 'power3.out',
-        scrollTrigger: { trigger: '.sobre-foto', start: 'top 85%' }
-      })
-    }, sectionRef)
-    return () => ctx.revert()
+    const showAll = () => {
+      sectionRef.current
+        ?.querySelectorAll<HTMLElement>('.sobre-texto, .sobre-foto')
+        .forEach((el) => {
+          el.style.opacity = '1'
+          el.style.transform = 'none'
+        })
+    }
+    let ctx: gsap.Context | null = null
+    try {
+      ctx = gsap.context(() => {
+        gsap.fromTo(
+          '.sobre-texto',
+          { opacity: 0, x: -40 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: '.sobre-texto', start: 'top 95%', once: true },
+          }
+        )
+        gsap.fromTo(
+          '.sobre-foto',
+          { opacity: 0, x: 40 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.8,
+            delay: 0.2,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: '.sobre-foto', start: 'top 95%', once: true },
+          }
+        )
+      }, sectionRef)
+    } catch {
+      showAll()
+    }
+    return () => {
+      ctx?.revert()
+      showAll()
+    }
   }, [])
 
   return (
@@ -33,7 +64,9 @@ export default function SobreClube() {
           <div className="sobre-texto">
             <div className="flex items-center gap-2 mb-6">
               <Heart className="text-[#D4A017]" size={18} />
-              <span className="font-body text-xs uppercase tracking-[0.2em] text-[#D4A017]">{t('sobre.label')}</span>
+              <span className="font-body text-xs uppercase tracking-[0.2em] text-[#D4A017]">
+                {t('sobre.label')}
+              </span>
             </div>
 
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl uppercase leading-[1.1] mb-8">
@@ -60,7 +93,9 @@ export default function SobreClube() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-6">
-                <p className="font-display text-lg uppercase tracking-[0.04em] text-white">{t('sobre.diretoria_title')}</p>
+                <p className="font-display text-lg uppercase tracking-[0.04em] text-white">
+                  {t('sobre.diretoria_title')}
+                </p>
                 <p className="font-body text-sm text-white/60 mt-1">{t('sobre.diretoria_sub')}</p>
               </div>
             </div>

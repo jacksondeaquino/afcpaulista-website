@@ -8,7 +8,11 @@ export default function ContatoPage() {
     <>
       <PageHeader
         label={t('contato.label')}
-        title={<>{t('contato.title1')} <span className="text-gold-gradient">{t('contato.title2')}</span></>}
+        title={
+          <>
+            {t('contato.title1')} <span className="text-gold-gradient">{t('contato.title2')}</span>
+          </>
+        }
         subtitle={t('contato.subtitle')}
       />
       <Contato />

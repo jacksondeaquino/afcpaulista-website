@@ -41,12 +41,7 @@ export default function WhatsAppLink({ text, children, className, showCopy = tru
 
   return (
     <div className="flex flex-col gap-2">
-      <a
-        href={getWaUrl(text)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={className}
-      >
+      <a href={getWaUrl(text)} target="_blank" rel="noopener noreferrer" className={className}>
         <Phone size={14} />
         {children}
       </a>
@@ -56,7 +51,16 @@ export default function WhatsAppLink({ text, children, className, showCopy = tru
           onClick={handleCopy}
           className="font-body text-[10px] uppercase tracking-[0.08em] text-white/30 hover:text-[#D4A017] transition-colors flex items-center gap-1"
         >
-          {copied ? <><Check size={10} className="text-green-400" /> <span className="text-green-400">Copiado!</span></> : <><Copy size={10} /> Copiar número: {PHONE_DISPLAY}</>}
+          {copied ? (
+            <>
+              <Check size={10} className="text-green-400" />{' '}
+              <span className="text-green-400">Copiado!</span>
+            </>
+          ) : (
+            <>
+              <Copy size={10} /> Copiar número: {PHONE_DISPLAY}
+            </>
+          )}
         </button>
       )}
     </div>

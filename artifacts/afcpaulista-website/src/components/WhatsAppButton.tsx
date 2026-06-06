@@ -16,12 +16,7 @@ export function waUrl(text?: string): string {
 
 export default function WhatsAppButton({ text, children, className, showIcon = true }: Props) {
   return (
-    <a
-      href={waUrl(text)}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={className}
-    >
+    <a href={waUrl(text)} target="_blank" rel="noopener noreferrer" className={className}>
       {showIcon && <Phone size={14} />}
       {children}
     </a>

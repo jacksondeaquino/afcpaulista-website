@@ -40,15 +40,11 @@ const dropdownGroups: DropdownGroup[] = [
   },
   {
     label: 'Contato',
-    items: [
-      { key: 'contato', path: '/contato' },
-    ],
+    items: [{ key: 'contato', path: '/contato' }],
   },
 ]
 
-const standaloneItems = [
-  { key: 'inicio', path: '/' },
-]
+const standaloneItems = [{ key: 'inicio', path: '/' }]
 
 export default function Layout() {
   const { t } = useTranslation()
@@ -89,11 +85,19 @@ export default function Layout() {
   return (
     <div className="relative min-h-screen bg-[#0A0A0A]">
       {/* Fixed Navigation */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled || location.pathname !== '/' ? 'glass-gold shadow-lg shadow-black/30' : 'bg-transparent'}`}>
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled || location.pathname !== '/' ? 'glass-gold shadow-lg shadow-black/30' : 'bg-transparent'}`}
+      >
         <div className="max-w-[1280px] mx-auto px-4 md:px-8 h-[64px] flex items-center justify-between">
           <button onClick={() => navigate('/')} className="flex items-center gap-2 group">
-            <img src="/images/galeria/logo-oficial.jpg" alt="AFC Paulista" className="w-9 h-9 object-contain rounded-full" />
-            <span className="font-display text-base tracking-[0.1em] text-white group-hover:text-[#D4A017] transition-colors">PAULISTA</span>
+            <img
+              src="/images/galeria/logo-oficial.jpg"
+              alt="AFC Paulista"
+              className="w-9 h-9 object-contain rounded-full"
+            />
+            <span className="font-display text-base tracking-[0.1em] text-white group-hover:text-[#D4A017] transition-colors">
+              PAULISTA
+            </span>
           </button>
 
           {/* Desktop nav with dropdowns */}
@@ -118,7 +122,10 @@ export default function Layout() {
                   className={`font-body text-[11px] uppercase tracking-[0.05em] px-3 py-1.5 rounded transition-all duration-300 flex items-center gap-1 ${isGroupActive(group.items) ? 'text-[#D4A017]' : 'text-white/60 hover:text-[#D4A017]'}`}
                 >
                   {group.label}
-                  <ChevronDown size={12} className={`transition-transform duration-200 ${openDropdown === group.label ? 'rotate-180' : ''}`} />
+                  <ChevronDown
+                    size={12}
+                    className={`transition-transform duration-200 ${openDropdown === group.label ? 'rotate-180' : ''}`}
+                  />
                 </button>
 
                 {/* Dropdown menu */}
@@ -130,7 +137,10 @@ export default function Layout() {
                     {group.items.map((item) => (
                       <button
                         key={item.path}
-                        onClick={() => { navigate(item.path); setOpenDropdown(null) }}
+                        onClick={() => {
+                          navigate(item.path)
+                          setOpenDropdown(null)
+                        }}
                         className={`w-full text-left px-4 py-2 font-body text-xs uppercase tracking-[0.05em] transition-colors ${isActive(item.path) ? 'text-[#D4A017] bg-[#D4A017]/10' : 'text-white/70 hover:text-[#D4A017] hover:bg-white/[0.03]'}`}
                       >
                         {t(`nav.${item.key}`)}
@@ -164,7 +174,6 @@ export default function Layout() {
 
           {/* Mobile */}
           <div className="flex xl:hidden items-center gap-3">
-            <LanguageSwitcher />
             <button className="text-white" onClick={() => setMobileOpen(!mobileOpen)}>
               {mobileOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -178,7 +187,10 @@ export default function Layout() {
           <div className="flex flex-col gap-2">
             {/* Standalone */}
             <button
-              onClick={() => { navigate('/'); setMobileOpen(false) }}
+              onClick={() => {
+                navigate('/')
+                setMobileOpen(false)
+              }}
               className={`font-display text-lg uppercase tracking-[0.06em] text-left py-3 border-b border-white/5 transition-colors ${isActive('/') ? 'text-[#D4A017]' : 'text-white hover:text-[#D4A017]'}`}
             >
               {t('nav.inicio')}
@@ -188,18 +200,26 @@ export default function Layout() {
             {dropdownGroups.map((group) => (
               <div key={group.label} className="border-b border-white/5">
                 <button
-                  onClick={() => setMobileOpenGroup(mobileOpenGroup === group.label ? null : group.label)}
+                  onClick={() =>
+                    setMobileOpenGroup(mobileOpenGroup === group.label ? null : group.label)
+                  }
                   className={`w-full font-display text-lg uppercase tracking-[0.06em] text-left py-3 flex items-center justify-between transition-colors ${isGroupActive(group.items) ? 'text-[#D4A017]' : 'text-white hover:text-[#D4A017]'}`}
                 >
                   {group.label}
-                  <ChevronDown size={18} className={`transition-transform duration-200 ${mobileOpenGroup === group.label ? 'rotate-180' : ''}`} />
+                  <ChevronDown
+                    size={18}
+                    className={`transition-transform duration-200 ${mobileOpenGroup === group.label ? 'rotate-180' : ''}`}
+                  />
                 </button>
                 {mobileOpenGroup === group.label && (
                   <div className="pl-4 pb-3 flex flex-col gap-2">
                     {group.items.map((item) => (
                       <button
                         key={item.path}
-                        onClick={() => { navigate(item.path); setMobileOpen(false) }}
+                        onClick={() => {
+                          navigate(item.path)
+                          setMobileOpen(false)
+                        }}
                         className={`font-body text-sm uppercase tracking-[0.05em] text-left py-2 transition-colors ${isActive(item.path) ? 'text-[#D4A017]' : 'text-white/60 hover:text-[#D4A017]'}`}
                       >
                         {t(`nav.${item.key}`)}
@@ -228,6 +248,10 @@ export default function Layout() {
             >
               <Phone size={16} /> WhatsApp: (11) 94740-8876
             </a>
+
+            <div className="mt-4 flex justify-center">
+              <LanguageSwitcher />
+            </div>
           </div>
         </div>
       )}
@@ -244,18 +268,47 @@ export default function Layout() {
       <footer className="bg-[#0A0A0A] border-t border-white/[0.04] py-8">
         <div className="max-w-[1280px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <img src="/images/galeria/logo-oficial.jpg" alt="AFC Paulista" className="w-6 h-6 object-contain rounded-full" />
+            <img
+              src="/images/galeria/logo-oficial.jpg"
+              alt="AFC Paulista"
+              className="w-6 h-6 object-contain rounded-full"
+            />
             <span className="font-display text-sm tracking-[0.1em] text-white/60">PAULISTA</span>
           </div>
           <div className="flex gap-4">
-            <button onClick={() => navigate('/')} className="font-body text-[10px] uppercase tracking-[0.06em] text-white/30 hover:text-[#D4A017] transition-colors">{t('nav.inicio')}</button>
-            <button onClick={() => navigate('/clube')} className="font-body text-[10px] uppercase tracking-[0.06em] text-white/30 hover:text-[#D4A017] transition-colors">{t('nav.clube')}</button>
-            <button onClick={() => navigate('/escolinha')} className="font-body text-[10px] uppercase tracking-[0.06em] text-white/30 hover:text-[#D4A017] transition-colors">{t('nav.escolinha')}</button>
-            <button onClick={() => navigate('/contato')} className="font-body text-[10px] uppercase tracking-[0.06em] text-white/30 hover:text-[#D4A017] transition-colors">{t('nav.contato')}</button>
+            <button
+              onClick={() => navigate('/')}
+              className="font-body text-[10px] uppercase tracking-[0.06em] text-white/30 hover:text-[#D4A017] transition-colors"
+            >
+              {t('nav.inicio')}
+            </button>
+            <button
+              onClick={() => navigate('/clube')}
+              className="font-body text-[10px] uppercase tracking-[0.06em] text-white/30 hover:text-[#D4A017] transition-colors"
+            >
+              {t('nav.clube')}
+            </button>
+            <button
+              onClick={() => navigate('/escolinha')}
+              className="font-body text-[10px] uppercase tracking-[0.06em] text-white/30 hover:text-[#D4A017] transition-colors"
+            >
+              {t('nav.escolinha')}
+            </button>
+            <button
+              onClick={() => navigate('/contato')}
+              className="font-body text-[10px] uppercase tracking-[0.06em] text-white/30 hover:text-[#D4A017] transition-colors"
+            >
+              {t('nav.contato')}
+            </button>
           </div>
           <div className="flex items-center gap-3">
             <p className="font-body text-[10px] text-white/20">&copy; 2024-2026 AFC Paulista</p>
-            <button onClick={() => navigate('/privacidade')} className="font-body text-[10px] text-white/30 hover:text-[#D4A017] transition-colors">{t('footer.privacidade')}</button>
+            <button
+              onClick={() => navigate('/privacidade')}
+              className="font-body text-[10px] text-white/30 hover:text-[#D4A017] transition-colors"
+            >
+              {t('footer.privacidade')}
+            </button>
           </div>
         </div>
       </footer>
