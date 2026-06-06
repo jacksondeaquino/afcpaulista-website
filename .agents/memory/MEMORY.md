@@ -1,0 +1,1 @@
+- [Expo workflow health-check failure](expo-workflow-health-check.md) — restart_workflow always fails for Expo; port IS bound but health-checker can't see it; user must start manually from Replit UI.
