@@ -2,18 +2,28 @@ import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ChevronDown, MapPin, Calendar } from 'lucide-react'
+import { useScrollTriggerRefresh } from '../hooks/useScrollTriggerRefresh'
+
+gsap.registerPlugin(ScrollTrigger)
 
 export default function Hero() {
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const sectionRef = useRef<HTMLElement>(null)
   const titleRef = useRef<HTMLHeadingElement>(null)
   const subtitleRef = useRef<HTMLDivElement>(null)
   const ctaRef = useRef<HTMLDivElement>(null)
 
+  useScrollTriggerRefresh(sectionRef)
+
   useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+
     const showAll = () => {
-      document.querySelectorAll<HTMLElement>('.hero-label').forEach((el) => {
+      section.querySelectorAll<HTMLElement>('.hero-label').forEach((el) => {
         el.style.opacity = '1'
         el.style.transform = 'none'
       })
@@ -30,20 +40,27 @@ export default function Hero() {
         ctaRef.current.style.transform = 'none'
       }
     }
+
     let tl: gsap.core.Timeline | null = null
     try {
+      const labels = Array.from(section.querySelectorAll<HTMLElement>('.hero-label'))
+
       tl = gsap.timeline({ delay: 0.3, onInterrupt: showAll })
-      tl.fromTo(
-        '.hero-label',
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }
-      )
-        .fromTo(
-          titleRef.current,
-          { opacity: 0, y: 50, scale: 0.95 },
-          { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: 'power3.out' },
-          '-=0.5'
+
+      if (labels.length > 0) {
+        tl.fromTo(
+          labels,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }
         )
+      }
+
+      tl.fromTo(
+        titleRef.current,
+        { opacity: 0, y: 50, scale: 0.95 },
+        { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: 'power3.out' },
+        labels.length > 0 ? '-=0.5' : 0
+      )
         .fromTo(
           subtitleRef.current,
           { opacity: 0, y: 30 },
@@ -59,6 +76,7 @@ export default function Hero() {
     } catch {
       showAll()
     }
+
     return () => {
       tl?.kill()
       showAll()
@@ -66,7 +84,11 @@ export default function Hero() {
   }, [])
 
   return (
-    <section id="inicio" className="relative w-full min-h-screen overflow-hidden flex items-center">
+    <section
+      id="inicio"
+      ref={sectionRef}
+      className="relative w-full min-h-screen overflow-hidden flex items-center"
+    >
       <div className="absolute inset-0">
         <img
           src="/images/hero-profissional.jpg"

@@ -3,12 +3,15 @@ import { useTranslation } from 'react-i18next'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Calendar, Users, Star, Award, Clock, MapPin } from 'lucide-react'
+import { useScrollTriggerRefresh } from '../hooks/useScrollTriggerRefresh'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function Categorias() {
   const { t } = useTranslation()
   const sectionRef = useRef<HTMLDivElement>(null)
+
+  useScrollTriggerRefresh(sectionRef)
 
   const categorias = [
     { name: 'Sub 15', anos: '2010 / 2011', idade: '14-15', icon: Users },
@@ -17,28 +20,37 @@ export default function Categorias() {
   ]
 
   useEffect(() => {
-    if (!sectionRef.current) return
+    const section = sectionRef.current
+    if (!section) return
+
     const showAll = () => {
-      sectionRef.current?.querySelectorAll<HTMLElement>('.cat-title, .cat-card').forEach((el) => {
+      section.querySelectorAll<HTMLElement>('.cat-title, .cat-card').forEach((el) => {
         el.style.opacity = '1'
         el.style.transform = 'none'
       })
     }
+
     let ctx: gsap.Context | null = null
     try {
       ctx = gsap.context(() => {
-        gsap.fromTo(
-          '.cat-title',
-          { opacity: 0, y: 40 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: '.cat-title', start: 'top 95%', once: true },
-          }
-        )
-        gsap.utils.toArray<HTMLElement>('.cat-card').forEach((card, i) => {
+        const title = section.querySelector<HTMLElement>('.cat-title')
+        const cards = Array.from(section.querySelectorAll<HTMLElement>('.cat-card'))
+
+        if (title) {
+          gsap.fromTo(
+            title,
+            { opacity: 0, y: 40 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.8,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: title, start: 'top 95%', once: true },
+            }
+          )
+        }
+
+        cards.forEach((card, i) => {
           gsap.fromTo(
             card,
             { opacity: 0, y: 40, scale: 0.95 },
@@ -53,10 +65,11 @@ export default function Categorias() {
             }
           )
         })
-      }, sectionRef)
+      }, section)
     } catch {
       showAll()
     }
+
     return () => {
       ctx?.revert()
       showAll()

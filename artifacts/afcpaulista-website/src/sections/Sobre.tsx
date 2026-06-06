@@ -3,12 +3,15 @@ import { useTranslation } from 'react-i18next'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Target, Heart, Users, Star, Shield, TrendingUp } from 'lucide-react'
+import { useScrollTriggerRefresh } from '../hooks/useScrollTriggerRefresh'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function Sobre() {
   const { t } = useTranslation()
   const sectionRef = useRef<HTMLDivElement>(null)
+
+  useScrollTriggerRefresh(sectionRef)
 
   const pilares = [
     { icon: Target, key: 'disciplina' },
@@ -20,30 +23,22 @@ export default function Sobre() {
   ]
 
   useEffect(() => {
-    if (!sectionRef.current) return
+    const section = sectionRef.current
+    if (!section) return
+
     const showAll = () => {
-      sectionRef.current
-        ?.querySelectorAll<HTMLElement>('.sobre-title, .pilar-card')
-        .forEach((el) => {
-          el.style.opacity = '1'
-          el.style.transform = 'none'
-        })
+      section.querySelectorAll<HTMLElement>('.pilar-card').forEach((el) => {
+        el.style.opacity = '1'
+        el.style.transform = 'none'
+      })
     }
+
     let ctx: gsap.Context | null = null
     try {
       ctx = gsap.context(() => {
-        gsap.fromTo(
-          '.sobre-title',
-          { opacity: 0, y: 40 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: '.sobre-title', start: 'top 95%', once: true },
-          }
-        )
-        gsap.utils.toArray<HTMLElement>('.pilar-card').forEach((card, i) => {
+        const cards = Array.from(section.querySelectorAll<HTMLElement>('.pilar-card'))
+
+        cards.forEach((card, i) => {
           gsap.fromTo(
             card,
             { opacity: 0, y: 50 },
@@ -57,10 +52,11 @@ export default function Sobre() {
             }
           )
         })
-      }, sectionRef)
+      }, section)
     } catch {
       showAll()
     }
+
     return () => {
       ctx?.revert()
       showAll()

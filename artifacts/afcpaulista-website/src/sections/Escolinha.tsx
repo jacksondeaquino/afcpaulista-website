@@ -3,12 +3,15 @@ import { useTranslation } from 'react-i18next'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Check, Gift, Users, Zap, Heart, Star, Shirt, Trophy } from 'lucide-react'
+import { useScrollTriggerRefresh } from '../hooks/useScrollTriggerRefresh'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function Escolinha() {
   const { t } = useTranslation()
   const sectionRef = useRef<HTMLDivElement>(null)
+
+  useScrollTriggerRefresh(sectionRef)
 
   const beneficios = [
     { icon: Users, key: 'humana' },
@@ -41,28 +44,37 @@ export default function Escolinha() {
   ]
 
   useEffect(() => {
-    if (!sectionRef.current) return
+    const section = sectionRef.current
+    if (!section) return
+
     const showAll = () => {
-      sectionRef.current?.querySelectorAll<HTMLElement>('.esc-title, .esc-card').forEach((el) => {
+      section.querySelectorAll<HTMLElement>('.esc-title, .esc-card').forEach((el) => {
         el.style.opacity = '1'
         el.style.transform = 'none'
       })
     }
+
     let ctx: gsap.Context | null = null
     try {
       ctx = gsap.context(() => {
-        gsap.fromTo(
-          '.esc-title',
-          { opacity: 0, y: 40 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: '.esc-title', start: 'top 95%', once: true },
-          }
-        )
-        gsap.utils.toArray<HTMLElement>('.esc-card').forEach((card, i) => {
+        const title = section.querySelector<HTMLElement>('.esc-title')
+        const cards = Array.from(section.querySelectorAll<HTMLElement>('.esc-card'))
+
+        if (title) {
+          gsap.fromTo(
+            title,
+            { opacity: 0, y: 40 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.8,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: title, start: 'top 95%', once: true },
+            }
+          )
+        }
+
+        cards.forEach((card, i) => {
           gsap.fromTo(
             card,
             { opacity: 0, y: 40 },
@@ -76,10 +88,11 @@ export default function Escolinha() {
             }
           )
         })
-      }, sectionRef)
+      }, section)
     } catch {
       showAll()
     }
+
     return () => {
       ctx?.revert()
       showAll()

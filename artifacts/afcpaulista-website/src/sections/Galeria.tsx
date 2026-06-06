@@ -12,6 +12,7 @@ import {
   Users,
   Award,
 } from 'lucide-react'
+import { useScrollTriggerRefresh } from '../hooks/useScrollTriggerRefresh'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -26,6 +27,8 @@ export default function Galeria() {
   const sectionRef = useRef<HTMLDivElement>(null)
   const [filter, setFilter] = useState('all')
   const [lightbox, setLightbox] = useState<number | null>(null)
+
+  useScrollTriggerRefresh(sectionRef)
 
   const categories = [
     { key: 'all', icon: Grid3X3 },
@@ -117,32 +120,41 @@ export default function Galeria() {
   const filteredPhotos = filter === 'all' ? photos : photos.filter((p) => p.category === filter)
 
   useEffect(() => {
-    if (!sectionRef.current) return
+    const section = sectionRef.current
+    if (!section) return
+
     const showAll = () => {
-      sectionRef.current?.querySelectorAll<HTMLElement>('.gal-card').forEach((el) => {
+      section.querySelectorAll<HTMLElement>('.gal-card').forEach((el) => {
         el.style.opacity = '1'
         el.style.transform = 'none'
       })
     }
+
     let ctx: gsap.Context | null = null
     try {
       ctx = gsap.context(() => {
-        gsap.fromTo(
-          '.gal-card',
-          { opacity: 0, scale: 0.9 },
-          {
-            opacity: 1,
-            scale: 1,
-            duration: 0.5,
-            stagger: 0.05,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: '.gal-grid', start: 'top 95%', once: true },
-          }
-        )
-      }, sectionRef)
+        const grid = section.querySelector<HTMLElement>('.gal-grid')
+        const cards = Array.from(section.querySelectorAll<HTMLElement>('.gal-card'))
+
+        if (cards.length > 0) {
+          gsap.fromTo(
+            cards,
+            { opacity: 0, scale: 0.9 },
+            {
+              opacity: 1,
+              scale: 1,
+              duration: 0.5,
+              stagger: 0.05,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: grid ?? cards[0], start: 'top 95%', once: true },
+            }
+          )
+        }
+      }, section)
     } catch {
       showAll()
     }
+
     return () => {
       ctx?.revert()
       showAll()

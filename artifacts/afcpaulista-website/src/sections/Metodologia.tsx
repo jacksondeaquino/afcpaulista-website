@@ -3,12 +3,15 @@ import { useTranslation } from 'react-i18next'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Goal, Brain, Activity, BarChart3 } from 'lucide-react'
+import { useScrollTriggerRefresh } from '../hooks/useScrollTriggerRefresh'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function Metodologia() {
   const { t } = useTranslation()
   const sectionRef = useRef<HTMLDivElement>(null)
+
+  useScrollTriggerRefresh(sectionRef)
 
   const manipItems = [
     { key: 'campo' },
@@ -26,28 +29,37 @@ export default function Metodologia() {
   ]
 
   useEffect(() => {
-    if (!sectionRef.current) return
+    const section = sectionRef.current
+    if (!section) return
+
     const showAll = () => {
-      sectionRef.current?.querySelectorAll<HTMLElement>('.met-title, .met-card').forEach((el) => {
+      section.querySelectorAll<HTMLElement>('.met-title, .met-card').forEach((el) => {
         el.style.opacity = '1'
         el.style.transform = 'none'
       })
     }
+
     let ctx: gsap.Context | null = null
     try {
       ctx = gsap.context(() => {
-        gsap.fromTo(
-          '.met-title',
-          { opacity: 0, y: 40 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: '.met-title', start: 'top 95%', once: true },
-          }
-        )
-        gsap.utils.toArray<HTMLElement>('.met-card').forEach((card, i) => {
+        const title = section.querySelector<HTMLElement>('.met-title')
+        const cards = Array.from(section.querySelectorAll<HTMLElement>('.met-card'))
+
+        if (title) {
+          gsap.fromTo(
+            title,
+            { opacity: 0, y: 40 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.8,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: title, start: 'top 95%', once: true },
+            }
+          )
+        }
+
+        cards.forEach((card, i) => {
           gsap.fromTo(
             card,
             { opacity: 0, y: 40 },
@@ -61,10 +73,11 @@ export default function Metodologia() {
             }
           )
         })
-      }, sectionRef)
+      }, section)
     } catch {
       showAll()
     }
+
     return () => {
       ctx?.revert()
       showAll()
