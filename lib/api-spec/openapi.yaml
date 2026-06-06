@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: training
+    description: Training schedule operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,21 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /training-sessions:
+    get:
+      operationId: listTrainingSessions
+      tags: [training]
+      summary: List training sessions
+      description: Returns the recurring weekly training schedule
+      responses:
+        "200":
+          description: List of training sessions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TrainingSession"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +50,31 @@ components:
           type: string
       required:
         - status
+    TrainingSession:
+      type: object
+      properties:
+        id:
+          type: integer
+        category:
+          type: string
+        title:
+          type: string
+        weekday:
+          type: integer
+          description: "0 = Sunday ... 6 = Saturday (JS Date#getDay convention)"
+          minimum: 0
+          maximum: 6
+        startTime:
+          type: string
+          pattern: "^([01]\\d|2[0-3]):[0-5]\\d$"
+          description: "Session start time as HH:MM (24h, local club time)"
+        location:
+          type: string
+      required:
+        - id
+        - category
+        - title
+        - weekday
+        - startTime
+        - location
 
