@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 45 100% 50%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 45 100% 50%;
+    --accent-foreground: 0 0% 4%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 45 100% 50%;
+    --radius: 0.625rem;
+    
+    --afc-black: #0A0A0A;
+    --afc-dark: #111111;
+    --afc-gold: #D4A017;
+    --afc-gold-light: #FFD700;
+    --afc-gold-dark: #B8860B;
+    --afc-white: #FFFFFF;
+    --afc-gray: #888888;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-[var(--afc-black)] text-white;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.font-display {
+  font-family: 'Oswald', sans-serif;
+}
+
+.font-body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Gold text gradient */
+.text-gold-gradient {
+  background: linear-gradient(135deg, var(--afc-gold) 0%, var(--afc-gold-light) 50%, var(--afc-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gold glow */
+.gold-glow {
+  text-shadow: 0 0 20px rgba(212, 160, 23, 0.4), 0 0 40px rgba(212, 160, 23, 0.2);
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--afc-black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--afc-gold-dark);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--afc-gold);
+}
+
+/* Glass effect */
+.glass-gold {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+/* Gold border glow */
+.border-gold-glow {
+  box-shadow: 0 0 15px rgba(212, 160, 23, 0.3), inset 0 0 15px rgba(212, 160, 23, 0.05);
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(212, 160, 23, 0.15);
+}
+
+/* Button gold gradient */
+.btn-gold {
+  background: linear-gradient(135deg, var(--afc-gold) 0%, var(--afc-gold-light) 100%);
+  color: var(--afc-black);
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.btn-gold:hover {
+  background: linear-gradient(135deg, var(--afc-gold-light) 0%, var(--afc-gold) 100%);
+  box-shadow: 0 0 25px rgba(212, 160, 23, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Section divider gold */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--afc-gold), transparent);
+}
+
+/* Shield/badge effect */
+.shield-bg {
+  background: linear-gradient(180deg, rgba(212, 160, 23, 0.1) 0%, rgba(212, 160, 23, 0.02) 100%);
+  border: 1px solid rgba(212, 160, 23, 0.2);
+}
+
+/* Stripe pattern */
+.stripe-pattern {
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(212, 160, 23, 0.03) 10px,
+    rgba(212, 160, 23, 0.03) 20px
+  );
+}

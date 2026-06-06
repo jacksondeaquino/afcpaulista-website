@@ -1,0 +1,881 @@
+{
+  "lang": "EN",
+  "nav": {
+    "inicio": "Home",
+    "clube": "The Club",
+    "escolinha": "Youth Academy",
+    "categorias": "Categories",
+    "alojamento": "Housing",
+    "metodologia": "Methodology",
+    "patrocinio": "Sponsorship",
+    "cadastro": "Registration",
+    "avaliacao_video": "Video",
+    "pagamentos": "Payments",
+    "doacoes": "AFC Heart",
+    "contato": "Contact",
+    "cta": "Join AFC",
+    "galeria": "Gallery",
+    "reviews": "Reviews"
+  },
+  "hero": {
+    "badge": "Family Football Club",
+    "title1": "AFC",
+    "title2": "Paulista",
+    "subtitle": "More than a club, a family. We form players for the future and men for life, with discipline, respect and purpose.",
+    "location": "Bom Jesus dos Perdoes, SP",
+    "opening": "Opening: June 22, 2026",
+    "cta1": "Enroll in the Academy",
+    "cta2": "Player Tryout",
+    "scroll": "Scroll to explore"
+  },
+  "stats": {
+    "escolinha": "ACADEMY SUB 7 TO SUB 14 + BASE SUB 15/17/20",
+    "categorias": "CATEGORIES SUB 15 / 17 / 20",
+    "atletas": "120 HOUSED ATHLETES",
+    "refeicoes": "4 MEALS PER DAY",
+    "abertura": "OPENING JUNE 22, 2026",
+    "local": "BOM JESUS DOS PERDOES - SP",
+    "familia": "MORE THAN A CLUB, A FAMILY"
+  },
+  "sobre": {
+    "label": "Who We Are",
+    "title1": "More Than A",
+    "title2": "Club",
+    "title3": "A",
+    "title4": "Family",
+    "description": "AFC Paulista was born from a great desire to make a difference in football. We are working with the dreams of boys and entire families who place their precious gems — their children — in our hands. Parents who trust, who pray to God that their children are well cared for, with affection, love, safety, quality food, discipline and real football. Here they learn the tactical, physical, theoretical aspects and everything that football delivers for life. We are a family club for families. A place where every athlete is treated like a son, where the word 'abandonment' does not exist and where the dream of playing football is built with responsibility, respect and a lot of love.",
+    "diretoria_title": "The AFC Paulista Family",
+    "diretoria_sub": "Those who take care of your child as if he were our own",
+    "pilares": {
+      "disciplina": {
+        "title": "Discipline",
+        "desc": "On and off the field, we cultivate the habit of discipline to form committed athletes."
+      },
+      "respeito": {
+        "title": "Respect",
+        "desc": "Always. Respect for teammates, opponents, referees and the history of football."
+      },
+      "equipe": {
+        "title": "Teamwork",
+        "desc": "Nobody wins alone. We teach the strength of unity and collaboration from an early age."
+      },
+      "desenvolvimento": {
+        "title": "Development",
+        "desc": "Technical, physical, tactical and psychological training for complete athletes."
+      },
+      "sonhos": {
+        "title": "Dreams",
+        "desc": "We believe that sport can change a child's future."
+      },
+      "humana": {
+        "title": "Human Development",
+        "desc": "We form players for the future and men for life, with purpose."
+      }
+    },
+    "missao": {
+      "title": "Our Mission",
+      "text": "We believe that sport can change a child's future! We form players for the future and men for life, with discipline, respect and purpose. Here, your child learns, has fun and grows in sport with discipline, respect and love for football!"
+    },
+    "paragraph1": "AFC Paulista was born from a great desire to make a difference in football. We work with the dreams of boys and entire families who place their precious gems — their children — in our hands.",
+    "paragraph2": "Parents who trust and pray to God that their children are well cared for. With affection, love, safety, quality food, discipline and real football. Here they learn the tactical, physical, theoretical aspects and everything that football delivers for life.",
+    "paragraph3": "We are a family club for families. A place where every athlete is treated like a son, where the word \"abandonment\" does not exist in our vocabulary and where the dream of playing football is built with responsibility, respect and a lot of love.",
+    "stat1": "Housed Athletes",
+    "stat2": "Categories",
+    "stat3": "Meals/Day",
+    "stat4": "Founded in"
+  },
+  "escolinha": {
+    "label": "AFC Academy",
+    "title1": "From",
+    "title2": "Sub 7",
+    "title3": "to",
+    "title4": "Sub 14",
+    "subtitle": "The place where talents develop and dreams come true! For boys and girls.",
+    "geral_label": "General Public",
+    "geral_price": "219",
+    "geral_period": "/month",
+    "morador_label": "Bom Jesus dos Perdoes Residents",
+    "morador_price": "169",
+    "morador_period": "/month",
+    "morador_note": "*Proof of residence required",
+    "features": [
+      "Access to all training",
+      "Technical coaching",
+      "Development methodology",
+      "Performance assessment"
+    ],
+    "morador_features": [
+      "Everything from the general plan",
+      "Special discount of R$50/month",
+      "Facilitated conditions"
+    ],
+    "not_included": "Not included",
+    "uniforme": "Uniform (required)",
+    "uniforme_desc": "AFC Kit - R$ 179.00",
+    "campeonatos": "Championships",
+    "campeonatos_desc": "Registration fee separate",
+    "kit_title": "AFC Kit - Required for Everyone",
+    "kit_subtitle": "1 Game Uniform + 1 Water Bottle",
+    "kit_geral_label": "General Public",
+    "kit_geral_price": "179",
+    "kit_morador_label": "Bom Jesus dos Perdoes Residents",
+    "kit_morador_price": "129",
+    "kit_geral_desc": "Complete AFC Kit",
+    "kit_morador_desc": "With proof of residence",
+    "melhor_preco": "Best Price",
+    "beneficios_title": "Here, Your Child Does Much More Than Play Football",
+    "beneficios": {
+      "humana": {
+        "title": "Human Development",
+        "desc": "Integral development of the athlete as a human being."
+      },
+      "familiar": {
+        "title": "Family Environment",
+        "desc": "A home for athletes, with welcome and affection."
+      },
+      "acompanhamento": {
+        "title": "Coaching",
+        "desc": "Constant monitoring of each athlete."
+      },
+      "disciplina": {
+        "title": "Discipline",
+        "desc": "Education for life through sport."
+      },
+      "preparacao": {
+        "title": "Real Preparation",
+        "desc": "Modern methodology for high-level football."
+      },
+      "avaliacoes": {
+        "title": "Assessments",
+        "desc": "Possibility of periodic performance evaluations."
+      }
+    }
+  },
+  "categorias": {
+    "label": "Base Categories",
+    "title1": "Tryout",
+    "title2": "Week",
+    "subtitle": "Show your talent and be part of our project! We call up athletes for the base categories.",
+    "abertura_label": "Official Club Opening",
+    "abertura_data": "June 22",
+    "abertura_ano": "2026",
+    "abertura_text": "Come be part of a new story! Come be AFC!",
+    "nascidos": "Born in",
+    "anos": "years old",
+    "valor_semanal": "Weekly Price",
+    "semanal_price": "750",
+    "semanal_period": "per tryout week",
+    "pagar_agora": "Pay Now",
+    "morador_label": "For Bom Jesus dos Perdoes Athletes",
+    "morador_price": "375",
+    "morador_period": "per week (50% discount!)",
+    "morador_note": "*Proof of residence required",
+    "info1": "1 Tryout Week",
+    "info2": "TC: Bom Jesus dos Perdoes",
+    "info3": "Experienced Coaching Staff"
+  },
+  "alojamento": {
+    "label": "Housing & Structure",
+    "title1": "Athletes",
+    "title2": "Home",
+    "description": "Complete structure for 120 athletes with housing, meals, monitoring and everything the player needs to develop.",
+    "escolha_title1": "Choose Your",
+    "escolha_title2": "Package",
+    "escolha_subtitle": "From basic to premium, the ideal package for the athlete's development",
+    "pacotes": {
+      "essencial": {
+        "name": "Essential",
+        "price": "1,100",
+        "includes": [
+          "Complete housing",
+          "4 meals/day",
+          "Wi-Fi & Studies",
+          "Family environment"
+        ],
+        "extras": [
+          "Gym",
+          "Nutritional monitoring",
+          "Swimming",
+          "Sand box conditioning",
+          "Private physical trainer",
+          "Private football classes"
+        ]
+      },
+      "performance": {
+        "name": "Performance",
+        "price": "1,250",
+        "includes": [
+          "Everything from Essential",
+          "Complete gym",
+          "Nutritional monitoring",
+          "Medical monitoring"
+        ],
+        "extras": [
+          "Swimming",
+          "Sand box conditioning",
+          "Private physical trainer",
+          "Private football classes"
+        ]
+      },
+      "elite": {
+        "name": "Elite",
+        "price": "1,500",
+        "includes": [
+          "Everything from Performance",
+          "Swimming included",
+          "Sand box conditioning",
+          "Private physical trainer (2x/week)"
+        ],
+        "extras": [
+          "Private football classes"
+        ]
+      },
+      "premium": {
+        "name": "Premium",
+        "price": "1,800",
+        "includes": [
+          "Everything from Elite",
+          "Private football classes",
+          "Private physical trainer (unlimited)",
+          "Sports psychology",
+          "Preventive physiotherapy"
+        ],
+        "extras": []
+      }
+    },
+    "recomendado": "Recommended",
+    "incluido": "Included",
+    "nao_incluido": "Not included",
+    "completo": "Complete package - no limits",
+    "mes": "/month",
+    "comodidades": {
+      "alojamento": {
+        "title": "Housing for 120",
+        "desc": "Capacity for 120 athletes with comfort and safety."
+      },
+      "refeicoes": {
+        "title": "4 Meals/Day",
+        "desc": "Breakfast, lunch, pre-training snack and complete dinner."
+      },
+      "wifi": {
+        "title": "Wi-Fi & Studies",
+        "desc": "Quality internet and study space."
+      },
+      "familiar": {
+        "title": "Family Environment",
+        "desc": "A welcoming home where every athlete feels like family."
+      }
+    },
+    "cardapio_title1": "Weekly",
+    "cardapio_title2": "Player Menu",
+    "cardapio_subtitle": "4 meals per day for more performance, muscle recovery and energy!",
+    "cardapio_header": {
+      "dia": "Day",
+      "cafe": "Breakfast",
+      "almoco": "Lunch",
+      "lanche": "Pre-Training Snack",
+      "jantar": "Dinner"
+    },
+    "cardapio_disclaimer": "*Menu may undergo weekly changes. Full menu available at the office."
+  },
+  "metodologia": {
+    "label": "Methodology",
+    "title1": "Small-Sided",
+    "title2": "Games",
+    "subtitle": "For youth football development. Our modern methodology uses small-sided games (SSG) as the main training tool.",
+    "beneficios": {
+      "title": "Benefits of Small-Sided Games",
+      "list": [
+        "Improves aerobic capacity",
+        "Develops decision-making",
+        "Integrates physical + technical + tactical",
+        "Increases technical actions",
+        "Stimulates collective behavior"
+      ],
+      "note": "SSG ≈ HIIT for aerobic capacity"
+    },
+    "limitacoes": {
+      "title": "Important Limitations",
+      "list": [
+        "Low exposure to maximum speed",
+        "Little long sprint stimulus",
+        "Does not replace strength/power training",
+        "May increase mechanical fatigue",
+        "Does not fully replicate the formal game"
+      ],
+      "note": "SSG is not the only solution!"
+    },
+    "manipulacao": {
+      "title": "Constraint Manipulation",
+      "items": {
+        "campo": {
+          "title": "Larger Field",
+          "desc": "High speed and locomotor demands"
+        },
+        "jogadores": {
+          "title": "Fewer Players",
+          "desc": "Intensity and technical actions"
+        },
+        "toques": {
+          "title": "Touch Limit",
+          "desc": "Decision speed and circulation"
+        },
+        "superioridade": {
+          "title": "Numerical Superiority",
+          "desc": "Pass success and ball possession"
+        }
+      }
+    },
+    "monitoramento": {
+      "title": "Monitoring is Essential",
+      "items": {
+        "aceleracoes": {
+          "label": "Accelerations",
+          "value": "++"
+        },
+        "desaceleracoes": {
+          "label": "Decelerations",
+          "value": "++"
+        },
+        "distancia": {
+          "label": "Distance",
+          "value": "++"
+        },
+        "carga": {
+          "label": "Internal Load",
+          "value": "164 bpm"
+        },
+        "tatico": {
+          "label": "Tactical Behavior",
+          "value": "Analysis"
+        }
+      }
+    },
+    "conclusao": {
+      "title": "Conclusion",
+      "text": "Small-sided games should be part of a multifactorial program. SSGs are fundamental, but do not replace specific high-performance training. Complement with sprint training, strength, power and high-speed exposure."
+    }
+  },
+  "patrocinio": {
+    "label": "Become a Sponsor",
+    "title1": "Sponsorship",
+    "title2": "Tiers",
+    "subtitle": "Your company can be part of this transformation! Together, we can change a child's story. Investing in sport is investing in the future.",
+    "custo": {
+      "label": "AFC Paulista monthly project cost",
+      "valor": "R$ 75,000",
+      "sub": "per month (excluding food)",
+      "note": "Every resource is invested in the future of our athletes!"
+    },
+    "cta_pagamento": "Become a Sponsor",
+    "cta_sub": "Click and talk to us via WhatsApp to subscribe to your quota",
+    "whatsapp_msg": "Hello! I am interested in becoming a sponsor of AFC Paulista. I would like to know more about the sponsorship quotas.",
+    "cotas": {
+      "diamante": {
+        "name": "Diamond Master",
+        "price": "R$ 10K - 20K",
+        "features": [
+          "Featured logo (all jerseys)",
+          "Total media highlight",
+          "Presence at all events",
+          "Exclusive official promotion"
+        ]
+      },
+      "ouro": {
+        "name": "Gold",
+        "price": "R$ 6K - 8K",
+        "features": [
+          "Featured logo (sleeve)",
+          "Social media presence",
+          "Tournament and game promotion",
+          "Official events"
+        ]
+      },
+      "prata": {
+        "name": "Silver",
+        "price": "R$ 4K - 5K",
+        "features": [
+          "Logo on jersey (lower)",
+          "Social media promotion",
+          "Tournament and game banners",
+          "Official media"
+        ]
+      },
+      "bronze": {
+        "name": "Bronze",
+        "price": "R$ 2.5K",
+        "features": [
+          "Logo on lower part of jersey",
+          "Social media promotion",
+          "Mention at events"
+        ]
+      },
+      "lata": {
+        "name": "Tin",
+        "price": "R$ 1K",
+        "features": [
+          "Logo on supporters list",
+          "Social media mention"
+        ]
+      }
+    },
+    "premium": "Premium",
+    "beneficios_title": "Benefits for Your",
+    "beneficios_title2": "Company",
+    "beneficios": [
+      {
+        "title": "Brand Visibility",
+        "desc": "On social media, uniforms, banners and events"
+      },
+      {
+        "title": "Noble Cause Association",
+        "desc": "Your brand will be seen as a supporter of social sport"
+      },
+      {
+        "title": "Community Connection",
+        "desc": "Family trust and closeness with those who love"
+      },
+      {
+        "title": "Brand Strengthening",
+        "desc": "Your company gains credibility and respect"
+      }
+    ]
+  },
+  "avaliacao_video": {
+    "label": "Video Tryout",
+    "badge": "NEW - For those far away",
+    "title1": "Show Your",
+    "title2": "Talent",
+    "title3": "",
+    "subtitle": "Can't come to the in-person tryout? No problem! Record your video and send it to our technical staff. Become an AFC monthly member without leaving home!",
+    "cta_enviar": "Send My Video",
+    "cta_como": "How It Works",
+    "scroll": "Scroll to see more",
+    "como_titulo": "How It Works",
+    "como_sub": "3 simple steps to be evaluated",
+    "passos": [
+      {
+        "num": "01",
+        "title": "Record Your Video",
+        "desc": "Use your phone to record the exercises we ask for below. Maximum 5 minutes."
+      },
+      {
+        "num": "02",
+        "title": "Fill Out the Form",
+        "desc": "Send your info, desired category, and the video link or file."
+      },
+      {
+        "num": "03",
+        "title": "Wait for Analysis",
+        "desc": "Our technical staff evaluates within 7 business days and contacts you with the result!"
+      }
+    ],
+    "oque_gravar": "What to Record in the Video",
+    "oque_sub": "Show your skills in up to 5 minutes",
+    "drills": [
+      {
+        "icon": "⚽",
+        "title": "Cone Dribbling",
+        "desc": "Record dribbling through 5 cones (or bottles) in a straight line, there and back."
+      },
+      {
+        "icon": "🎯",
+        "title": "Shooting at Goal",
+        "desc": "5 shots from inside the box and 3 from outside. Show precision and power."
+      },
+      {
+        "icon": "🏃",
+        "title": "30m Sprint",
+        "desc": "Run 30 meters in a straight line. Film from the side or front."
+      },
+      {
+        "icon": "🦶",
+        "title": "Ball Control",
+        "desc": "10 ball controls from different heights (high kick, ground pass, side)."
+      },
+      {
+        "icon": "🤝",
+        "title": "Short and Long Pass",
+        "desc": "5 short passes (5m) and 5 long passes (15m+). Show precision."
+      },
+      {
+        "icon": "💪",
+        "title": "Physical & Agility",
+        "desc": "20 jumping jacks, 10 squats, run with direction changes."
+      }
+    ],
+    "dicas_titulo": "Tips for a Great Video",
+    "dicas": [
+      "Record on grass or artificial turf field",
+      "Use official football (size 4 or 5)",
+      "Horizontal filming (landscape), not vertical",
+      "Good lighting - daytime, outdoors",
+      "Ask someone to film or use a tripod",
+      "Wear a dark shirt to stand out from the background",
+      "Maximum 5 minutes, edited or one take",
+      "Say your full name and age at the beginning"
+    ],
+    "form_titulo": "Send Your Tryout Video",
+    "form_sub": "Our technical staff will analyze your performance and respond within 7 business days",
+    "nome": "Athlete Full Name",
+    "nome_ph": "Your full name",
+    "data_nasc": "Date of Birth",
+    "cidade": "City / State",
+    "cidade_ph": "Ex: São Paulo / SP",
+    "categoria": "Desired Category",
+    "cat_sel": "Select",
+    "posicao": "Your Position",
+    "pos_sel": "Your position",
+    "posicoes": [
+      "Goalkeeper",
+      "Defender",
+      "Full-back",
+      "Defensive Midfielder",
+      "Midfielder",
+      "Winger",
+      "Forward",
+      "To be defined"
+    ],
+    "video_opcao": "How do you want to send the video?",
+    "video_link": "Video link (YouTube, Drive, etc.)",
+    "video_link_ph": "Paste the link here",
+    "video_upload": "Or upload the file",
+    "video_obs": "Accepted: MP4, MOV, AVI. Max: 100MB. If larger, use the link.",
+    "experiencia": "Club Experience",
+    "experiencia_ph": "Previous clubs, practice time",
+    "mensagem": "Why do you want to be part of AFC Paulista?",
+    "mensagem_ph": "Tell us about your dreams and goals...",
+    "whatsapp_aviso": "You can also send directly via WhatsApp:",
+    "submit": "Send Tryout Video",
+    "sucesso_titulo": "Video Sent Successfully!",
+    "sucesso_text": "Our technical staff has received your video and will analyze it with great attention. Within 7 business days we will contact you with your evaluation result. Good luck!",
+    "sucesso_whats": "Send more via WhatsApp",
+    "sucesso_novo": "Send another video"
+  },
+  "cadastro": {
+    "label": "Athlete Registration",
+    "title1": "Register at",
+    "title2": "AFC Paulista",
+    "subtitle": "Fill out the form below to start your journey at the club. We will analyze your profile and respond within 48h.",
+    "step1": "Choose Registration Type",
+    "tipo_escolinha": "Youth Academy",
+    "tipo_escolinha_sub": "Sub 7 to Sub 14",
+    "tipo_escolinha_kit": "+ Required kit R$ 179 (R$ 129 BJ)",
+    "tipo_escolinha_preco": "Starting at R$ 169/month",
+    "tipo_categoria": "Base Categories",
+    "tipo_categoria_sub": "Sub 15 / Sub 17 / Sub 20",
+    "tipo_categoria_preco_sem": "Weekly: R$ 750 (R$ 375 residents)",
+    "tipo_categoria_preco": "Starting at R$ 375/week",
+    "tipo_alojamento": "Housing",
+    "tipo_alojamento_sub": "4 packages available",
+    "tipo_alojamento_range": "From R$ 1,100 to R$ 1,800/month",
+    "tipo_alojamento_preco": "Starting at R$ 1,100/month",
+    "form_tipo_badge": {
+      "escolinha": "Academy - Sub 7 to Sub 14",
+      "categoria": "Base Categories - Sub 15/17/20",
+      "alojamento": "Housing"
+    },
+    "dados_atleta": "Athlete Information",
+    "nome_atleta": "Full Name",
+    "nome_atleta_ph": "Athlete's name",
+    "data_nasc": "Date of Birth",
+    "dados_resp": "Guardian Information",
+    "nome_resp": "Guardian Name",
+    "nome_resp_ph": "Full name",
+    "telefone": "Phone/WhatsApp",
+    "telefone_ph": "(11) 99999-9999",
+    "email": "E-mail",
+    "email_ph": "email@example.com",
+    "cidade": "City",
+    "cidade_ph": "Bom Jesus dos Perdoes",
+    "endereco": "Full Address",
+    "endereco_ph": "Street, number, neighborhood",
+    "dados_futebol": "Football Information",
+    "categoria": "Desired Category",
+    "categoria_sel": "Select",
+    "posicao": "Position",
+    "posicao_sel": "Select",
+    "plano": "Plan",
+    "plano_sel": "Select plan",
+    "experiencia": "Previous Experience",
+    "experiencia_ph": "Previous clubs, practice time",
+    "observacoes": "Notes",
+    "observacoes_ph": "Additional information, special needs, etc.",
+    "posicoes": [
+      "Goalkeeper",
+      "Defender",
+      "Full-back",
+      "Defensive Midfielder",
+      "Midfielder",
+      "Winger",
+      "Forward",
+      "To be defined"
+    ],
+    "planos_escolinha": [
+      {
+        "label": "General Public - R$ 219.00/month + Kit R$ 179.00",
+        "value": "escolinha-geral"
+      },
+      {
+        "label": "BJ Perdoes Residents - R$ 169.00/month + Kit R$ 129.00",
+        "value": "escolinha-morador"
+      }
+    ],
+    "planos_categoria": [
+      {
+        "label": "General Public - R$ 750.00/week",
+        "value": "categoria-geral"
+      },
+      {
+        "label": "BJ Perdoes Residents - R$ 375.00/week",
+        "value": "categoria-morador"
+      }
+    ],
+    "planos_alojamento": [
+      {
+        "label": "Essential - R$ 1,100.00/month",
+        "value": "alojamento-essencial"
+      },
+      {
+        "label": "Performance - R$ 1,250.00/month",
+        "value": "alojamento-performance"
+      },
+      {
+        "label": "Elite - R$ 1,500.00/month",
+        "value": "alojamento-elite"
+      },
+      {
+        "label": "Premium - R$ 1,800.00/month",
+        "value": "alojamento-premium"
+      }
+    ],
+    "submit": "Submit Registration",
+    "cancelar": "Cancel",
+    "obrigatorio": "* Required fields. By submitting, you agree to the club's terms.",
+    "sucesso": {
+      "title": "Registration Received!",
+      "text": "Thank you for your interest in AFC Paulista! Our team will contact you within 48 hours to continue the process.",
+      "whatsapp": "WhatsApp: (11) 94740-8876",
+      "pagar": "Pay via WhatsApp",
+      "novo": "New Registration"
+    }
+  },
+  "contato": {
+    "label": "Get in Touch",
+    "title1": "Get in",
+    "title2": "Contact",
+    "subtitle": "Be part of the AFC family! Limited spots, special launch conditions.",
+    "contato_principal": "Main Contact",
+    "whatsapp": "WhatsApp",
+    "email_label": "E-mail",
+    "endereco": "Address",
+    "gps": "GPS",
+    "clique_gps": "click for GPS",
+    "cep": "ZIP: 12956-275",
+    "redes": "Social Media",
+    "diretoria": "Board",
+    "presidente": "President",
+    "vice": "Vice President",
+    "diretor": "Director",
+    "diretor_int": "International Director",
+    "cbf_agent": "CBF Agent",
+    "registro": "CBF Registration",
+    "footer_endereco": "Municipal Road Bento Rodrigues Dos Santos, 193 - Bom Jesus Dos Perdoes, SP",
+    "form_titulo": "Send a message",
+    "form_sucesso": "Message sent! Redirecting to WhatsApp...",
+    "form_nome": "Your name",
+    "form_email": "Your email",
+    "form_assunto": "Subject",
+    "form_mensagem": "Your message",
+    "form_botao": "Send via WhatsApp"
+  },
+  "pagamentos": {
+    "label": "Payments",
+    "title1": "Pay via",
+    "title2": "WhatsApp",
+    "subtitle": "It's simple! Choose your plan, click the button and you'll be redirected to the club's WhatsApp with the payment message pre-filled. Our team will confirm and send instructions.",
+    "como_titulo": "How to Pay",
+    "passo1_tit": "Choose Your Plan",
+    "passo1_desc": "Select the ideal plan for you from the options below.",
+    "passo2_tit": "Click the Green Button",
+    "passo2_desc": "You'll be directed to WhatsApp with the ready message.",
+    "passo3_tit": "Confirm with the Team",
+    "passo3_desc": "Our team responds and sends payment details.",
+    "escolinha_tit": "Youth Academy",
+    "escolinha_sub": "Sub 7 to Sub 14",
+    "escolinha_geral": "General Public",
+    "escolinha_geral_valor": "R$ 219.00/month",
+    "escolinha_morador": "BJ Perdoes Residents",
+    "escolinha_morador_valor": "R$ 169.00/month",
+    "escolinha_kit": "+ AFC Kit R$ 179 (R$ 129 BJ)",
+    "categorias_tit": "Weekly Tryout",
+    "categorias_sub": "Sub 15 / Sub 17 / Sub 20",
+    "cat_geral": "General Public",
+    "cat_geral_valor": "R$ 750.00/week",
+    "cat_morador": "BJ Perdoes Residents",
+    "cat_morador_valor": "R$ 375.00/week",
+    "alojamento_tit": "Housing",
+    "alojamento_sub": "Monthly Housing Fee",
+    "aloj_essencial": "Essential",
+    "aloj_essencial_valor": "R$ 1,100.00/month",
+    "aloj_performance": "Performance",
+    "aloj_performance_valor": "R$ 1,250.00/month",
+    "aloj_elite": "Elite",
+    "aloj_elite_valor": "R$ 1,500.00/month",
+    "aloj_premium": "Premium",
+    "aloj_premium_valor": "R$ 1,800.00/month",
+    "kit_tit": "AFC Kit (Required)",
+    "kit_geral_valor": "R$ 179.00",
+    "kit_morador_valor": "R$ 129.00",
+    "pagar": "Pay via WhatsApp",
+    "duvidas": "Questions? Talk directly to us:",
+    "aviso": "All payments are processed via WhatsApp. Our team sends receipt and confirms your registration within 24h."
+  },
+  "doacoes": {
+    "label": "Donations",
+    "badge": "AFC Heart",
+    "title1": "AFC",
+    "title2": "Heart",
+    "subtitle": "Our club lives from the generosity of those who believe in the power of football to transform lives. Every donation, no matter how small, helps keep our 120 athletes training, fed, and with a future in sport.",
+    "cta_doar": "I Want to Donate Now",
+    "como_titulo": "How You Can Help",
+    "dinheiro_tit": "Cash Donation",
+    "dinheiro_sub": "Monthly packages from R$ 50",
+    "materiais_tit": "Sports Materials",
+    "materiais_sub": "Balls, uniforms, boots, cones",
+    "comida_tit": "Food Donation",
+    "comida_sub": "Meals, snacks, supplements",
+    "transporte_tit": "Transport & Fuel",
+    "transporte_sub": "Gasoline, buses, vans for games",
+    "pacotes_mensais": "Monthly Donation Packages",
+    "pacotes_sub": "Choose the amount that fits your budget. 100% of donations go directly to the athletes.",
+    "pacote_bronze": "Bronze",
+    "pacote_bronze_valor": "R$ 50",
+    "pacote_bronze_desc": "Helps with athlete snacks for 1 week",
+    "pacote_prata": "Silver",
+    "pacote_prata_valor": "R$ 100",
+    "pacote_prata_desc": "Contributes to 1 athlete's meals for 1 week",
+    "pacote_ouro": "Gold",
+    "pacote_ouro_valor": "R$ 250",
+    "pacote_ouro_desc": "Covers food and transport for 1 athlete/month",
+    "pacote_diamante": "Diamond",
+    "pacote_diamante_valor": "R$ 500",
+    "pacote_diamante_desc": "Maintains 1 complete athlete for 1 full month",
+    "pacote_heroi": "AFC Hero",
+    "pacote_heroi_valor": "R$ 1,000",
+    "pacote_heroi_desc": "Sponsors 2 complete athletes for 1 month",
+    "doar_agora": "Donate via WhatsApp",
+    "mensal": "/month",
+    "impacto_titulo": "Your Impact",
+    "impacto_sub": "See what your donation provides",
+    "impactos": [
+      {
+        "valor": "R$ 50",
+        "desc": "Snacks for 10 athletes for 1 day"
+      },
+      {
+        "valor": "R$ 100",
+        "desc": "Complete meal for 5 athletes"
+      },
+      {
+        "valor": "R$ 250",
+        "desc": "Food + transport for 1 athlete/month"
+      },
+      {
+        "valor": "R$ 500",
+        "desc": "Complete maintenance of 1 athlete/month"
+      },
+      {
+        "valor": "R$ 1,000",
+        "desc": "Sponsorship of 2 athletes for 1 month"
+      }
+    ],
+    "materiais_list": {
+      "titulo": "Materials We Need",
+      "itens": [
+        "Footballs (size 4 and 5)",
+        "Football boots (all sizes)",
+        "Cones and ladders",
+        "Uniforms and socks",
+        "Shin guards",
+        "Goal nets",
+        "Gym equipment",
+        "Physiotherapy materials"
+      ]
+    },
+    "entrega_tit": "How to Deliver",
+    "entrega_desc": "You can deliver directly at the TC or send by mail. Contact us via WhatsApp to arrange:",
+    "whatsapp_btn": "Message on WhatsApp",
+    "transparencia": "Transparency: 100% of your donation goes directly to the athletes. No amount is diverted to administrative expenses."
+  },
+  "footer": {
+    "privacidade": "Privacy Policy"
+  },
+  "galeria": {
+    "label": "Our Gallery",
+    "title1": "Photo",
+    "title2": "Gallery",
+    "subtitle": "Discover the AFC Paulista structure, follow our renovation and feel the energy of our family club.",
+    "filter": {
+      "all": "All",
+      "structure": "Structure",
+      "reform": "Renovation",
+      "identity": "Identity",
+      "board": "Board"
+    },
+    "photos": {
+      "logo_oficial": "Official AFC Paulista Logo",
+      "logo_parede": "Logo on club wall",
+      "bola": "Official Penalty ball",
+      "varanda": "Club veranda",
+      "piscina": "Swimming pool",
+      "cozinha": "Industrial kitchen",
+      "salao": "Event hall",
+      "area_externa": "Outdoor area with garden",
+      "banco": "Restored iron bench",
+      "quarto_reforma": "Room under renovation",
+      "reforma_banheiro": "Bathroom renovation",
+      "paredes": "Wall preparation",
+      "quarto_tinta": "Room painting",
+      "reforma_externa": "External cleaning & renovation",
+      "fundacao": "Foundation and structure",
+      "terreno": "Terrain preparation",
+      "cacamba": "Terrain cleanup",
+      "area_verde": "Green area of the club",
+      "diretoria_4": "AFC Paulista Board",
+      "diretoria_3": "AFC Paulista Family"
+    },
+    "photos_count": "photos"
+  },
+  "patrocinadores": {
+    "label": "Sponsors"
+  },
+  "reviews": {
+    "label": "What families say",
+    "title1": "Family",
+    "title2": "Reviews",
+    "subtitle": "Parents who trust AFC Paulista with their children's future. Read what they have to say.",
+    "cta_text": "Want to leave your review? Contact us via WhatsApp!",
+    "cta_button": "Send Review"
+  },
+  "privacidade": {
+    "label": "GDPR/LGPD",
+    "title1": "Privacy",
+    "title2": "Policy",
+    "subtitle": "AFC Paulista's commitment to protecting the personal data of athletes, families and guardians, in compliance with data protection laws.",
+    "atualizado": "Last updated: June 1, 2026",
+    "coleta_titulo": "1. Data Collection",
+    "coleta_texto": "We collect personal data voluntarily provided by parents or guardians at the time of athlete registration, including: full name, date of birth, identity document, address, contact phone, legal guardian email, relevant medical information and image authorization.",
+    "uso_titulo": "2. Use of Information",
+    "uso_texto": "Data is used exclusively for school registration purposes, training and competition organization, communication with guardians, athlete safety and compliance with legal obligations. We do not sell, rent or share data with third parties for commercial purposes.",
+    "menores_titulo": "3. Protection of Minors",
+    "menores_texto": "All AFC Paulista athletes are minors. Data collection is only carried out with the express consent of parents or legal guardians. Images and videos of athletes are only used for club institutional purposes with prior written authorization.",
+    "seguranca_titulo": "4. Data Security",
+    "seguranca_texto": "We adopt technical and administrative measures to protect personal data against unauthorized access, alteration, disclosure or destruction. Data is stored in a secure environment with restricted access to authorized directors.",
+    "direitos_titulo": "5. Rights of Data Subjects",
+    "direitos_texto": "Parents or guardians may request at any time: access to registered data, correction of incorrect information, deletion of personal data, revocation of image use consent and data portability. To exercise these rights, contact us via WhatsApp (11) 94740-8876.",
+    "contato_titulo": "6. DPO Contact",
+    "contato_texto": "The AFC Paulista Data Protection Officer (DPO) can be contacted via email contato@afcpaulista.com.br or WhatsApp (11) 94740-8876. Questions about this policy will be answered within 10 business days.",
+    "concordancia": "By using AFC Paulista services and registering a minor athlete, the legal guardian declares that they are aware of and agree to the terms of this Privacy and Data Protection Policy."
+  }
+}
