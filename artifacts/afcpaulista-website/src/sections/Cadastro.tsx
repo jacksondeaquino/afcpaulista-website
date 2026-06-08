@@ -57,11 +57,18 @@ const WHATSAPP = '5511947408876'
 export default function Cadastro() {
   const { t } = useTranslation()
   const sectionRef = useRef<HTMLDivElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
   const [step, setStep] = useState(1)
+  const [displayStep, setDisplayStep] = useState(1)
   const [form, setForm] = useState<FormData>(initialForm)
+
+  const directionRef = useRef(1)
+  const animatingRef = useRef(false)
+  const firstRenderRef = useRef(true)
 
   const STEP_LABELS = t('cadastro.steps', { returnObjects: true }) as string[]
 
+  // Initial scroll-reveal for the cards (runs once on mount).
   useEffect(() => {
     if (!sectionRef.current) return
     const showAll = () => {
@@ -95,19 +102,81 @@ export default function Cadastro() {
       ctx?.revert()
       showAll()
     }
-  }, [step])
+  }, [])
+
+  // Slide the newly rendered step content in (skips the very first render).
+  useEffect(() => {
+    const el = contentRef.current
+    if (!el) return
+    if (firstRenderRef.current) {
+      firstRenderRef.current = false
+      return
+    }
+    const dir = directionRef.current
+    const tween = gsap.fromTo(
+      el,
+      { opacity: 0, x: 36 * dir },
+      {
+        opacity: 1,
+        x: 0,
+        duration: 0.32,
+        ease: 'power2.out',
+        onComplete: () => {
+          animatingRef.current = false
+        },
+        onInterrupt: () => {
+          animatingRef.current = false
+        },
+      }
+    )
+    return () => {
+      tween.kill()
+    }
+  }, [displayStep])
+
+  // Kill any in-flight transition tween when the component unmounts.
+  useEffect(() => {
+    return () => {
+      const el = contentRef.current
+      if (el) gsap.killTweensOf(el)
+      animatingRef.current = false
+    }
+  }, [])
+
+  // Animate the current step out, then swap in the target step.
+  const goToStep = (next: number) => {
+    if (next === step || animatingRef.current) return
+    directionRef.current = next > step ? 1 : -1
+    setStep(next)
+    const el = contentRef.current
+    if (!el) {
+      setDisplayStep(next)
+      return
+    }
+    animatingRef.current = true
+    gsap.to(el, {
+      opacity: 0,
+      x: -36 * directionRef.current,
+      duration: 0.22,
+      ease: 'power2.in',
+      onComplete: () => setDisplayStep(next),
+      onInterrupt: () => {
+        animatingRef.current = false
+      },
+    })
+  }
 
   const updateField = (field: keyof FormData, value: string) =>
     setForm((prev) => ({ ...prev, [field]: value }))
 
   const handleTipoSelect = (tipo: FormType) => {
     setForm((prev) => ({ ...prev, tipo, categoria: '', mensalidade: '' }))
-    setStep(2)
+    goToStep(2)
   }
 
   const resetForm = () => {
     setForm(initialForm)
-    setStep(1)
+    goToStep(1)
   }
 
   const planosEscolinha = t('cadastro.planos_escolinha', { returnObjects: true }) as {
@@ -220,10 +289,12 @@ export default function Cadastro() {
           </div>
         </div>
 
+        <div ref={contentRef} className="will-change-transform">
+
         {/* ────────────────────────────────────
             STEP 1 — Tipo / Modalidade
         ──────────────────────────────────── */}
-        {step === 1 && (
+        {displayStep === 1 && (
           <div>
             <h3 className="font-display text-lg uppercase tracking-[0.04em] text-white text-center mb-6">
               {t('cadastro.step1')}
@@ -282,7 +353,7 @@ export default function Cadastro() {
         {/* ────────────────────────────────────
             STEP 2 — Dados Pessoais
         ──────────────────────────────────── */}
-        {step === 2 && (
+        {displayStep === 2 && (
           <div>
             <div className="mb-5">
               <span className="font-body text-xs uppercase tracking-[0.1em] text-[#D4A017] px-3 py-1.5 rounded-full bg-[#D4A017]/10 border border-[#D4A017]/20">
@@ -374,14 +445,14 @@ export default function Cadastro() {
             <div className="flex gap-3 mt-6">
               <button
                 type="button"
-                onClick={() => setStep(1)}
+                onClick={() => goToStep(1)}
                 className="flex items-center gap-1.5 font-body text-sm uppercase tracking-[0.06em] border border-white/20 text-white/50 px-5 py-3.5 rounded-full hover:border-white/40 hover:text-white/70 transition-all active:scale-[0.97]"
               >
                 <ChevronLeft size={16} /> {t('cadastro.voltar')}
               </button>
               <button
                 type="button"
-                onClick={() => step2Valid && setStep(3)}
+                onClick={() => step2Valid && goToStep(3)}
                 disabled={!step2Valid}
                 className="flex-1 flex items-center justify-center gap-2 btn-gold font-body text-sm uppercase tracking-[0.06em] px-6 py-3.5 rounded-full disabled:opacity-35 disabled:cursor-not-allowed transition-all active:scale-[0.97]"
               >
@@ -397,7 +468,7 @@ export default function Cadastro() {
         {/* ────────────────────────────────────
             STEP 3 — Dados do Futebol
         ──────────────────────────────────── */}
-        {step === 3 && (
+        {displayStep === 3 && (
           <div>
             <div className="mb-5">
               <span className="font-body text-xs uppercase tracking-[0.1em] text-[#D4A017] px-3 py-1.5 rounded-full bg-[#D4A017]/10 border border-[#D4A017]/20">
@@ -515,14 +586,14 @@ export default function Cadastro() {
             <div className="flex gap-3 mt-6">
               <button
                 type="button"
-                onClick={() => setStep(2)}
+                onClick={() => goToStep(2)}
                 className="flex items-center gap-1.5 font-body text-sm uppercase tracking-[0.06em] border border-white/20 text-white/50 px-5 py-3.5 rounded-full hover:border-white/40 hover:text-white/70 transition-all active:scale-[0.97]"
               >
                 <ChevronLeft size={16} /> {t('cadastro.voltar')}
               </button>
               <button
                 type="button"
-                onClick={() => step3Valid && setStep(4)}
+                onClick={() => step3Valid && goToStep(4)}
                 disabled={!step3Valid}
                 className="flex-1 flex items-center justify-center gap-2 btn-gold font-body text-sm uppercase tracking-[0.06em] px-6 py-3.5 rounded-full disabled:opacity-35 disabled:cursor-not-allowed transition-all active:scale-[0.97]"
               >
@@ -535,7 +606,7 @@ export default function Cadastro() {
         {/* ────────────────────────────────────
             STEP 4 — Confirmação + WhatsApp
         ──────────────────────────────────── */}
-        {step === 4 && (
+        {displayStep === 4 && (
           <div>
             <div className="text-center mb-8">
               <div className="w-16 h-16 rounded-full bg-[#D4A017]/15 border-2 border-[#D4A017]/40 flex items-center justify-center mx-auto mb-4">
@@ -554,7 +625,7 @@ export default function Cadastro() {
                 </span>
                 <button
                   type="button"
-                  onClick={() => setStep(1)}
+                  onClick={() => goToStep(1)}
                   className="font-body text-xs text-white/30 hover:text-[#D4A017] transition-colors"
                 >
                   {t('cadastro.alterar')}
@@ -564,15 +635,15 @@ export default function Cadastro() {
               <div className="h-[1px] bg-white/[0.06]" />
 
               <div className="grid grid-cols-2 gap-x-4 gap-y-3">
-                <SummaryItem label={t('cadastro.resumo.atleta')} value={form.nomeAtleta} onEdit={() => setStep(2)} />
-                <SummaryItem label={t('cadastro.resumo.responsavel')} value={form.nomeResponsavel} onEdit={() => setStep(2)} />
-                <SummaryItem label={t('cadastro.resumo.telefone')} value={form.telefone} onEdit={() => setStep(2)} />
-                <SummaryItem label={t('cadastro.resumo.cidade')} value={form.cidade} onEdit={() => setStep(2)} />
+                <SummaryItem label={t('cadastro.resumo.atleta')} value={form.nomeAtleta} onEdit={() => goToStep(2)} />
+                <SummaryItem label={t('cadastro.resumo.responsavel')} value={form.nomeResponsavel} onEdit={() => goToStep(2)} />
+                <SummaryItem label={t('cadastro.resumo.telefone')} value={form.telefone} onEdit={() => goToStep(2)} />
+                <SummaryItem label={t('cadastro.resumo.cidade')} value={form.cidade} onEdit={() => goToStep(2)} />
                 {form.categoria && (
-                  <SummaryItem label={t('cadastro.resumo.categoria')} value={form.categoria} onEdit={() => setStep(3)} />
+                  <SummaryItem label={t('cadastro.resumo.categoria')} value={form.categoria} onEdit={() => goToStep(3)} />
                 )}
                 {form.posicao && (
-                  <SummaryItem label={t('cadastro.resumo.posicao')} value={form.posicao} onEdit={() => setStep(3)} />
+                  <SummaryItem label={t('cadastro.resumo.posicao')} value={form.posicao} onEdit={() => goToStep(3)} />
                 )}
               </div>
 
@@ -606,7 +677,7 @@ export default function Cadastro() {
             <div className="flex gap-3 mt-4">
               <button
                 type="button"
-                onClick={() => setStep(3)}
+                onClick={() => goToStep(3)}
                 className="flex-1 flex items-center justify-center gap-1.5 font-body text-xs uppercase tracking-[0.06em] border border-white/15 text-white/40 px-4 py-3 rounded-full hover:border-white/30 hover:text-white/60 transition-all active:scale-[0.97]"
               >
                 <ChevronLeft size={13} /> {t('cadastro.editar')}
@@ -621,6 +692,8 @@ export default function Cadastro() {
             </div>
           </div>
         )}
+        </div>
+
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 divider-gold" />
