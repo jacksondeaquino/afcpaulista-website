@@ -54,13 +54,13 @@ const categoriasBase = ['Sub 15', 'Sub 17', 'Sub 20']
 
 const WHATSAPP = '5511947408876'
 
-const STEP_LABELS = ['Modalidade', 'Dados', 'Futebol', 'Confirmação']
-
 export default function Cadastro() {
   const { t } = useTranslation()
   const sectionRef = useRef<HTMLDivElement>(null)
   const [step, setStep] = useState(1)
   const [form, setForm] = useState<FormData>(initialForm)
+
+  const STEP_LABELS = t('cadastro.steps', { returnObjects: true }) as string[]
 
   useEffect(() => {
     if (!sectionRef.current) return
@@ -291,7 +291,7 @@ export default function Cadastro() {
             </div>
 
             <h3 className="font-display text-lg uppercase tracking-[0.04em] text-white mb-5">
-              Dados Pessoais
+              {t('cadastro.step2_title')}
             </h3>
 
             <div className="space-y-4">
@@ -377,7 +377,7 @@ export default function Cadastro() {
                 onClick={() => setStep(1)}
                 className="flex items-center gap-1.5 font-body text-sm uppercase tracking-[0.06em] border border-white/20 text-white/50 px-5 py-3.5 rounded-full hover:border-white/40 hover:text-white/70 transition-all active:scale-[0.97]"
               >
-                <ChevronLeft size={16} /> Voltar
+                <ChevronLeft size={16} /> {t('cadastro.voltar')}
               </button>
               <button
                 type="button"
@@ -385,7 +385,7 @@ export default function Cadastro() {
                 disabled={!step2Valid}
                 className="flex-1 flex items-center justify-center gap-2 btn-gold font-body text-sm uppercase tracking-[0.06em] px-6 py-3.5 rounded-full disabled:opacity-35 disabled:cursor-not-allowed transition-all active:scale-[0.97]"
               >
-                Próximo <ChevronRight size={16} />
+                {t('cadastro.proximo')} <ChevronRight size={16} />
               </button>
             </div>
             <p className="text-center font-body text-[11px] text-white/25 mt-3">
@@ -412,7 +412,7 @@ export default function Cadastro() {
             <div className="space-y-4">
               <div className="cad-card p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
                 <h4 className="font-display text-xs uppercase tracking-[0.06em] text-[#D4A017] mb-4 flex items-center gap-2">
-                  <Shirt size={13} /> Detalhes
+                  <Shirt size={13} /> {t('cadastro.step3_detalhes')}
                 </h4>
                 <div className="space-y-3">
                   <div>
@@ -518,7 +518,7 @@ export default function Cadastro() {
                 onClick={() => setStep(2)}
                 className="flex items-center gap-1.5 font-body text-sm uppercase tracking-[0.06em] border border-white/20 text-white/50 px-5 py-3.5 rounded-full hover:border-white/40 hover:text-white/70 transition-all active:scale-[0.97]"
               >
-                <ChevronLeft size={16} /> Voltar
+                <ChevronLeft size={16} /> {t('cadastro.voltar')}
               </button>
               <button
                 type="button"
@@ -526,7 +526,7 @@ export default function Cadastro() {
                 disabled={!step3Valid}
                 className="flex-1 flex items-center justify-center gap-2 btn-gold font-body text-sm uppercase tracking-[0.06em] px-6 py-3.5 rounded-full disabled:opacity-35 disabled:cursor-not-allowed transition-all active:scale-[0.97]"
               >
-                Próximo <ChevronRight size={16} />
+                {t('cadastro.proximo')} <ChevronRight size={16} />
               </button>
             </div>
           </div>
@@ -541,9 +541,9 @@ export default function Cadastro() {
               <div className="w-16 h-16 rounded-full bg-[#D4A017]/15 border-2 border-[#D4A017]/40 flex items-center justify-center mx-auto mb-4">
                 <Check className="text-[#D4A017]" size={30} />
               </div>
-              <h3 className="font-display text-2xl uppercase text-white mb-2">Tudo Certo!</h3>
+              <h3 className="font-display text-2xl uppercase text-white mb-2">{t('cadastro.tudo_certo')}</h3>
               <p className="font-body text-sm text-white/40">
-                Revise seus dados e envie o cadastro pelo WhatsApp
+                {t('cadastro.revise')}
               </p>
             </div>
 
@@ -557,22 +557,22 @@ export default function Cadastro() {
                   onClick={() => setStep(1)}
                   className="font-body text-xs text-white/30 hover:text-[#D4A017] transition-colors"
                 >
-                  Alterar
+                  {t('cadastro.alterar')}
                 </button>
               </div>
 
               <div className="h-[1px] bg-white/[0.06]" />
 
               <div className="grid grid-cols-2 gap-x-4 gap-y-3">
-                <SummaryItem label="Atleta" value={form.nomeAtleta} onEdit={() => setStep(2)} />
-                <SummaryItem label="Responsável" value={form.nomeResponsavel} onEdit={() => setStep(2)} />
-                <SummaryItem label="Telefone" value={form.telefone} onEdit={() => setStep(2)} />
-                <SummaryItem label="Cidade" value={form.cidade} onEdit={() => setStep(2)} />
+                <SummaryItem label={t('cadastro.resumo.atleta')} value={form.nomeAtleta} onEdit={() => setStep(2)} />
+                <SummaryItem label={t('cadastro.resumo.responsavel')} value={form.nomeResponsavel} onEdit={() => setStep(2)} />
+                <SummaryItem label={t('cadastro.resumo.telefone')} value={form.telefone} onEdit={() => setStep(2)} />
+                <SummaryItem label={t('cadastro.resumo.cidade')} value={form.cidade} onEdit={() => setStep(2)} />
                 {form.categoria && (
-                  <SummaryItem label="Categoria" value={form.categoria} onEdit={() => setStep(3)} />
+                  <SummaryItem label={t('cadastro.resumo.categoria')} value={form.categoria} onEdit={() => setStep(3)} />
                 )}
                 {form.posicao && (
-                  <SummaryItem label="Posição" value={form.posicao} onEdit={() => setStep(3)} />
+                  <SummaryItem label={t('cadastro.resumo.posicao')} value={form.posicao} onEdit={() => setStep(3)} />
                 )}
               </div>
 
@@ -581,7 +581,7 @@ export default function Cadastro() {
                   <div className="h-[1px] bg-white/[0.06]" />
                   <div>
                     <p className="font-body text-[10px] uppercase tracking-[0.06em] text-white/30 mb-1">
-                      Plano Selecionado
+                      {t('cadastro.plano_selecionado')}
                     </p>
                     <p className="font-body text-sm text-[#D4A017]">{planoLabel}</p>
                   </div>
@@ -596,11 +596,11 @@ export default function Cadastro() {
               className="cad-card w-full flex items-center justify-center gap-3 bg-green-500/10 border border-green-500/30 text-green-400 hover:bg-green-500/20 active:scale-[0.97] transition-all font-body text-sm uppercase tracking-[0.08em] px-6 py-4 rounded-full"
             >
               <MessageCircle size={20} />
-              Enviar Cadastro pelo WhatsApp
+              {t('cadastro.enviar_whatsapp')}
             </a>
 
             <p className="text-center font-body text-[11px] text-white/25 mt-3 px-4">
-              Você será redirecionado ao WhatsApp com os dados preenchidos automaticamente.
+              {t('cadastro.redirect_aviso')}
             </p>
 
             <div className="flex gap-3 mt-4">
@@ -609,14 +609,14 @@ export default function Cadastro() {
                 onClick={() => setStep(3)}
                 className="flex-1 flex items-center justify-center gap-1.5 font-body text-xs uppercase tracking-[0.06em] border border-white/15 text-white/40 px-4 py-3 rounded-full hover:border-white/30 hover:text-white/60 transition-all active:scale-[0.97]"
               >
-                <ChevronLeft size={13} /> Editar
+                <ChevronLeft size={13} /> {t('cadastro.editar')}
               </button>
               <button
                 type="button"
                 onClick={resetForm}
                 className="flex-1 flex items-center justify-center font-body text-xs uppercase tracking-[0.06em] text-white/25 hover:text-white/45 px-4 py-3 rounded-full transition-all"
               >
-                Novo Cadastro
+                {t('cadastro.novo_cadastro')}
               </button>
             </div>
           </div>
