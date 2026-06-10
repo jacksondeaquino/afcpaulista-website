@@ -3,7 +3,11 @@ import { useTranslation } from 'react-i18next'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Check, Gift, Users, Zap, Heart, Star, Shirt, Trophy } from 'lucide-react'
-import { useScrollTriggerRefresh } from '../hooks/useScrollTriggerRefresh'
+import {
+  useScrollTriggerRefresh,
+  revealInViewportOnMount,
+  killScrollTriggersFor,
+} from '../hooks/useScrollTriggerRefresh'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -55,6 +59,7 @@ export default function Escolinha() {
     }
 
     let ctx: gsap.Context | null = null
+    let disposeObserver: () => void = () => {}
     try {
       ctx = gsap.context(() => {
         const title = section.querySelector<HTMLElement>('.esc-title')
@@ -88,12 +93,20 @@ export default function Escolinha() {
             }
           )
         })
+
+        const animated = [...(title ? [title] : []), ...cards]
+        disposeObserver = revealInViewportOnMount(animated, (el) => {
+          killScrollTriggersFor(el)
+          el.style.opacity = '1'
+          el.style.transform = 'none'
+        })
       }, section)
     } catch {
       showAll()
     }
 
     return () => {
+      disposeObserver()
       ctx?.revert()
       showAll()
     }

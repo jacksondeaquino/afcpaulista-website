@@ -12,7 +12,11 @@ import {
   Users,
   Award,
 } from 'lucide-react'
-import { useScrollTriggerRefresh } from '../hooks/useScrollTriggerRefresh'
+import {
+  useScrollTriggerRefresh,
+  revealInViewportOnMount,
+  killScrollTriggersFor,
+} from '../hooks/useScrollTriggerRefresh'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -131,12 +135,14 @@ export default function Galeria() {
     }
 
     let ctx: gsap.Context | null = null
+    let disposeObserver: () => void = () => {}
     try {
       ctx = gsap.context(() => {
         const grid = section.querySelector<HTMLElement>('.gal-grid')
         const cards = Array.from(section.querySelectorAll<HTMLElement>('.gal-card'))
 
         if (cards.length > 0) {
+          const trigger = grid ?? cards[0]
           gsap.fromTo(
             cards,
             { opacity: 0, scale: 0.9 },
@@ -146,9 +152,14 @@ export default function Galeria() {
               duration: 0.5,
               stagger: 0.05,
               ease: 'power3.out',
-              scrollTrigger: { trigger: grid ?? cards[0], start: 'top 95%', once: true },
+              scrollTrigger: { trigger, start: 'top 95%', once: true },
             }
           )
+
+          disposeObserver = revealInViewportOnMount([trigger], (el) => {
+            killScrollTriggersFor(el)
+            showAll()
+          })
         }
       }, section)
     } catch {
@@ -156,6 +167,7 @@ export default function Galeria() {
     }
 
     return () => {
+      disposeObserver()
       ctx?.revert()
       showAll()
     }

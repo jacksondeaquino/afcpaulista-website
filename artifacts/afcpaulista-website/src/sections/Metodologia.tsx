@@ -3,7 +3,11 @@ import { useTranslation } from 'react-i18next'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Goal, Brain, Activity, BarChart3 } from 'lucide-react'
-import { useScrollTriggerRefresh } from '../hooks/useScrollTriggerRefresh'
+import {
+  useScrollTriggerRefresh,
+  revealInViewportOnMount,
+  killScrollTriggersFor,
+} from '../hooks/useScrollTriggerRefresh'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -40,6 +44,7 @@ export default function Metodologia() {
     }
 
     let ctx: gsap.Context | null = null
+    let disposeObserver: () => void = () => {}
     try {
       ctx = gsap.context(() => {
         const title = section.querySelector<HTMLElement>('.met-title')
@@ -73,12 +78,20 @@ export default function Metodologia() {
             }
           )
         })
+
+        const animated = [...(title ? [title] : []), ...cards]
+        disposeObserver = revealInViewportOnMount(animated, (el) => {
+          killScrollTriggersFor(el)
+          el.style.opacity = '1'
+          el.style.transform = 'none'
+        })
       }, section)
     } catch {
       showAll()
     }
 
     return () => {
+      disposeObserver()
       ctx?.revert()
       showAll()
     }

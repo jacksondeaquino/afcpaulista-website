@@ -3,7 +3,11 @@ import { useTranslation } from 'react-i18next'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Target, Heart, Users, Star, Shield, TrendingUp } from 'lucide-react'
-import { useScrollTriggerRefresh } from '../hooks/useScrollTriggerRefresh'
+import {
+  useScrollTriggerRefresh,
+  revealInViewportOnMount,
+  killScrollTriggersFor,
+} from '../hooks/useScrollTriggerRefresh'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -34,6 +38,7 @@ export default function Sobre() {
     }
 
     let ctx: gsap.Context | null = null
+    let disposeObserver: () => void = () => {}
     try {
       ctx = gsap.context(() => {
         const cards = Array.from(section.querySelectorAll<HTMLElement>('.pilar-card'))
@@ -52,12 +57,19 @@ export default function Sobre() {
             }
           )
         })
+
+        disposeObserver = revealInViewportOnMount(cards, (el) => {
+          killScrollTriggersFor(el)
+          el.style.opacity = '1'
+          el.style.transform = 'none'
+        })
       }, section)
     } catch {
       showAll()
     }
 
     return () => {
+      disposeObserver()
       ctx?.revert()
       showAll()
     }
