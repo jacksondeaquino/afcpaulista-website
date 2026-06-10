@@ -12,6 +12,8 @@ tags:
     description: Health operations
   - name: training
     description: Training schedule operations
+  - name: registrations
+    description: Registration operations
 paths:
   /healthz:
     get:
@@ -41,6 +43,45 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/TrainingSession"
+  /registrations:
+    get:
+      operationId: listRegistrations
+      tags: [registrations]
+      summary: List registrations
+      description: Returns all registration submissions, newest first
+      responses:
+        "200":
+          description: A list of registrations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Registration"
+    post:
+      operationId: createRegistration
+      tags: [registrations]
+      summary: Create a registration
+      description: Persist a registration submission from the website form
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegistrationInput"
+      responses:
+        "201":
+          description: Registration created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Registration"
+        "400":
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
 components:
   schemas:
     HealthStatus:
@@ -50,6 +91,13 @@ components:
           type: string
       required:
         - status
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
     TrainingSession:
       type: object
       properties:
@@ -77,4 +125,84 @@ components:
         - weekday
         - startTime
         - location
+    Registration:
+      type: object
+      properties:
+        id:
+          type: integer
+        tipo:
+          type: string
+        nomeAtleta:
+          type: string
+        dataNascimento:
+          type: string
+        nomeResponsavel:
+          type: string
+        telefone:
+          type: string
+        email:
+          type: ["string", "null"]
+        cidade:
+          type: string
+        categoria:
+          type: ["string", "null"]
+        posicao:
+          type: ["string", "null"]
+        mensalidade:
+          type: ["string", "null"]
+        experiencia:
+          type: ["string", "null"]
+        observacoes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required:
+        - id
+        - tipo
+        - nomeAtleta
+        - dataNascimento
+        - nomeResponsavel
+        - telefone
+        - cidade
+        - createdAt
+    RegistrationInput:
+      type: object
+      properties:
+        tipo:
+          type: string
+          minLength: 1
+        nomeAtleta:
+          type: string
+          minLength: 1
+        dataNascimento:
+          type: string
+          minLength: 1
+        nomeResponsavel:
+          type: string
+          minLength: 1
+        telefone:
+          type: string
+          minLength: 1
+        email:
+          type: string
+        cidade:
+          type: string
+          minLength: 1
+        categoria:
+          type: string
+        posicao:
+          type: string
+        mensalidade:
+          type: string
+        experiencia:
+          type: string
+        observacoes:
+          type: string
+      required:
+        - tipo
+        - nomeAtleta
+        - dataNascimento
+        - nomeResponsavel
+        - telefone
+        - cidade
 

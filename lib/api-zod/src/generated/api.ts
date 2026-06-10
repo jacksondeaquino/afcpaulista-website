@@ -38,3 +38,54 @@ export const ListTrainingSessionsResponseItem = zod.object({
 export const ListTrainingSessionsResponse = zod.array(ListTrainingSessionsResponseItem)
 
 
+/**
+ * Returns all registration submissions, newest first
+ * @summary List registrations
+ */
+export const ListRegistrationsResponseItem = zod.object({
+  "id": zod.number(),
+  "tipo": zod.string(),
+  "nomeAtleta": zod.string(),
+  "dataNascimento": zod.string(),
+  "nomeResponsavel": zod.string(),
+  "telefone": zod.string(),
+  "email": zod.string().nullish(),
+  "cidade": zod.string(),
+  "categoria": zod.string().nullish(),
+  "posicao": zod.string().nullish(),
+  "mensalidade": zod.string().nullish(),
+  "experiencia": zod.string().nullish(),
+  "observacoes": zod.string().nullish(),
+  "createdAt": zod.string()
+})
+export const ListRegistrationsResponse = zod.array(ListRegistrationsResponseItem)
+
+
+/**
+ * Persist a registration submission from the website form
+ * @summary Create a registration
+ */
+
+
+
+
+
+
+
+
+export const CreateRegistrationBody = zod.object({
+  "tipo": zod.string().min(1),
+  "nomeAtleta": zod.string().min(1),
+  "dataNascimento": zod.string().min(1),
+  "nomeResponsavel": zod.string().min(1),
+  "telefone": zod.string().min(1),
+  "email": zod.string().optional(),
+  "cidade": zod.string().min(1),
+  "categoria": zod.string().optional(),
+  "posicao": zod.string().optional(),
+  "mensalidade": zod.string().optional(),
+  "experiencia": zod.string().optional(),
+  "observacoes": zod.string().optional()
+})
+
+

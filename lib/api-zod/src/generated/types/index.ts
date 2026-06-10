@@ -6,5 +6,8 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './error';
 export * from './healthStatus';
+export * from './registration';
+export * from './registrationInput';
 export * from './trainingSession';

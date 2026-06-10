@@ -9,6 +9,10 @@ export interface HealthStatus {
   status: string;
 }
 
+export interface Error {
+  error: string;
+}
+
 export interface TrainingSession {
   id: number;
   category: string;
@@ -25,5 +29,49 @@ export interface TrainingSession {
      */
   startTime: string;
   location: string;
+}
+
+export interface Registration {
+  id: number;
+  tipo: string;
+  nomeAtleta: string;
+  dataNascimento: string;
+  nomeResponsavel: string;
+  telefone: string;
+  /** @nullable */
+  email?: string | null;
+  cidade: string;
+  /** @nullable */
+  categoria?: string | null;
+  /** @nullable */
+  posicao?: string | null;
+  /** @nullable */
+  mensalidade?: string | null;
+  /** @nullable */
+  experiencia?: string | null;
+  /** @nullable */
+  observacoes?: string | null;
+  createdAt: string;
+}
+
+export interface RegistrationInput {
+  /** @minLength 1 */
+  tipo: string;
+  /** @minLength 1 */
+  nomeAtleta: string;
+  /** @minLength 1 */
+  dataNascimento: string;
+  /** @minLength 1 */
+  nomeResponsavel: string;
+  /** @minLength 1 */
+  telefone: string;
+  email?: string;
+  /** @minLength 1 */
+  cidade: string;
+  categoria?: string;
+  posicao?: string;
+  mensalidade?: string;
+  experiencia?: string;
+  observacoes?: string;
 }
 

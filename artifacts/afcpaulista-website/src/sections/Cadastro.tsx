@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useCreateRegistration } from '@workspace/api-client-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
@@ -61,6 +62,8 @@ export default function Cadastro() {
   const [step, setStep] = useState(1)
   const [displayStep, setDisplayStep] = useState(1)
   const [form, setForm] = useState<FormData>(initialForm)
+  const submittedRef = useRef(false)
+  const createRegistration = useCreateRegistration()
 
   const directionRef = useRef(1)
   const animatingRef = useRef(false)
@@ -177,7 +180,32 @@ export default function Cadastro() {
   const resetForm = () => {
     setForm(initialForm)
     goToStep(1)
+    submittedRef.current = false
   }
+
+  // Persist the registration once the parent reaches the confirmation step,
+  // so the lead is saved even if they never tap the WhatsApp button.
+  useEffect(() => {
+    if (step !== 4 || submittedRef.current) return
+    submittedRef.current = true
+    createRegistration.mutate({
+      data: {
+        tipo: form.tipo,
+        nomeAtleta: form.nomeAtleta,
+        dataNascimento: form.dataNascimento,
+        nomeResponsavel: form.nomeResponsavel,
+        telefone: form.telefone,
+        email: form.email || undefined,
+        cidade: form.cidade,
+        categoria: form.categoria || undefined,
+        posicao: form.posicao || undefined,
+        mensalidade: form.mensalidade || undefined,
+        experiencia: form.experiencia || undefined,
+        observacoes: form.observacoes || undefined,
+      },
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step])
 
   const planosEscolinha = t('cadastro.planos_escolinha', { returnObjects: true }) as {
     label: string
