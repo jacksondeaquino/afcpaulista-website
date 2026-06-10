@@ -326,28 +326,28 @@
     },
     "monitoramento": {
       "title": "Monitoreo es Esencial",
-      "items": [
-        {
+      "items": {
+        "aceleracoes": {
           "label": "Aceleraciones",
           "value": "++"
         },
-        {
+        "desaceleracoes": {
           "label": "Desaceleraciones",
           "value": "++"
         },
-        {
+        "distancia": {
           "label": "Distancia",
           "value": "++"
         },
-        {
+        "carga": {
           "label": "Carga Interna",
           "value": "164 bpm"
         },
-        {
+        "tatico": {
           "label": "Comportamiento Táctico",
           "value": "Análisis"
         }
-      ]
+      }
     },
     "conclusao": {
       "title": "Conclusión",
