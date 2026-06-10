@@ -2,6 +2,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useState, useEffect, useRef } from 'react'
 import { Menu, X, Phone, ChevronDown } from 'lucide-react'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import LanguageSwitcher from './LanguageSwitcher'
 import Patrocinadores from './Patrocinadores'
 
@@ -66,6 +67,17 @@ export default function Layout() {
     setMobileOpen(false)
     setOpenDropdown(null)
     window.scrollTo(0, 0)
+  }, [location.pathname])
+
+  // Kill all leftover ScrollTrigger instances on route change before the next
+  // page's triggers initialize. This cleanup runs during React's effect-destroy
+  // pass (after the old page unmounts, before the new page's section effects
+  // create fresh triggers), preventing stale triggers from a previous route
+  // from conflicting with the next page on slow connections.
+  useEffect(() => {
+    return () => {
+      ScrollTrigger.getAll().forEach((st) => st.kill())
+    }
   }, [location.pathname])
 
   // Close dropdown when clicking outside
