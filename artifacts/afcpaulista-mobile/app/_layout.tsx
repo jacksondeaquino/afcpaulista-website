@@ -62,6 +62,7 @@ function RootLayoutNav() {
       }}
     >
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="inscricao" options={{ title: "Inscrição" }} />
     </Stack>
   );
 }

@@ -251,11 +251,11 @@ export default function EscolinhaScreen() {
         </Text>
       </View>
 
-      {/* CTA */}
+      {/* Primary CTA — enroll */}
       <Pressable
         onPress={() => {
           Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-          router.navigate("/(tabs)/contato");
+          router.navigate("/inscricao");
         }}
         style={({ pressed }) => [
           styles.ctaButton,
@@ -264,10 +264,31 @@ export default function EscolinhaScreen() {
             opacity: pressed ? 0.85 : 1,
           },
         ]}
+        testID="escolinha-inscrever"
+      >
+        <Ionicons name="clipboard" size={18} color={colors.primaryForeground} />
+        <Text style={[styles.ctaText, { color: colors.primaryForeground }]}>
+          Inscrever-se
+        </Text>
+      </Pressable>
+
+      {/* Secondary CTA — WhatsApp */}
+      <Pressable
+        onPress={() => {
+          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+          router.navigate("/(tabs)/contato");
+        }}
+        style={({ pressed }) => [
+          styles.ctaButtonOutline,
+          {
+            borderColor: colors.border,
+            opacity: pressed ? 0.7 : 1,
+          },
+        ]}
         testID="escolinha-cta"
       >
-        <Ionicons name="chatbubble-ellipses" size={18} color={colors.primaryForeground} />
-        <Text style={[styles.ctaText, { color: colors.primaryForeground }]}>
+        <Ionicons name="chatbubble-ellipses" size={18} color={colors.foreground} />
+        <Text style={[styles.ctaText, { color: colors.foreground }]}>
           Falar pelo WhatsApp
         </Text>
       </Pressable>
@@ -392,6 +413,15 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 8,
     marginTop: 4,
+  },
+  ctaButtonOutline: {
+    borderRadius: 12,
+    borderWidth: 1,
+    padding: 16,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
   },
   ctaText: {
     fontSize: 15,
