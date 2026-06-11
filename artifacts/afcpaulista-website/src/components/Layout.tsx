@@ -37,6 +37,7 @@ const dropdownGroups: DropdownGroup[] = [
     label: 'Inscrições',
     items: [
       { key: 'cadastro', path: '/cadastro' },
+      { key: 'comunidade', path: '/comunidade' },
       { key: 'pagamentos', path: '/pagamentos' },
     ],
   },

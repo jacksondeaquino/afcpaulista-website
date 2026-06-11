@@ -14,6 +14,8 @@ tags:
     description: Training schedule operations
   - name: registrations
     description: Registration operations
+  - name: waitlist
+    description: Community program waitlist operations
 paths:
   /healthz:
     get:
@@ -76,6 +78,45 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Registration"
+        "400":
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /waitlist:
+    get:
+      operationId: listWaitlist
+      tags: [waitlist]
+      summary: List waitlist entries
+      description: Returns all community program waitlist signups, newest first
+      responses:
+        "200":
+          description: A list of waitlist entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/WaitlistEntry"
+    post:
+      operationId: createWaitlistEntry
+      tags: [waitlist]
+      summary: Create a waitlist entry
+      description: Persist a community program waitlist signup from the website form
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WaitlistEntryInput"
+      responses:
+        "201":
+          description: Waitlist entry created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WaitlistEntry"
         "400":
           description: Invalid request body
           content:
@@ -205,4 +246,66 @@ components:
         - nomeResponsavel
         - telefone
         - cidade
+    WaitlistEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        nomeResponsavel:
+          type: string
+        telefone:
+          type: string
+        email:
+          type: ["string", "null"]
+        nomeCrianca:
+          type: string
+        idadeCrianca:
+          type: integer
+        bairro:
+          type: string
+        cidade:
+          type: ["string", "null"]
+        observacoes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required:
+        - id
+        - nomeResponsavel
+        - telefone
+        - nomeCrianca
+        - idadeCrianca
+        - bairro
+        - createdAt
+    WaitlistEntryInput:
+      type: object
+      properties:
+        nomeResponsavel:
+          type: string
+          minLength: 1
+        telefone:
+          type: string
+          minLength: 1
+        email:
+          type: string
+        nomeCrianca:
+          type: string
+          minLength: 1
+        idadeCrianca:
+          type: integer
+          minimum: 1
+          maximum: 12
+        bairro:
+          type: string
+          minLength: 1
+        cidade:
+          type: string
+        observacoes:
+          type: string
+      required:
+        - nomeResponsavel
+        - telefone
+        - nomeCrianca
+        - idadeCrianca
+        - bairro
 

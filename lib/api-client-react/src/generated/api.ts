@@ -24,7 +24,9 @@ import type {
   HealthStatus,
   Registration,
   RegistrationInput,
-  TrainingSession
+  TrainingSession,
+  WaitlistEntry,
+  WaitlistEntryInput
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -343,5 +345,155 @@ export const useCreateRegistration = <TError = ErrorType<Error>,
         TContext
       > => {
       return useMutation(getCreateRegistrationMutationOptions(options));
+    }
+
+export const getListWaitlistUrl = () => {
+
+
+
+
+  return `/api/waitlist`
+}
+
+/**
+ * Returns all community program waitlist signups, newest first
+ * @summary List waitlist entries
+ */
+export const listWaitlist = async ( options?: RequestInit): Promise<WaitlistEntry[]> => {
+
+  return customFetch<WaitlistEntry[]>(getListWaitlistUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListWaitlistQueryKey = () => {
+    return [
+    `/api/waitlist`
+    ] as const;
+    }
+
+
+export const getListWaitlistQueryOptions = <TData = Awaited<ReturnType<typeof listWaitlist>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listWaitlist>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListWaitlistQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listWaitlist>>> = ({ signal }) => listWaitlist({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listWaitlist>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListWaitlistQueryResult = NonNullable<Awaited<ReturnType<typeof listWaitlist>>>
+export type ListWaitlistQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List waitlist entries
+ */
+
+export function useListWaitlist<TData = Awaited<ReturnType<typeof listWaitlist>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listWaitlist>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListWaitlistQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getCreateWaitlistEntryUrl = () => {
+
+
+
+
+  return `/api/waitlist`
+}
+
+/**
+ * Persist a community program waitlist signup from the website form
+ * @summary Create a waitlist entry
+ */
+export const createWaitlistEntry = async (waitlistEntryInput: WaitlistEntryInput, options?: RequestInit): Promise<WaitlistEntry> => {
+
+  return customFetch<WaitlistEntry>(getCreateWaitlistEntryUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      waitlistEntryInput,)
+  }
+);}
+
+
+
+
+export const getCreateWaitlistEntryMutationOptions = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createWaitlistEntry>>, TError,{data: BodyType<WaitlistEntryInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createWaitlistEntry>>, TError,{data: BodyType<WaitlistEntryInput>}, TContext> => {
+
+const mutationKey = ['createWaitlistEntry'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createWaitlistEntry>>, {data: BodyType<WaitlistEntryInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createWaitlistEntry(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateWaitlistEntryMutationResult = NonNullable<Awaited<ReturnType<typeof createWaitlistEntry>>>
+    export type CreateWaitlistEntryMutationBody = BodyType<WaitlistEntryInput>
+    export type CreateWaitlistEntryMutationError = ErrorType<Error>
+
+    /**
+ * @summary Create a waitlist entry
+ */
+export const useCreateWaitlistEntry = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createWaitlistEntry>>, TError,{data: BodyType<WaitlistEntryInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createWaitlistEntry>>,
+        TError,
+        {data: BodyType<WaitlistEntryInput>},
+        TContext
+      > => {
+      return useMutation(getCreateWaitlistEntryMutationOptions(options));
     }
 

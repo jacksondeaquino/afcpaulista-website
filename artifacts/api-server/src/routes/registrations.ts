@@ -32,7 +32,12 @@ const CSV_COLUMNS: { key: keyof Registration; header: string }[] = [
 
 function csvCell(value: unknown): string {
   if (value == null) return ''
-  const str = value instanceof Date ? value.toISOString() : String(value)
+  let str = value instanceof Date ? value.toISOString() : String(value)
+  // Neutralize CSV/spreadsheet formula injection: cells starting with these
+  // characters can be executed as formulas when opened in Excel/Sheets.
+  if (/^[=+\-@\t\r]/.test(str)) {
+    str = `'${str}`
+  }
   if (/[",\n\r]/.test(str)) {
     return `"${str.replace(/"/g, '""')}"`
   }

@@ -75,3 +75,38 @@ export interface RegistrationInput {
   observacoes?: string;
 }
 
+export interface WaitlistEntry {
+  id: number;
+  nomeResponsavel: string;
+  telefone: string;
+  /** @nullable */
+  email?: string | null;
+  nomeCrianca: string;
+  idadeCrianca: number;
+  bairro: string;
+  /** @nullable */
+  cidade?: string | null;
+  /** @nullable */
+  observacoes?: string | null;
+  createdAt: string;
+}
+
+export interface WaitlistEntryInput {
+  /** @minLength 1 */
+  nomeResponsavel: string;
+  /** @minLength 1 */
+  telefone: string;
+  email?: string;
+  /** @minLength 1 */
+  nomeCrianca: string;
+  /**
+     * @minimum 1
+     * @maximum 12
+     */
+  idadeCrianca: number;
+  /** @minLength 1 */
+  bairro: string;
+  cidade?: string;
+  observacoes?: string;
+}
+

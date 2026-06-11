@@ -20,3 +20,9 @@ single optimized react-query instance, so the React/query context matches.
 **How to apply:** any web (Vite) artifact that starts using generated react-query hooks
 from `@workspace/api-client-react` needs these two vite config entries. Mobile (Expo/Metro)
 is unaffected.
+
+**Stale pre-bundle after codegen:** when codegen adds a NEW export (e.g. a new
+`useCreate*` hook) to `@workspace/api-client-react`, the Vite dev server keeps serving its
+old optimized bundle and the page errors with "does not provide an export named '...'".
+A plain workflow restart is NOT enough — the optimize cache hash doesn't change. Fix: delete
+`artifacts/<web-artifact>/node_modules/.vite` then restart the web workflow so Vite re-bundles.

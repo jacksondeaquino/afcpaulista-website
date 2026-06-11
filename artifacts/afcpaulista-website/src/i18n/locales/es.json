@@ -60,6 +60,10 @@
     "contato": {
       "title": "Contacto y WhatsApp | AFC Paulista",
       "description": "Habla con AFC Paulista por WhatsApp +55 11 94740-8876. Consulta sobre la escuelita, categorías, alojamiento e inscripciones en Bom Jesus dos Perdões, Brasil."
+    },
+    "comunidade": {
+      "title": "Pequeños Cracks | Programa Comunitario de Fútbol Infantil — AFC Paulista",
+      "description": "Programa comunitario de AFC Paulista para niños de 3 a 6 años cerca de Bom Jesus dos Perdões, SP. Únete a la lista de espera."
     }
   },
   "nav": {
@@ -77,7 +81,8 @@
     "contato": "Contacto",
     "cta": "Sé AFC",
     "galeria": "Galería",
-    "reviews": "Testimonios"
+    "reviews": "Testimonios",
+    "comunidade": "Pequeños Cracks"
   },
   "hero": {
     "badge": "Club de Fútbol Familiar",
@@ -288,7 +293,9 @@
           "Acondicionamiento caja de arena",
           "Preparador físico privado (2x/semana)"
         ],
-        "extras": ["Clases de fútbol privadas"]
+        "extras": [
+          "Clases de fútbol privadas"
+        ]
       },
       "premium": {
         "name": "Premium",
@@ -473,7 +480,10 @@
       "lata": {
         "name": "Lata",
         "price": "R$ 1K",
-        "features": ["Logo en lista de apoyadores", "Mención en redes sociales"]
+        "features": [
+          "Logo en lista de apoyadores",
+          "Mención en redes sociales"
+        ]
       }
     },
     "premium": "Premium",
@@ -709,7 +719,12 @@
     "submit": "Enviar Registro",
     "cancelar": "Cancelar",
     "obrigatorio": "* Campos obligatorios. Al enviar, aceptas los términos del club.",
-    "steps": ["Modalidad", "Datos", "Fútbol", "Confirmación"],
+    "steps": [
+      "Modalidad",
+      "Datos",
+      "Fútbol",
+      "Confirmación"
+    ],
     "step2_title": "Datos Personales",
     "step3_detalhes": "Detalles",
     "voltar": "Volver",
@@ -955,5 +970,65 @@
     "contato_titulo": "6. Contacto del DPO",
     "contato_texto": "The AFC Paulista Data Protection Officer (DPO) can be contacted via email contato@afcpaulista.com.br or WhatsApp (11) 94740-8876. Questions about this policy will be answered within 10 business days.",
     "concordancia": "By using AFC Paulista services and registering a minor athlete, the legal guardian declares that they are aware of and agree to the terms of this Privacy and Data Protection Policy."
+  },
+  "comunidade": {
+    "name": "Pequeños Cracks",
+    "label": "Programa Comunitario",
+    "title1": "Pequeños",
+    "title2": "Cracks",
+    "subtitle": "Un programa comunitario de AFC Paulista para que los niños más pequeños del barrio den sus primeros pasos en el fútbol — con diversión, cariño y seguridad.",
+    "disclaimer_title": "Programa comunitario",
+    "disclaimer_text": "Esta es una iniciativa social que AFC Paulista ofrece a la comunidad del entorno. No forma parte del programa oficial de escuela de fútbol ni de las categorías de base del club.",
+    "about_title": "Fútbol para los más pequeños",
+    "about_p1": "Pensado como una colonia de vacaciones y actividad extraescolar para los niños muy pequeños, Pequeños Cracks acerca a los hijos de las familias del entorno al deporte desde temprano.",
+    "about_p2": "Más que enseñar a jugar, queremos sembrar valores: amistad, respeto, disciplina y amor por el fútbol — en un ambiente seguro y acogedor.",
+    "age_badge": "Para niños de 3 a 6 años",
+    "schedule_note": "Las fechas, los horarios y el lugar aún se definirán. Únete a la lista de espera y avisaremos a tu familia en cuanto se abran las plazas.",
+    "features_title": "Lo que viven los niños",
+    "features": [
+      {
+        "title": "Primeros toques",
+        "desc": "Fundamentos del fútbol de forma lúdica, al ritmo de cada niño."
+      },
+      {
+        "title": "Valores que quedan",
+        "desc": "Disciplina, respeto y trabajo en equipo dentro y fuera de la cancha."
+      },
+      {
+        "title": "Ambiente seguro",
+        "desc": "Profesionales atentos y un espacio pensado para los pequeños."
+      },
+      {
+        "title": "Cerca de casa",
+        "desc": "Una oportunidad para las familias del barrio y de la comunidad del entorno."
+      }
+    ],
+    "form_title": "Lista de espera",
+    "form_subtitle": "Inscribe a tu hijo o hija y sé el primero en saber cuándo se abran las plazas.",
+    "f_responsavel": "Nombre del responsable",
+    "f_responsavel_ph": "Tu nombre completo",
+    "f_telefone": "WhatsApp",
+    "f_telefone_ph": "+55 11 99999-9999",
+    "f_email": "Correo electrónico",
+    "f_email_ph": "tu@email.com",
+    "f_crianca": "Nombre del niño/a",
+    "f_crianca_ph": "Nombre de tu hijo/a",
+    "f_idade": "Edad del niño/a",
+    "f_idade_sel": "Selecciona la edad",
+    "f_idade_unit": "años",
+    "f_bairro": "Barrio",
+    "f_bairro_ph": "Dónde viven",
+    "f_cidade": "Ciudad",
+    "f_cidade_ph": "Tu ciudad",
+    "f_obs": "Observaciones",
+    "f_obs_ph": "Algo que quieras contarnos (opcional)",
+    "obrigatorio": "* Campos obligatorios",
+    "submit": "Unirme a la lista de espera",
+    "submitting": "Enviando...",
+    "success_title": "¡Estás en la lista!",
+    "success_text": "Recibimos la inscripción de {{child}}. En cuanto se abran las plazas de Pequeños Cracks, te contactaremos por WhatsApp.",
+    "success_whatsapp": "Hablar por WhatsApp",
+    "error_text": "No pudimos enviar ahora. Inténtalo de nuevo o escríbenos por WhatsApp.",
+    "whatsapp_intro": "¡Hola! Quiero inscribir a mi hijo/a en Pequeños Cracks (programa comunitario)."
   }
 }

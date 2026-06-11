@@ -11,3 +11,5 @@ export * from './healthStatus';
 export * from './registration';
 export * from './registrationInput';
 export * from './trainingSession';
+export * from './waitlistEntry';
+export * from './waitlistEntryInput';

@@ -38,6 +38,7 @@ export const SEO_ROUTES: SeoRoute[] = [
   { path: '/categorias', key: 'categorias', priority: 0.9, changefreq: 'monthly' },
   { path: '/avaliacao-video', key: 'avaliacao_video', priority: 0.8, changefreq: 'monthly' },
   { path: '/cadastro', key: 'cadastro', priority: 0.8, changefreq: 'monthly' },
+  { path: '/comunidade', key: 'comunidade', priority: 0.8, changefreq: 'monthly' },
   { path: '/alojamento', key: 'alojamento', priority: 0.8, changefreq: 'monthly' },
   { path: '/clube', key: 'clube', priority: 0.7, changefreq: 'monthly' },
   { path: '/metodologia', key: 'metodologia', priority: 0.7, changefreq: 'monthly' },

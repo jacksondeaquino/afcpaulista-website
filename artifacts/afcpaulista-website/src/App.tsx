@@ -12,6 +12,7 @@ const PatrocinioPage = lazy(() => import('./pages/PatrocinioPage'))
 const PagamentosPage = lazy(() => import('./pages/PagamentosPage'))
 const AvaliacaoVideoPage = lazy(() => import('./pages/AvaliacaoVideoPage'))
 const CadastroPage = lazy(() => import('./pages/CadastroPage'))
+const ComunidadePage = lazy(() => import('./pages/ComunidadePage'))
 const DoacoesPage = lazy(() => import('./pages/DoacoesPage'))
 const GaleriaPage = lazy(() => import('./pages/GaleriaPage'))
 const ReviewsPage = lazy(() => import('./pages/ReviewsPage'))
@@ -32,6 +33,7 @@ export default function App() {
         <Route path="/pagamentos" element={<PagamentosPage />} />
         <Route path="/avaliacao-video" element={<AvaliacaoVideoPage />} />
         <Route path="/cadastro" element={<CadastroPage />} />
+        <Route path="/comunidade" element={<ComunidadePage />} />
         <Route path="/doacoes" element={<DoacoesPage />} />
         <Route path="/galeria" element={<GaleriaPage />} />
         <Route path="/reviews" element={<ReviewsPage />} />
