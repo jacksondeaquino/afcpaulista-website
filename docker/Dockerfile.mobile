@@ -1,0 +1,36 @@
+# syntax=docker/dockerfile:1
+#
+# AFC Paulista mobile — Expo Go static web export. The build runs Metro and
+# exports static bundles/manifests (scripts/build.js); a zero-dependency Node
+# server (server/serve.js) serves them plus the landing page.
+#
+# NOTE: this is the mobile WEB export only. Native iOS/Android binaries are a
+# separate distribution path (App Store / Play Store) and are NOT built here.
+#
+# EXPO_PUBLIC_DOMAIN is REQUIRED at build time: it is baked into the bundle and
+# manifests as the public origin the app calls (https://<domain>/api). Set it to
+# your real public hostname (no protocol). Build context MUST be the repo root.
+
+FROM node:24-slim AS build
+RUN corepack enable && corepack prepare pnpm@10.26.1 --activate
+WORKDIR /app
+
+ARG EXPO_PUBLIC_DOMAIN
+ARG BASE_PATH=/mobile
+ENV EXPO_PUBLIC_DOMAIN=$EXPO_PUBLIC_DOMAIN
+ENV BASE_PATH=$BASE_PATH
+
+COPY . .
+RUN pnpm install --frozen-lockfile --filter "@workspace/afcpaulista-mobile..."
+RUN pnpm --filter @workspace/afcpaulista-mobile run build
+
+# ---- Runtime: serve the static export ----
+FROM node:24-slim AS runtime
+WORKDIR /app/artifacts/afcpaulista-mobile
+ENV NODE_ENV=production
+# PORT and BASE_PATH are supplied by compose at runtime.
+COPY --from=build /app/artifacts/afcpaulista-mobile/static-build ./static-build
+COPY --from=build /app/artifacts/afcpaulista-mobile/server ./server
+COPY --from=build /app/artifacts/afcpaulista-mobile/app.json ./app.json
+EXPOSE 26157
+CMD ["node", "server/serve.js"]

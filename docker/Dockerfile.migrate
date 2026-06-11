@@ -1,0 +1,20 @@
+# syntax=docker/dockerfile:1
+#
+# One-shot database migration job. Applies the Drizzle schema to the target
+# Postgres with `drizzle-kit push`. Runs once at startup (compose `migrate`
+# service) before the API server starts, then exits.
+#
+# Requires DATABASE_URL at runtime (provided by compose).
+
+FROM node:24-slim AS build
+RUN corepack enable && corepack prepare pnpm@10.26.1 --activate
+WORKDIR /app
+
+# drizzle-kit (a devDependency of @workspace/db) and the TS schema source must
+# both be present. Install only the db package's subtree (incl. dev deps).
+COPY . .
+RUN pnpm install --frozen-lockfile --filter "@workspace/db..."
+
+# `push` creates/updates tables to match the schema. On a fresh database it
+# runs non-interactively. For ambiguous changes (renames) run it manually.
+CMD ["pnpm", "--filter", "@workspace/db", "run", "push"]

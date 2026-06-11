@@ -1,0 +1,33 @@
+# Single edge / reverse proxy. Reproduces the path routing the Replit proxy
+# provides today. Paths are NOT rewritten (each service handles its own prefix),
+# so we use `handle` (not `handle_path`) to preserve the full request path:
+#   /api,  /api/*   -> API server   (expects the /api prefix)
+#   /mobile/*       -> mobile server (strips BASE_PATH itself)
+#   everything else -> website       (static SPA at /)
+#
+# SITE_ADDRESS controls the listener:
+#   ":80"                         -> plain HTTP (local / behind another LB)
+#   "afcpaulista.example.com"     -> automatic HTTPS via Let's Encrypt
+# It is provided by docker-compose (defaults to :80).
+
+{
+	admin off
+}
+
+{$SITE_ADDRESS::80} {
+	encode gzip
+
+	@api path /api /api/*
+	handle @api {
+		reverse_proxy api-server:8080
+	}
+
+	redir /mobile /mobile/ 308
+	handle /mobile/* {
+		reverse_proxy mobile:26157
+	}
+
+	handle {
+		reverse_proxy website:80
+	}
+}

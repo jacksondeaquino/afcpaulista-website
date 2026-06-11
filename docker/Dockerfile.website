@@ -1,0 +1,31 @@
+# syntax=docker/dockerfile:1
+#
+# AFC Paulista marketing website (Vite + React SPA with SEO prerender).
+# Built to static files, then served by nginx with SPA fallback.
+# Build context MUST be the repo root (pnpm workspace).
+
+FROM node:24-slim AS build
+RUN corepack enable && corepack prepare pnpm@10.26.1 --activate
+WORKDIR /app
+
+# Deployment sub-path (the website is mounted at "/").
+ARG BASE_PATH=/
+# Canonical origin baked into SEO tags / sitemap / prerendered HTML.
+# Example: https://afcpaulista.example.com
+ARG SITE_URL=
+ENV BASE_PATH=$BASE_PATH
+ENV SITE_URL=$SITE_URL
+# Seo.tsx reads import.meta.env.VITE_SITE_URL (inlined by Vite at build time).
+ENV VITE_SITE_URL=$SITE_URL
+# vite.config.ts requires PORT to be set even for `build`.
+ENV PORT=21038
+
+COPY . .
+RUN pnpm install --frozen-lockfile --filter "@workspace/afcpaulista-website..."
+RUN pnpm --filter @workspace/afcpaulista-website run build
+
+# ---- Runtime: static files on nginx ----
+FROM nginx:alpine AS runtime
+COPY docker/website.nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/artifacts/afcpaulista-website/dist/public /usr/share/nginx/html
+EXPOSE 80

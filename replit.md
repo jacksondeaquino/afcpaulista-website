@@ -40,6 +40,13 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 _Populate as you build — sharp edges, "always run X before Y" rules._
 
+## Self-hosting (off Replit)
+
+- `docs/runbook.md` — full deployment runbook + readiness checklist
+- `docker-compose.yml` — Postgres + migrate + API + website + mobile + single Caddy edge (`/` → website, `/api` → API, `/mobile` → mobile)
+- `docker/` — one Dockerfile per service, the Caddyfile, and the website nginx config
+- `.env.example` — copy to `.env` and fill in before `docker compose up`
+
 ## Pointers
 
 - See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
