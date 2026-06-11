@@ -1,5 +1,67 @@
 {
   "lang": "EN",
+  "seo": {
+    "home": {
+      "title": "AFC Paulista | Football Club & Academy in Brazil",
+      "description": "More than a club, a family. Youth academy U7–U14, base categories U15/17/20 and housing for 120 athletes in Bom Jesus dos Perdões, São Paulo, Brazil."
+    },
+    "clube": {
+      "title": "The Club | AFC Paulista",
+      "description": "Get to know AFC Paulista: a family club for families, forming players for the future and men for life with discipline, respect and purpose."
+    },
+    "escolinha": {
+      "title": "Youth Football Academy U7–U14 | AFC Paulista",
+      "description": "AFC Paulista youth academy for boys and girls from U7 to U14. Training, methodology and technical coaching in Bom Jesus dos Perdões, Brazil."
+    },
+    "categorias": {
+      "title": "Base Categories U15/17/20 | AFC Paulista",
+      "description": "Tryout week for AFC Paulista base categories U15, U17 and U20. Show your talent and become part of our project."
+    },
+    "alojamento": {
+      "title": "Athlete Housing & Facilities | AFC Paulista",
+      "description": "Complete structure for 120 athletes: housing, 4 meals a day, coaching and packages from Essential to Premium at AFC Paulista."
+    },
+    "metodologia": {
+      "title": "Training Methodology & Small-Sided Games | AFC Paulista",
+      "description": "AFC Paulista's methodology uses small-sided games (SSG) to develop technique, tactics and fitness in youth football with load monitoring."
+    },
+    "patrocinio": {
+      "title": "Sponsorship & Tiers for Companies | AFC Paulista",
+      "description": "Become an AFC Paulista sponsor. Explore the Diamond, Gold, Silver, Bronze and Tin tiers and bring your brand to youth football."
+    },
+    "pagamentos": {
+      "title": "Payments & Fees | AFC Paulista",
+      "description": "Pay AFC Paulista monthly fees, kits and registrations quickly and securely."
+    },
+    "avaliacao_video": {
+      "title": "Video Tryout for Athletes | AFC Paulista",
+      "description": "Live far away? Record your video and send it to AFC Paulista's technical staff. Get evaluated and become a member without leaving home."
+    },
+    "cadastro": {
+      "title": "Athlete Registration | AFC Paulista",
+      "description": "Register your athlete at AFC Paulista and secure a spot in the academy or base categories in Bom Jesus dos Perdões, Brazil."
+    },
+    "doacoes": {
+      "title": "AFC Heart — Donations | AFC Paulista",
+      "description": "Support AFC Paulista's social project. Your donation helps transform the future of children and teens through football."
+    },
+    "galeria": {
+      "title": "Photo Gallery & Facilities | AFC Paulista",
+      "description": "See photos of the facilities, training and daily life at AFC Paulista in Bom Jesus dos Perdões, Brazil."
+    },
+    "reviews": {
+      "title": "Family Testimonials | AFC Paulista",
+      "description": "See what families say about AFC Paulista. Trust, care and love for football in the development of every athlete."
+    },
+    "privacidade": {
+      "title": "Privacy Policy | AFC Paulista",
+      "description": "Learn how AFC Paulista collects, uses and protects your personal data."
+    },
+    "contato": {
+      "title": "Contact & WhatsApp | AFC Paulista",
+      "description": "Contact AFC Paulista on WhatsApp +55 11 94740-8876. Ask about the academy, categories, housing and registration in Bom Jesus dos Perdões, Brazil."
+    }
+  },
   "nav": {
     "inicio": "Home",
     "clube": "The Club",

@@ -1,5 +1,67 @@
 {
   "lang": "PT",
+  "seo": {
+    "home": {
+      "title": "AFC Paulista | Clube e Escola de Futebol em Bom Jesus dos Perdões",
+      "description": "Mais que um clube, uma família. Escolinha Sub-7 ao Sub-14, categorias de base Sub-15/17/20 e alojamento para 120 atletas em Bom Jesus dos Perdões, SP."
+    },
+    "clube": {
+      "title": "O Clube | AFC Paulista",
+      "description": "Conheça a AFC Paulista: um clube de família para famílias, formando jogadores para o futuro e homens para a vida com disciplina, respeito e propósito."
+    },
+    "escolinha": {
+      "title": "Escolinha de Futebol Sub-7 ao Sub-14 | AFC Paulista",
+      "description": "Escolinha AFC Paulista para meninos e meninas do Sub-7 ao Sub-14. Treinos, metodologia e acompanhamento técnico em Bom Jesus dos Perdões, SP."
+    },
+    "categorias": {
+      "title": "Categorias de Base Sub-15/17/20 | AFC Paulista",
+      "description": "Semana de avaliação para as categorias de base Sub-15, Sub-17 e Sub-20 da AFC Paulista. Mostre seu talento e faça parte do nosso projeto."
+    },
+    "alojamento": {
+      "title": "Alojamento e Estrutura para Atletas | AFC Paulista",
+      "description": "Estrutura completa para 120 atletas: alojamento, 4 refeições por dia, acompanhamento e pacotes do Essencial ao Premium na AFC Paulista."
+    },
+    "metodologia": {
+      "title": "Metodologia de Treino e Jogos Reduzidos | AFC Paulista",
+      "description": "A metodologia da AFC Paulista usa jogos reduzidos (SSG) para desenvolver técnica, tática e físico no futebol de base com monitoramento de carga."
+    },
+    "patrocinio": {
+      "title": "Patrocínio e Cotas para Empresas | AFC Paulista",
+      "description": "Seja patrocinador da AFC Paulista. Conheça as cotas Diamante, Ouro, Prata, Bronze e Lata e leve a marca da sua empresa para o futebol de base."
+    },
+    "pagamentos": {
+      "title": "Pagamentos e Mensalidades | AFC Paulista",
+      "description": "Faça o pagamento das mensalidades, kits e inscrições da AFC Paulista de forma rápida e segura."
+    },
+    "avaliacao_video": {
+      "title": "Avaliação por Vídeo de Atletas | AFC Paulista",
+      "description": "Mora longe? Grave seu vídeo e envie para a comissão técnica da AFC Paulista. Seja avaliado e torne-se mensalista sem sair de casa."
+    },
+    "cadastro": {
+      "title": "Cadastro e Inscrição de Atletas | AFC Paulista",
+      "description": "Faça o cadastro do atleta na AFC Paulista e garanta sua vaga na escolinha ou nas categorias de base em Bom Jesus dos Perdões, SP."
+    },
+    "doacoes": {
+      "title": "AFC Coração — Doações | AFC Paulista",
+      "description": "Apoie o projeto social da AFC Paulista. Sua doação ajuda a transformar o futuro de crianças e jovens através do futebol."
+    },
+    "galeria": {
+      "title": "Galeria de Fotos e Estrutura | AFC Paulista",
+      "description": "Veja fotos da estrutura, treinos e do dia a dia da AFC Paulista em Bom Jesus dos Perdões, SP."
+    },
+    "reviews": {
+      "title": "Depoimentos de Famílias | AFC Paulista",
+      "description": "Veja o que as famílias dizem sobre a AFC Paulista. Confiança, cuidado e amor pelo futebol na formação de cada atleta."
+    },
+    "privacidade": {
+      "title": "Política de Privacidade | AFC Paulista",
+      "description": "Saiba como a AFC Paulista coleta, usa e protege os seus dados pessoais."
+    },
+    "contato": {
+      "title": "Contato e WhatsApp | AFC Paulista",
+      "description": "Fale com a AFC Paulista pelo WhatsApp (11) 94740-8876. Tire dúvidas sobre escolinha, categorias, alojamento e inscrições em Bom Jesus dos Perdões, SP."
+    }
+  },
   "nav": {
     "inicio": "Início",
     "clube": "O Clube",

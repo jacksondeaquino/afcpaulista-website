@@ -1,20 +1,22 @@
+import { lazy } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
-import HomePage from './pages/HomePage'
-import ClubePage from './pages/ClubePage'
-import EscolinhaPage from './pages/EscolinhaPage'
-import CategoriasPage from './pages/CategoriasPage'
-import AlojamentoPage from './pages/AlojamentoPage'
-import MetodologiaPage from './pages/MetodologiaPage'
-import PatrocinioPage from './pages/PatrocinioPage'
-import PagamentosPage from './pages/PagamentosPage'
-import AvaliacaoVideoPage from './pages/AvaliacaoVideoPage'
-import CadastroPage from './pages/CadastroPage'
-import DoacoesPage from './pages/DoacoesPage'
-import GaleriaPage from './pages/GaleriaPage'
-import ReviewsPage from './pages/ReviewsPage'
-import PrivacidadePage from './pages/PrivacidadePage'
-import ContatoPage from './pages/ContatoPage'
+
+const HomePage = lazy(() => import('./pages/HomePage'))
+const ClubePage = lazy(() => import('./pages/ClubePage'))
+const EscolinhaPage = lazy(() => import('./pages/EscolinhaPage'))
+const CategoriasPage = lazy(() => import('./pages/CategoriasPage'))
+const AlojamentoPage = lazy(() => import('./pages/AlojamentoPage'))
+const MetodologiaPage = lazy(() => import('./pages/MetodologiaPage'))
+const PatrocinioPage = lazy(() => import('./pages/PatrocinioPage'))
+const PagamentosPage = lazy(() => import('./pages/PagamentosPage'))
+const AvaliacaoVideoPage = lazy(() => import('./pages/AvaliacaoVideoPage'))
+const CadastroPage = lazy(() => import('./pages/CadastroPage'))
+const DoacoesPage = lazy(() => import('./pages/DoacoesPage'))
+const GaleriaPage = lazy(() => import('./pages/GaleriaPage'))
+const ReviewsPage = lazy(() => import('./pages/ReviewsPage'))
+const PrivacidadePage = lazy(() => import('./pages/PrivacidadePage'))
+const ContatoPage = lazy(() => import('./pages/ContatoPage'))
 
 export default function App() {
   return (

@@ -1,5 +1,67 @@
 {
   "lang": "ES",
+  "seo": {
+    "home": {
+      "title": "AFC Paulista | Club y Escuela de Fútbol en Brasil",
+      "description": "Más que un club, una familia. Escuelita Sub-7 a Sub-14, categorías de base Sub-15/17/20 y alojamiento para 120 atletas en Bom Jesus dos Perdões, Brasil."
+    },
+    "clube": {
+      "title": "El Club | AFC Paulista",
+      "description": "Conoce AFC Paulista: un club de familia para familias, formando jugadores para el futuro y hombres para la vida con disciplina, respeto y propósito."
+    },
+    "escolinha": {
+      "title": "Escuela de Fútbol Sub-7 a Sub-14 | AFC Paulista",
+      "description": "Escuelita AFC Paulista para niños y niñas del Sub-7 al Sub-14. Entrenamientos, metodología y acompañamiento técnico en Bom Jesus dos Perdões, Brasil."
+    },
+    "categorias": {
+      "title": "Categorías de Base Sub-15/17/20 | AFC Paulista",
+      "description": "Semana de evaluación para las categorías de base Sub-15, Sub-17 y Sub-20 de AFC Paulista. Muestra tu talento y sé parte de nuestro proyecto."
+    },
+    "alojamento": {
+      "title": "Alojamiento y Estructura para Atletas | AFC Paulista",
+      "description": "Estructura completa para 120 atletas: alojamiento, 4 comidas al día, acompañamiento y paquetes del Esencial al Premium en AFC Paulista."
+    },
+    "metodologia": {
+      "title": "Metodología de Entrenamiento y Juegos Reducidos | AFC Paulista",
+      "description": "La metodología de AFC Paulista usa juegos reducidos (SSG) para desarrollar técnica, táctica y físico en el fútbol de base con monitoreo de carga."
+    },
+    "patrocinio": {
+      "title": "Patrocinio y Cuotas para Empresas | AFC Paulista",
+      "description": "Sé patrocinador de AFC Paulista. Conoce las cuotas Diamante, Oro, Plata, Bronce y Lata y lleva la marca de tu empresa al fútbol de base."
+    },
+    "pagamentos": {
+      "title": "Pagos y Mensualidades | AFC Paulista",
+      "description": "Paga las mensualidades, kits e inscripciones de AFC Paulista de forma rápida y segura."
+    },
+    "avaliacao_video": {
+      "title": "Evaluación por Vídeo de Atletas | AFC Paulista",
+      "description": "¿Vives lejos? Graba tu vídeo y envíalo al cuerpo técnico de AFC Paulista. Sé evaluado y conviértete en mensualista sin salir de casa."
+    },
+    "cadastro": {
+      "title": "Registro e Inscripción de Atletas | AFC Paulista",
+      "description": "Registra al atleta en AFC Paulista y asegura su lugar en la escuelita o en las categorías de base en Bom Jesus dos Perdões, Brasil."
+    },
+    "doacoes": {
+      "title": "AFC Corazón — Donaciones | AFC Paulista",
+      "description": "Apoya el proyecto social de AFC Paulista. Tu donación ayuda a transformar el futuro de niños y jóvenes a través del fútbol."
+    },
+    "galeria": {
+      "title": "Galería de Fotos y Estructura | AFC Paulista",
+      "description": "Mira fotos de la estructura, entrenamientos y el día a día de AFC Paulista en Bom Jesus dos Perdões, Brasil."
+    },
+    "reviews": {
+      "title": "Testimonios de Familias | AFC Paulista",
+      "description": "Mira lo que dicen las familias sobre AFC Paulista. Confianza, cuidado y amor por el fútbol en la formación de cada atleta."
+    },
+    "privacidade": {
+      "title": "Política de Privacidad | AFC Paulista",
+      "description": "Conoce cómo AFC Paulista recopila, usa y protege tus datos personales."
+    },
+    "contato": {
+      "title": "Contacto y WhatsApp | AFC Paulista",
+      "description": "Habla con AFC Paulista por WhatsApp +55 11 94740-8876. Consulta sobre la escuelita, categorías, alojamiento e inscripciones en Bom Jesus dos Perdões, Brasil."
+    }
+  },
   "nav": {
     "inicio": "Inicio",
     "clube": "El Club",

@@ -29,6 +29,8 @@ export default function Patrocinadores() {
                   src={s.src}
                   alt={s.name}
                   className="h-14 w-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity duration-300"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             ))}

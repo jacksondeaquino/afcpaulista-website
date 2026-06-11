@@ -214,8 +214,10 @@ export default function Alojamento() {
           <div className="aloj-card relative rounded-2xl overflow-hidden">
             <img
               src="/images/alojamento.jpg"
-              alt="AFC"
+              alt="Alojamento e estrutura para atletas da AFC Paulista"
               className="w-full h-full object-cover min-h-[300px]"
+              loading="lazy"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/80 to-transparent" />
             <div className="absolute bottom-6 left-6">

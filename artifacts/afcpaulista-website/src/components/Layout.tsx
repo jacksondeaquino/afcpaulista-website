@@ -1,10 +1,11 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, Suspense } from 'react'
 import { Menu, X, Phone, ChevronDown } from 'lucide-react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import LanguageSwitcher from './LanguageSwitcher'
 import Patrocinadores from './Patrocinadores'
+import Seo from '../seo/Seo'
 
 interface DropdownGroup {
   label: string
@@ -96,6 +97,7 @@ export default function Layout() {
 
   return (
     <div className="relative min-h-screen bg-[#0A0A0A]">
+      <Seo />
       {/* Fixed Navigation */}
       <nav
         className={`fixed top-0 left-0 right-0 z-[200] transition-all duration-500 ${scrolled || location.pathname !== '/' ? 'glass-gold shadow-lg shadow-black/30' : 'bg-transparent'}`}
@@ -270,7 +272,9 @@ export default function Layout() {
 
       {/* Main content */}
       <main className="pt-[64px]">
-        <Outlet />
+        <Suspense fallback={<div className="min-h-screen bg-[#0A0A0A]" />}>
+          <Outlet />
+        </Suspense>
       </main>
 
       {/* Patrocinadores */}

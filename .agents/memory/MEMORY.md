@@ -1,2 +1,3 @@
 - [Expo workflow health-check failure](expo-workflow-health-check.md) — restart_workflow always fails for Expo; port IS bound but health-checker can't see it; user must start manually from Replit UI.
 - [Vite + workspace react-query](vite-workspace-react-query.md) — using @workspace/api-client-react hooks in a Vite artifact needs dedupe + optimizeDeps.include or you get "Invalid hook call / two react-query".
+- [Static Vite SPA SEO](static-spa-seo.md) — BrowserRouter + closeBundle prerender plugin emits per-route dist HTML/sitemap/robots; runtime <Seo/> upserts head; head-only (no body SSR) to dodge GSAP module-scope crashes.
