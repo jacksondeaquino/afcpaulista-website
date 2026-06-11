@@ -85,20 +85,6 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
   /waitlist:
-    get:
-      operationId: listWaitlist
-      tags: [waitlist]
-      summary: List waitlist entries
-      description: Returns all community program waitlist signups, newest first
-      responses:
-        "200":
-          description: A list of waitlist entries
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/WaitlistEntry"
     post:
       operationId: createWaitlistEntry
       tags: [waitlist]

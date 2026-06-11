@@ -90,25 +90,6 @@ export const CreateRegistrationBody = zod.object({
 
 
 /**
- * Returns all community program waitlist signups, newest first
- * @summary List waitlist entries
- */
-export const ListWaitlistResponseItem = zod.object({
-  "id": zod.number(),
-  "nomeResponsavel": zod.string(),
-  "telefone": zod.string(),
-  "email": zod.string().nullish(),
-  "nomeCrianca": zod.string(),
-  "idadeCrianca": zod.number(),
-  "bairro": zod.string(),
-  "cidade": zod.string().nullish(),
-  "observacoes": zod.string().nullish(),
-  "createdAt": zod.string()
-})
-export const ListWaitlistResponse = zod.array(ListWaitlistResponseItem)
-
-
-/**
  * Persist a community program waitlist signup from the website form
  * @summary Create a waitlist entry
  */
