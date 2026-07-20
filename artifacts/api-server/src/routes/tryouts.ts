@@ -9,7 +9,7 @@ import {
   ListTryoutsResponseItem,
   UpdateTryoutPaymentStatusBody,
 } from '@workspace/api-zod'
-import { sendTryoutPaymentConfirmationEmail } from '../lib/tryoutEmails'
+import { sendTryoutPaymentConfirmationEmail, sendTryoutRegistrationEmail } from '../lib/tryoutEmails'
 import { requireStaff } from '../middlewares/staffAuth'
 
 const router: IRouter = Router()
@@ -351,6 +351,8 @@ router.post('/tryouts', async (req, res): Promise<void> => {
       .returning()
     finalRow = updated
   }
+
+  await sendTryoutRegistrationEmail(req.log, finalRow)
 
   res.status(201).json(ListTryoutsResponseItem.parse(serializeTryout(finalRow)))
 })

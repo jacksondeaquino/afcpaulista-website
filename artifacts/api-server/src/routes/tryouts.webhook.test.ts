@@ -46,6 +46,7 @@ vi.mock('@workspace/db', () => {
 const sendEmailMock = vi.hoisted(() => vi.fn(async () => true))
 vi.mock('../lib/tryoutEmails', () => ({
   sendTryoutPaymentConfirmationEmail: sendEmailMock,
+  sendTryoutRegistrationEmail: vi.fn(async () => true),
 }))
 
 import app from '../app'

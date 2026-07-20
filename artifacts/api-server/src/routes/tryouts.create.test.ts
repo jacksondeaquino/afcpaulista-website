@@ -57,8 +57,12 @@ vi.mock('@workspace/db', () => {
   }
 })
 
+const registrationEmailMock = vi.hoisted(() =>
+  vi.fn(async (_log: unknown, _tryout: unknown) => true)
+)
 vi.mock('../lib/tryoutEmails', () => ({
   sendTryoutPaymentConfirmationEmail: vi.fn(async () => true),
+  sendTryoutRegistrationEmail: registrationEmailMock,
 }))
 
 import app from '../app'
@@ -107,6 +111,8 @@ beforeEach(() => {
   dbState.nextId = 42
   dbState.lastInsertValues = null
   dbState.lastUpdateSet = null
+  registrationEmailMock.mockClear()
+  registrationEmailMock.mockResolvedValue(true)
 })
 
 afterEach(() => {
@@ -122,6 +128,7 @@ describe('POST /api/tryouts', () => {
     expect(res.status).toBe(400)
     expect(dbState.lastInsertValues).toBeNull()
     expect(fetchSpy).not.toHaveBeenCalled()
+    expect(registrationEmailMock).not.toHaveBeenCalled()
   })
 
   it('rejects a category outside Sub 15 / Sub 18', async () => {
@@ -191,6 +198,33 @@ describe('POST /api/tryouts', () => {
       nomeResponsavel: 'Maria Silva',
     })
     expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(registrationEmailMock).toHaveBeenCalledTimes(1)
+    const emailedRow = registrationEmailMock.mock.calls[0]![1] as unknown as {
+      id: number
+      paymentLink: string | null
+    }
+    expect(emailedRow.id).toBe(42)
+    expect(emailedRow.paymentLink).toBe('https://mercadopago.com/checkout/pref-abc')
+  })
+
+  it('sends the registration email even without a payment link', async () => {
+    mockMpPreference({}, 500)
+
+    const res = await request(app).post(CREATE_PATH).send(validBody())
+
+    expect(res.status).toBe(201)
+    expect(registrationEmailMock).toHaveBeenCalledTimes(1)
+    const emailedRow = registrationEmailMock.mock.calls[0]![1] as unknown as { paymentLink: string | null }
+    expect(emailedRow.paymentLink).toBeNull()
+  })
+
+  it('still returns 201 when the registration email send reports failure', async () => {
+    registrationEmailMock.mockResolvedValue(false)
+    mockMpPreference({ id: 'pref-1', init_point: 'https://mp/link' })
+
+    const res = await request(app).post(CREATE_PATH).send(validBody())
+
+    expect(res.status).toBe(201)
   })
 
   it('accepts an adult without guardian info', async () => {
