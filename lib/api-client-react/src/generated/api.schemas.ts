@@ -75,6 +75,105 @@ export interface RegistrationInput {
   observacoes?: string;
 }
 
+export type TryoutCategoria = typeof TryoutCategoria[keyof typeof TryoutCategoria];
+
+
+export const TryoutCategoria = {
+  Sub_15: 'Sub 15',
+  Sub_17: 'Sub 17',
+  Sub_20: 'Sub 20',
+} as const;
+
+export type TryoutSource = typeof TryoutSource[keyof typeof TryoutSource];
+
+
+export const TryoutSource = {
+  website: 'website',
+  app: 'app',
+} as const;
+
+export interface Tryout {
+  id: number;
+  nome: string;
+  sobrenome: string;
+  dataNascimento: string;
+  endereco: string;
+  documento: string;
+  telefone: string;
+  email: string;
+  cidade: string;
+  categoria: TryoutCategoria;
+  posicao: string;
+  experiencia: string;
+  motivacao: string;
+  videoLink: string;
+  /** @nullable */
+  nomeResponsavel?: string | null;
+  /** @nullable */
+  telefoneResponsavel?: string | null;
+  moradorBJ: boolean;
+  source: TryoutSource;
+  /** Tryout fee in BRL (750 general, 375 for Bom Jesus dos Perdões residents) */
+  valor: number;
+  /** @nullable */
+  paymentId: string | null;
+  /** @nullable */
+  paymentLink: string | null;
+  createdAt: string;
+}
+
+export type TryoutInputCategoria = typeof TryoutInputCategoria[keyof typeof TryoutInputCategoria];
+
+
+export const TryoutInputCategoria = {
+  Sub_15: 'Sub 15',
+  Sub_17: 'Sub 17',
+  Sub_20: 'Sub 20',
+} as const;
+
+export type TryoutInputSource = typeof TryoutInputSource[keyof typeof TryoutInputSource];
+
+
+export const TryoutInputSource = {
+  website: 'website',
+  app: 'app',
+} as const;
+
+export interface TryoutInput {
+  /** @minLength 1 */
+  nome: string;
+  /** @minLength 1 */
+  sobrenome: string;
+  /**
+     * Birth date as YYYY-MM-DD
+     * @pattern ^\d{4}-\d{2}-\d{2}$
+     */
+  dataNascimento: string;
+  /** @minLength 1 */
+  endereco: string;
+  /** @minLength 1 */
+  documento: string;
+  /** @minLength 1 */
+  telefone: string;
+  /** @minLength 3 */
+  email: string;
+  /** @minLength 1 */
+  cidade: string;
+  categoria: TryoutInputCategoria;
+  /** @minLength 1 */
+  posicao: string;
+  /** @minLength 1 */
+  experiencia: string;
+  /** @minLength 1 */
+  motivacao: string;
+  /** @minLength 1 */
+  videoLink: string;
+  nomeResponsavel?: string;
+  telefoneResponsavel?: string;
+  moradorBJ: boolean;
+  source: TryoutInputSource;
+}
+
 export interface WaitlistEntry {
   id: number;
   nomeResponsavel: string;

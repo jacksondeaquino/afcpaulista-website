@@ -10,7 +10,7 @@ export default function EscolinhaPage() {
       <div className="relative w-full h-[40vh] min-h-[280px] overflow-hidden">
         <img
           src="/images/escolinha-kids.jpg"
-          alt="Escolinha AFC Paulista - Sub 7 ao Sub 14"
+          alt="Escolinha AFC Paulista - Sub 7 ao Sub 13"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/70 to-[#0A0A0A]/30" />

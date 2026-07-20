@@ -25,6 +25,8 @@ import type {
   Registration,
   RegistrationInput,
   TrainingSession,
+  Tryout,
+  TryoutInput,
   WaitlistEntry,
   WaitlistEntryInput
 } from './api.schemas';
@@ -417,5 +419,155 @@ export const useCreateWaitlistEntry = <TError = ErrorType<Error>,
         TContext
       > => {
       return useMutation(getCreateWaitlistEntryMutationOptions(options));
+    }
+
+export const getListTryoutsUrl = () => {
+
+
+
+
+  return `/api/tryouts`
+}
+
+/**
+ * Returns all tryout registrations, newest first. Requires a staff bearer token.
+ * @summary List tryout registrations (staff only)
+ */
+export const listTryouts = async ( options?: RequestInit): Promise<Tryout[]> => {
+
+  return customFetch<Tryout[]>(getListTryoutsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListTryoutsQueryKey = () => {
+    return [
+    `/api/tryouts`
+    ] as const;
+    }
+
+
+export const getListTryoutsQueryOptions = <TData = Awaited<ReturnType<typeof listTryouts>>, TError = ErrorType<Error>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTryouts>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListTryoutsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listTryouts>>> = ({ signal }) => listTryouts({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTryouts>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListTryoutsQueryResult = NonNullable<Awaited<ReturnType<typeof listTryouts>>>
+export type ListTryoutsQueryError = ErrorType<Error>
+
+
+/**
+ * @summary List tryout registrations (staff only)
+ */
+
+export function useListTryouts<TData = Awaited<ReturnType<typeof listTryouts>>, TError = ErrorType<Error>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTryouts>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListTryoutsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getCreateTryoutUrl = () => {
+
+
+
+
+  return `/api/tryouts`
+}
+
+/**
+ * Persist a tryout registration and generate a Mercado Pago payment link
+ * @summary Create a tryout registration
+ */
+export const createTryout = async (tryoutInput: TryoutInput, options?: RequestInit): Promise<Tryout> => {
+
+  return customFetch<Tryout>(getCreateTryoutUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      tryoutInput,)
+  }
+);}
+
+
+
+
+export const getCreateTryoutMutationOptions = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createTryout>>, TError,{data: BodyType<TryoutInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createTryout>>, TError,{data: BodyType<TryoutInput>}, TContext> => {
+
+const mutationKey = ['createTryout'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createTryout>>, {data: BodyType<TryoutInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createTryout(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateTryoutMutationResult = NonNullable<Awaited<ReturnType<typeof createTryout>>>
+    export type CreateTryoutMutationBody = BodyType<TryoutInput>
+    export type CreateTryoutMutationError = ErrorType<Error>
+
+    /**
+ * @summary Create a tryout registration
+ */
+export const useCreateTryout = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createTryout>>, TError,{data: BodyType<TryoutInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createTryout>>,
+        TError,
+        {data: BodyType<TryoutInput>},
+        TContext
+      > => {
+      return useMutation(getCreateTryoutMutationOptions(options));
     }
 

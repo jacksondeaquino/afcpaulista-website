@@ -1,5 +1,6 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
+import { router } from "expo-router";
 import React, { useState } from "react";
 import {
   Platform,
@@ -23,7 +24,6 @@ const ESCOLINHA_CATEGORIES = [
   { sub: "Sub-11", age: "10 anos", icon: "soccer" },
   { sub: "Sub-12", age: "11 anos", icon: "soccer" },
   { sub: "Sub-13", age: "12 anos", icon: "soccer" },
-  { sub: "Sub-14", age: "13 anos", icon: "soccer" },
 ];
 
 const BASE_CATEGORIES = [
@@ -274,6 +274,19 @@ export default function CategoriasScreen() {
                 em transferências e registros profissionais.
               </Text>
             </View>
+
+            <Pressable
+              onPress={() => router.navigate("/avaliacao")}
+              style={({ pressed }) => [
+                styles.ctaButton,
+                { backgroundColor: colors.primary, opacity: pressed ? 0.85 : 1 },
+              ]}
+              testID="cta-avaliacao"
+            >
+              <Text style={[styles.ctaButtonText, { color: colors.primaryForeground }]}>
+                Inscrever-se para Avaliação
+              </Text>
+            </Pressable>
           </>
         )}
 
@@ -347,6 +360,19 @@ export default function CategoriasScreen() {
 }
 
 const styles = StyleSheet.create({
+  ctaButton: {
+    borderRadius: 12,
+    paddingVertical: 15,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 4,
+  },
+  ctaButtonText: {
+    fontSize: 15,
+    fontWeight: "700",
+    fontFamily: "Inter_700Bold",
+    letterSpacing: 0.3,
+  },
   container: { flex: 1 },
   tabBar: {
     flexDirection: "row",

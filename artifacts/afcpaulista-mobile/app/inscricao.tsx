@@ -29,14 +29,13 @@ const CATEGORIES = [
   "Sub-11",
   "Sub-12",
   "Sub-13",
-  "Sub-14",
 ];
 
 const TOTAL_STEPS = 3;
 
-// Escolinha is aimed at roughly 6–13 year-olds; allow a small margin.
+// Escolinha is aimed at roughly 6–12 year-olds; allow a small margin.
 const MIN_AGE = 5;
-const MAX_AGE = 15;
+const MAX_AGE = 14;
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max);

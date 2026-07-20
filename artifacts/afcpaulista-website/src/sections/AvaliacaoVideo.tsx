@@ -1,31 +1,15 @@
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Video, Upload, Link2, Check, Star, Phone } from 'lucide-react'
+import { Star, Phone } from 'lucide-react'
+import TryoutStepper from './TryoutStepper'
 
 gsap.registerPlugin(ScrollTrigger)
-
-type FormType = 'link' | 'upload'
 
 export default function AvaliacaoVideo() {
   const { t } = useTranslation()
   const sectionRef = useRef<HTMLDivElement>(null)
-  const [videoType, setVideoType] = useState<FormType>('link')
-  const [submitted, setSubmitted] = useState(false)
-
-  const [form, setForm] = useState({
-    nome: '',
-    dataNasc: '',
-    cidade: '',
-    categoria: '',
-    posicao: '',
-    videoLink: '',
-    experiencia: '',
-    mensagem: '',
-  })
-
-  const update = (field: string, value: string) => setForm((p) => ({ ...p, [field]: value }))
 
   useEffect(() => {
     if (!sectionRef.current) return
@@ -38,17 +22,6 @@ export default function AvaliacaoVideo() {
     let ctx: gsap.Context | null = null
     try {
       ctx = gsap.context(() => {
-        gsap.fromTo(
-          '.av-title',
-          { opacity: 0, y: 50 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: '.av-title', start: 'top 95%', once: true },
-          }
-        )
         gsap.utils.toArray<HTMLElement>('.av-card').forEach((card, i) => {
           gsap.fromTo(
             card,
@@ -73,87 +46,6 @@ export default function AvaliacaoVideo() {
       showAll()
     }
   }, [])
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    setSubmitted(true)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  const categorias = [
-    'Sub 7',
-    'Sub 8',
-    'Sub 9',
-    'Sub 10',
-    'Sub 11',
-    'Sub 12',
-    'Sub 13',
-    'Sub 14',
-    'Sub 15',
-    'Sub 17',
-    'Sub 20',
-  ]
-  const posicoes = t('avaliacao_video.posicoes', { returnObjects: true }) as string[]
-
-  if (submitted) {
-    return (
-      <section
-        id="avaliacao-video"
-        className="relative w-full bg-[#0A0A0A] py-24 md:py-32 min-h-screen flex items-center"
-      >
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-[#D4A017]/5 rounded-full blur-[100px]" />
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#D4A017]/3 rounded-full blur-[120px]" />
-        </div>
-        <div className="relative z-10 max-w-[640px] mx-auto px-6 text-center">
-          <div className="w-24 h-24 rounded-full bg-gradient-to-br from-green-500/20 to-green-900/10 flex items-center justify-center mx-auto mb-6 border border-green-500/30">
-            <Check className="text-green-400" size={48} />
-          </div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D4A017]/10 border border-[#D4A017]/30 mb-4">
-            <Star className="text-[#D4A017]" size={12} />
-            <span className="font-body text-xs uppercase tracking-[0.15em] text-[#D4A017]">
-              AFC Paulista
-            </span>
-          </div>
-          <h2 className="font-display text-4xl md:text-5xl text-white uppercase mb-4">
-            {t('avaliacao_video.sucesso_titulo')}
-          </h2>
-          <p className="font-body text-white/60 mb-6 leading-relaxed">
-            {t('avaliacao_video.sucesso_text')}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a
-              href="https://api.whatsapp.com/send?phone=5511947408876&text=Olá!%20Enviei%20meu%20vídeo%20de%20avaliação%20e%20queria%20confirmar"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 font-body text-sm uppercase tracking-[0.06em] bg-green-500/10 border border-green-500/30 text-green-400 px-6 py-3 rounded-full hover:bg-green-500/20 transition-colors"
-            >
-              <Phone size={16} /> {t('avaliacao_video.sucesso_whats')}
-            </a>
-            <button
-              onClick={() => {
-                setSubmitted(false)
-                setForm({
-                  nome: '',
-                  dataNasc: '',
-                  cidade: '',
-                  categoria: '',
-                  posicao: '',
-                  videoLink: '',
-                  experiencia: '',
-                  mensagem: '',
-                })
-              }}
-              className="btn-gold font-body text-sm uppercase tracking-[0.06em] px-8 py-3 rounded-full"
-            >
-              {t('avaliacao_video.sucesso_novo')}
-            </button>
-          </div>
-        </div>
-        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#D4A017] to-transparent" />
-      </section>
-    )
-  }
 
   return (
     <section
@@ -289,188 +181,8 @@ export default function AvaliacaoVideo() {
             </div>
           </div>
 
-          {/* Formulário */}
-          <div
-            id="form-avaliacao-video"
-            className="av-card p-8 rounded-2xl bg-white/[0.02] border border-white/[0.08]"
-          >
-            <h3 className="font-display text-xl uppercase tracking-[0.04em] text-white mb-2">
-              {t('avaliacao_video.form_titulo')}
-            </h3>
-            <p className="font-body text-xs text-white/40 mb-6">{t('avaliacao_video.form_sub')}</p>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="font-body text-[10px] uppercase tracking-[0.08em] text-white/40 mb-1 block">
-                    {t('avaliacao_video.nome')} *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={form.nome}
-                    onChange={(e) => update('nome', e.target.value)}
-                    className="w-full bg-white/[0.03] border border-white/[0.08] rounded-lg px-4 py-2.5 text-white font-body text-sm focus:border-[#D4A017]/50 focus:outline-none"
-                    placeholder={t('avaliacao_video.nome_ph')}
-                  />
-                </div>
-                <div>
-                  <label className="font-body text-[10px] uppercase tracking-[0.08em] text-white/40 mb-1 block">
-                    {t('avaliacao_video.data_nasc')} *
-                  </label>
-                  <input
-                    type="date"
-                    required
-                    value={form.dataNasc}
-                    onChange={(e) => update('dataNasc', e.target.value)}
-                    className="w-full bg-white/[0.03] border border-white/[0.08] rounded-lg px-4 py-2.5 text-white font-body text-sm focus:border-[#D4A017]/50 focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="font-body text-[10px] uppercase tracking-[0.08em] text-white/40 mb-1 block">
-                    {t('avaliacao_video.cidade')} *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={form.cidade}
-                    onChange={(e) => update('cidade', e.target.value)}
-                    className="w-full bg-white/[0.03] border border-white/[0.08] rounded-lg px-4 py-2.5 text-white font-body text-sm focus:border-[#D4A017]/50 focus:outline-none"
-                    placeholder={t('avaliacao_video.cidade_ph')}
-                  />
-                </div>
-                <div>
-                  <label className="font-body text-[10px] uppercase tracking-[0.08em] text-white/40 mb-1 block">
-                    {t('avaliacao_video.categoria')} *
-                  </label>
-                  <select
-                    required
-                    value={form.categoria}
-                    onChange={(e) => update('categoria', e.target.value)}
-                    className="w-full bg-white/[0.03] border border-white/[0.08] rounded-lg px-4 py-2.5 text-white font-body text-sm focus:border-[#D4A017]/50 focus:outline-none appearance-none"
-                  >
-                    <option value="" className="bg-[#1A1A1A]">
-                      {t('avaliacao_video.cat_sel')}
-                    </option>
-                    {categorias.map((c) => (
-                      <option key={c} value={c} className="bg-[#1A1A1A]">
-                        {c}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="font-body text-[10px] uppercase tracking-[0.08em] text-white/40 mb-1 block">
-                  {t('avaliacao_video.posicao')}
-                </label>
-                <select
-                  value={form.posicao}
-                  onChange={(e) => update('posicao', e.target.value)}
-                  className="w-full bg-white/[0.03] border border-white/[0.08] rounded-lg px-4 py-2.5 text-white font-body text-sm focus:border-[#D4A017]/50 focus:outline-none appearance-none"
-                >
-                  <option value="" className="bg-[#1A1A1A]">
-                    {t('avaliacao_video.pos_sel')}
-                  </option>
-                  {posicoes.map((p) => (
-                    <option key={p} value={p} className="bg-[#1A1A1A]">
-                      {p}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Video input */}
-              <div>
-                <label className="font-body text-[10px] uppercase tracking-[0.08em] text-white/40 mb-2 block">
-                  {t('avaliacao_video.video_opcao')} *
-                </label>
-                <div className="flex gap-2 mb-3">
-                  <button
-                    type="button"
-                    onClick={() => setVideoType('link')}
-                    className={`flex-1 font-body text-xs uppercase tracking-[0.06em] py-2 rounded-lg transition-all ${videoType === 'link' ? 'bg-[#D4A017]/20 border border-[#D4A017]/40 text-[#D4A017]' : 'bg-white/[0.03] border border-white/[0.06] text-white/40'}`}
-                  >
-                    <Link2 size={14} className="inline mr-1" /> Link
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setVideoType('upload')}
-                    className={`flex-1 font-body text-xs uppercase tracking-[0.06em] py-2 rounded-lg transition-all ${videoType === 'upload' ? 'bg-[#D4A017]/20 border border-[#D4A017]/40 text-[#D4A017]' : 'bg-white/[0.03] border border-white/[0.06] text-white/40'}`}
-                  >
-                    <Upload size={14} className="inline mr-1" /> Upload
-                  </button>
-                </div>
-
-                {videoType === 'link' ? (
-                  <div>
-                    <input
-                      type="url"
-                      required
-                      value={form.videoLink}
-                      onChange={(e) => update('videoLink', e.target.value)}
-                      className="w-full bg-white/[0.03] border border-white/[0.08] rounded-lg px-4 py-2.5 text-white font-body text-sm focus:border-[#D4A017]/50 focus:outline-none"
-                      placeholder={t('avaliacao_video.video_link_ph')}
-                    />
-                    <p className="font-body text-[10px] text-white/30 mt-1">
-                      {t('avaliacao_video.video_obs')}
-                    </p>
-                  </div>
-                ) : (
-                  <div className="border-2 border-dashed border-white/[0.08] rounded-lg p-6 text-center hover:border-[#D4A017]/30 transition-colors">
-                    <Upload className="text-white/20 mx-auto mb-2" size={24} />
-                    <p className="font-body text-xs text-white/40">
-                      {t('avaliacao_video.video_upload')}
-                    </p>
-                    <input type="file" accept="video/*" className="hidden" id="video-upload" />
-                    <label
-                      htmlFor="video-upload"
-                      className="mt-2 inline-block font-body text-xs text-[#D4A017] cursor-pointer hover:underline"
-                    >
-                      Selecionar arquivo
-                    </label>
-                  </div>
-                )}
-              </div>
-
-              <div>
-                <label className="font-body text-[10px] uppercase tracking-[0.08em] text-white/40 mb-1 block">
-                  {t('avaliacao_video.experiencia')}
-                </label>
-                <input
-                  type="text"
-                  value={form.experiencia}
-                  onChange={(e) => update('experiencia', e.target.value)}
-                  className="w-full bg-white/[0.03] border border-white/[0.08] rounded-lg px-4 py-2.5 text-white font-body text-sm focus:border-[#D4A017]/50 focus:outline-none"
-                  placeholder={t('avaliacao_video.experiencia_ph')}
-                />
-              </div>
-
-              <div>
-                <label className="font-body text-[10px] uppercase tracking-[0.08em] text-white/40 mb-1 block">
-                  {t('avaliacao_video.mensagem')}
-                </label>
-                <textarea
-                  value={form.mensagem}
-                  onChange={(e) => update('mensagem', e.target.value)}
-                  rows={3}
-                  className="w-full bg-white/[0.03] border border-white/[0.08] rounded-lg px-4 py-2.5 text-white font-body text-sm focus:border-[#D4A017]/50 focus:outline-none resize-none"
-                  placeholder={t('avaliacao_video.mensagem_ph')}
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full btn-gold font-body text-sm uppercase tracking-[0.06em] py-3.5 rounded-full flex items-center justify-center gap-2"
-              >
-                <Video size={18} /> {t('avaliacao_video.submit')}
-              </button>
-            </form>
-          </div>
+          {/* Formulário guiado de inscrição para avaliação */}
+          <TryoutStepper />
         </div>
       </div>
 

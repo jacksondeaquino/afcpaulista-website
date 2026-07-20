@@ -50,7 +50,7 @@ const initialForm: FormData = {
   observacoes: '',
 }
 
-const categoriasEscolinha = ['Sub 7', 'Sub 8', 'Sub 9', 'Sub 10', 'Sub 11', 'Sub 12', 'Sub 13', 'Sub 14']
+const categoriasEscolinha = ['Sub 7', 'Sub 8', 'Sub 9', 'Sub 10', 'Sub 11', 'Sub 12', 'Sub 13']
 const categoriasBase = ['Sub 15', 'Sub 17', 'Sub 20']
 
 const WHATSAPP = '5511947408876'

@@ -20,3 +20,4 @@
 export * from './trainingSessions'
 export * from './registrations'
 export * from './waitlist'
+export * from './tryouts'

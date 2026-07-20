@@ -167,7 +167,7 @@ export default function EscolinhaScreen() {
         </Text>
         <View style={[styles.titleBar, { backgroundColor: colors.primary }]} />
         <Text style={[styles.pageSubtitle, { color: colors.mutedForeground }]}>
-          Sub-7 a Sub-14 · Inscrições abertas
+          Sub-7 a Sub-13 · Inscrições abertas
         </Text>
       </View>
 

@@ -113,3 +113,74 @@ export const CreateWaitlistEntryBody = zod.object({
 })
 
 
+/**
+ * Returns all tryout registrations, newest first. Requires a staff bearer token.
+ * @summary List tryout registrations (staff only)
+ */
+export const ListTryoutsResponseItem = zod.object({
+  "id": zod.number(),
+  "nome": zod.string(),
+  "sobrenome": zod.string(),
+  "dataNascimento": zod.string(),
+  "endereco": zod.string(),
+  "documento": zod.string(),
+  "telefone": zod.string(),
+  "email": zod.string(),
+  "cidade": zod.string(),
+  "categoria": zod.enum(['Sub 15', 'Sub 17', 'Sub 20']),
+  "posicao": zod.string(),
+  "experiencia": zod.string(),
+  "motivacao": zod.string(),
+  "videoLink": zod.string(),
+  "nomeResponsavel": zod.string().nullish(),
+  "telefoneResponsavel": zod.string().nullish(),
+  "moradorBJ": zod.boolean(),
+  "source": zod.enum(['website', 'app']),
+  "valor": zod.number().describe('Tryout fee in BRL (750 general, 375 for Bom Jesus dos Perdões residents)'),
+  "paymentId": zod.string().nullable(),
+  "paymentLink": zod.string().nullable(),
+  "createdAt": zod.string()
+})
+export const ListTryoutsResponse = zod.array(ListTryoutsResponseItem)
+
+
+/**
+ * Persist a tryout registration and generate a Mercado Pago payment link
+ * @summary Create a tryout registration
+ */
+
+
+export const createTryoutBodyDataNascimentoRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+
+
+
+export const createTryoutBodyEmailMin = 3;
+
+
+
+
+
+
+
+
+export const CreateTryoutBody = zod.object({
+  "nome": zod.string().min(1),
+  "sobrenome": zod.string().min(1),
+  "dataNascimento": zod.string().regex(createTryoutBodyDataNascimentoRegExp).describe('Birth date as YYYY-MM-DD'),
+  "endereco": zod.string().min(1),
+  "documento": zod.string().min(1),
+  "telefone": zod.string().min(1),
+  "email": zod.string().min(createTryoutBodyEmailMin),
+  "cidade": zod.string().min(1),
+  "categoria": zod.enum(['Sub 15', 'Sub 17', 'Sub 20']),
+  "posicao": zod.string().min(1),
+  "experiencia": zod.string().min(1),
+  "motivacao": zod.string().min(1),
+  "videoLink": zod.string().min(1),
+  "nomeResponsavel": zod.string().optional(),
+  "telefoneResponsavel": zod.string().optional(),
+  "moradorBJ": zod.boolean(),
+  "source": zod.enum(['website', 'app'])
+})
+
+
