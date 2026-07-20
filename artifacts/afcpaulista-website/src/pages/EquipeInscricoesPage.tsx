@@ -29,6 +29,14 @@ function paymentStatus(t: Tryout): { label: string; className: string } {
   return { label: 'Sem link', className: 'bg-white/5 text-white/50 border-white/10' }
 }
 
+type StatusFilter = 'todos' | 'paid' | 'pending' | 'refunded' | 'sem-link'
+
+function statusKey(t: Tryout): Exclude<StatusFilter, 'todos'> {
+  if (t.paymentStatus === 'paid') return 'paid'
+  if (t.paymentStatus === 'refunded') return 'refunded'
+  return t.paymentLink ? 'pending' : 'sem-link'
+}
+
 function whatsappNumber(telefone: string): string | null {
   const digits = telefone.replace(/\D/g, '')
   if (digits.length < 10) return null
@@ -215,6 +223,7 @@ export default function EquipeInscricoesPage() {
   const { user, isLoaded, isSignedIn } = useUser()
   const { signOut } = useClerk()
   const [categoria, setCategoria] = useState<string>('todas')
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('todos')
   const [historyId, setHistoryId] = useState<number | null>(null)
   const [busca, setBusca] = useState('')
   const [mutationError, setMutationError] = useState<string | null>(null)
@@ -270,6 +279,9 @@ export default function EquipeInscricoesPage() {
     if (categoria !== 'todas') {
       data = data.filter((t) => t.categoria === categoria)
     }
+    if (statusFilter !== 'todos') {
+      data = data.filter((t) => statusKey(t) === statusFilter)
+    }
     const termo = normalize(busca.trim())
     if (termo) {
       data = data.filter((t) => {
@@ -286,7 +298,7 @@ export default function EquipeInscricoesPage() {
       })
     }
     return data
-  }, [query.data, categoria, busca])
+  }, [query.data, categoria, statusFilter, busca])
 
   function handleSignOut() {
     void signOut({ redirectUrl: `${basePath}/equipe/inscricoes` || '/equipe/inscricoes' })
@@ -356,6 +368,18 @@ export default function EquipeInscricoesPage() {
             <option value="todas">Todas as categorias</option>
             <option value="Sub 15">Sub 15</option>
             <option value="Sub 18">Sub 18</option>
+          </select>
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
+            className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 font-body text-sm text-white focus:outline-none focus:border-[#D4A017]/60 [&>option]:bg-[#111]"
+            aria-label="Filtrar por status de pagamento"
+          >
+            <option value="todos">Todos os status</option>
+            <option value="paid">Pago</option>
+            <option value="pending">Aguardando pagamento</option>
+            <option value="refunded">Reembolsado</option>
+            <option value="sem-link">Sem link</option>
           </select>
           <button
             onClick={() => exportCsv(rows, categoria)}
