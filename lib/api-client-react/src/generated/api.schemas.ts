@@ -9,6 +9,11 @@ export interface HealthStatus {
   status: string;
 }
 
+/**
+ * Raw Mercado Pago webhook notification payload
+ */
+export interface MercadoPagoNotification { [key: string]: unknown }
+
 export interface Error {
   error: string;
 }
@@ -91,6 +96,18 @@ export const TryoutSource = {
   app: 'app',
 } as const;
 
+/**
+ * Payment status, updated automatically by the Mercado Pago webhook
+ */
+export type TryoutPaymentStatus = typeof TryoutPaymentStatus[keyof typeof TryoutPaymentStatus];
+
+
+export const TryoutPaymentStatus = {
+  pending: 'pending',
+  paid: 'paid',
+  refunded: 'refunded',
+} as const;
+
 export interface Tryout {
   id: number;
   nome: string;
@@ -118,6 +135,13 @@ export interface Tryout {
   paymentId: string | null;
   /** @nullable */
   paymentLink: string | null;
+  /** Payment status, updated automatically by the Mercado Pago webhook */
+  paymentStatus: TryoutPaymentStatus;
+  /**
+     * When the payment was confirmed (ISO timestamp), or null
+     * @nullable
+     */
+  paidAt: string | null;
   createdAt: string;
 }
 
@@ -206,4 +230,8 @@ export interface WaitlistEntryInput {
   cidade?: string;
   observacoes?: string;
 }
+
+export type MercadoPagoWebhook200 = {
+  received: boolean;
+};
 

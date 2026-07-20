@@ -139,6 +139,8 @@ export const ListTryoutsResponseItem = zod.object({
   "valor": zod.number().describe('Tryout fee in BRL (flat R$199 video tryout fee)'),
   "paymentId": zod.string().nullable(),
   "paymentLink": zod.string().nullable(),
+  "paymentStatus": zod.enum(['pending', 'paid', 'refunded']).describe('Payment status, updated automatically by the Mercado Pago webhook'),
+  "paidAt": zod.string().nullable().describe('When the payment was confirmed (ISO timestamp), or null'),
   "createdAt": zod.string()
 })
 export const ListTryoutsResponse = zod.array(ListTryoutsResponseItem)
@@ -181,6 +183,18 @@ export const CreateTryoutBody = zod.object({
   "telefoneResponsavel": zod.string().optional(),
   "moradorBJ": zod.boolean(),
   "source": zod.enum(['website', 'app'])
+})
+
+
+/**
+ * Receives Mercado Pago payment notifications, verifies the payment against the Mercado Pago API and updates the tryout registration's payment status. Called by Mercado Pago, not by app clients.
+
+ * @summary Mercado Pago payment webhook
+ */
+export const MercadoPagoWebhookBody = zod.record(zod.string(), zod.unknown()).describe('Raw Mercado Pago webhook notification payload')
+
+export const MercadoPagoWebhookResponse = zod.object({
+  "received": zod.boolean()
 })
 
 

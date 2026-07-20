@@ -15,8 +15,14 @@ function formatDate(iso: string): string {
 }
 
 function paymentStatus(t: Tryout): { label: string; className: string } {
+  if (t.paymentStatus === 'paid') {
+    return { label: 'Pago', className: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' }
+  }
+  if (t.paymentStatus === 'refunded') {
+    return { label: 'Reembolsado', className: 'bg-red-500/15 text-red-400 border-red-500/30' }
+  }
   if (t.paymentLink) {
-    return { label: 'Link gerado', className: 'bg-[#D4A017]/15 text-[#D4A017] border-[#D4A017]/30' }
+    return { label: 'Aguardando pagamento', className: 'bg-[#D4A017]/15 text-[#D4A017] border-[#D4A017]/30' }
   }
   return { label: 'Sem link', className: 'bg-white/5 text-white/50 border-white/10' }
 }
@@ -204,7 +210,10 @@ export default function EquipeInscricoesPage() {
                       <span className={`inline-block px-2 py-1 rounded border text-xs ${status.className}`}>
                         {status.label}
                       </span>
-                      {t.paymentLink && (
+                      {t.paymentStatus === 'paid' && t.paidAt && (
+                        <div className="text-xs text-white/40 mt-1">Confirmado em {formatDate(t.paidAt)}</div>
+                      )}
+                      {t.paymentStatus !== 'paid' && t.paymentLink && (
                         <a
                           href={t.paymentLink}
                           target="_blank"

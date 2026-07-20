@@ -22,6 +22,8 @@ import type {
 import type {
   Error,
   HealthStatus,
+  MercadoPagoNotification,
+  MercadoPagoWebhook200,
   Registration,
   RegistrationInput,
   TrainingSession,
@@ -569,5 +571,78 @@ export const useCreateTryout = <TError = ErrorType<Error>,
         TContext
       > => {
       return useMutation(getCreateTryoutMutationOptions(options));
+    }
+
+export const getMercadoPagoWebhookUrl = () => {
+
+
+
+
+  return `/api/tryouts/mercadopago/webhook`
+}
+
+/**
+ * Receives Mercado Pago payment notifications, verifies the payment against the Mercado Pago API and updates the tryout registration's payment status. Called by Mercado Pago, not by app clients.
+
+ * @summary Mercado Pago payment webhook
+ */
+export const mercadoPagoWebhook = async (mercadoPagoNotification?: MercadoPagoNotification, options?: RequestInit): Promise<MercadoPagoWebhook200> => {
+
+  return customFetch<MercadoPagoWebhook200>(getMercadoPagoWebhookUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      mercadoPagoNotification,)
+  }
+);}
+
+
+
+
+export const getMercadoPagoWebhookMutationOptions = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof mercadoPagoWebhook>>, TError,{data?: BodyType<MercadoPagoNotification>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof mercadoPagoWebhook>>, TError,{data?: BodyType<MercadoPagoNotification>}, TContext> => {
+
+const mutationKey = ['mercadoPagoWebhook'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof mercadoPagoWebhook>>, {data?: BodyType<MercadoPagoNotification>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  mercadoPagoWebhook(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type MercadoPagoWebhookMutationResult = NonNullable<Awaited<ReturnType<typeof mercadoPagoWebhook>>>
+    export type MercadoPagoWebhookMutationBody = BodyType<MercadoPagoNotification> | undefined
+    export type MercadoPagoWebhookMutationError = ErrorType<Error>
+
+    /**
+ * @summary Mercado Pago payment webhook
+ */
+export const useMercadoPagoWebhook = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof mercadoPagoWebhook>>, TError,{data?: BodyType<MercadoPagoNotification>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof mercadoPagoWebhook>>,
+        TError,
+        {data?: BodyType<MercadoPagoNotification>},
+        TContext
+      > => {
+      return useMutation(getMercadoPagoWebhookMutationOptions(options));
     }
 

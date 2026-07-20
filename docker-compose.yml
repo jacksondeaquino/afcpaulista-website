@@ -44,6 +44,10 @@ services:
       NODE_ENV: production
       LOG_LEVEL: ${LOG_LEVEL:-info}
       DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL in .env}
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:-}
+      STAFF_API_TOKEN: ${STAFF_API_TOKEN:-}
+      MERCADO_PAGO_ACCESS_TOKEN: ${MERCADO_PAGO_ACCESS_TOKEN:-}
+      MERCADO_PAGO_WEBHOOK_SECRET: ${MERCADO_PAGO_WEBHOOK_SECRET:-}
     depends_on:
       postgres:
         condition: service_healthy

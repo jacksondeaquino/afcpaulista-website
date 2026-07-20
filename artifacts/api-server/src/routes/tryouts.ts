@@ -1,4 +1,5 @@
 import { Router, type IRouter } from 'express'
+import { createHmac, timingSafeEqual } from 'node:crypto'
 import { desc } from 'drizzle-orm'
 import { eq } from 'drizzle-orm'
 import { db, tryoutsTable, type Tryout } from '@workspace/db'
@@ -9,7 +10,20 @@ const router: IRouter = Router()
 const TRYOUT_FEE = 199
 
 function serializeTryout(row: Tryout) {
-  return { ...row, createdAt: row.createdAt.toISOString() }
+  return {
+    ...row,
+    createdAt: row.createdAt.toISOString(),
+    paidAt: row.paidAt ? row.paidAt.toISOString() : null,
+  }
+}
+
+function publicBaseUrl(): string | null {
+  const explicit = process.env.PUBLIC_URL?.trim()
+  if (explicit) return explicit.replace(/\/$/, '')
+  const domain =
+    process.env.PUBLIC_DOMAIN?.trim() || process.env.REPLIT_DOMAINS?.split(',')[0]?.trim()
+  if (domain) return `https://${domain}`
+  return null
 }
 
 function ageOn(dateOfBirth: string, at: Date): number {
@@ -56,6 +70,9 @@ async function createMercadoPagoPreference(
         payer: { email: params.payerEmail },
         external_reference: String(params.registrationId),
         statement_descriptor: 'AFC PAULISTA',
+        ...(publicBaseUrl()
+          ? { notification_url: `${publicBaseUrl()}/api/tryouts/mercadopago/webhook` }
+          : {}),
       }),
     })
 
@@ -84,6 +101,131 @@ async function createMercadoPagoPreference(
     return null
   }
 }
+
+function verifyWebhookSignature(req: {
+  headers: Record<string, string | string[] | undefined>
+  query: Record<string, unknown>
+}): { ok: boolean; reason?: string } {
+  const secret = process.env.MERCADO_PAGO_WEBHOOK_SECRET
+  if (!secret) return { ok: true }
+
+  const signatureHeader = req.headers['x-signature']
+  const requestId = req.headers['x-request-id']
+  if (typeof signatureHeader !== 'string' || typeof requestId !== 'string') {
+    return { ok: false, reason: 'missing x-signature or x-request-id header' }
+  }
+
+  const parts = new Map<string, string>()
+  for (const piece of signatureHeader.split(',')) {
+    const [key, ...rest] = piece.split('=')
+    if (key && rest.length > 0) parts.set(key.trim(), rest.join('=').trim())
+  }
+  const ts = parts.get('ts')
+  const v1 = parts.get('v1')
+  if (!ts || !v1) return { ok: false, reason: 'malformed x-signature header' }
+
+  const dataId = String((req.query['data.id'] ?? req.query['id'] ?? '') as string)
+  const manifest = `id:${dataId.toLowerCase()};request-id:${requestId};ts:${ts};`
+  const expected = createHmac('sha256', secret).update(manifest).digest('hex')
+
+  const a = Buffer.from(expected, 'utf8')
+  const b = Buffer.from(v1, 'utf8')
+  if (a.length !== b.length || !timingSafeEqual(a, b)) {
+    return { ok: false, reason: 'signature mismatch' }
+  }
+  return { ok: true }
+}
+
+function mapPaymentStatus(mpStatus: string): 'paid' | 'refunded' | 'pending' {
+  if (mpStatus === 'approved') return 'paid'
+  if (mpStatus === 'refunded' || mpStatus === 'charged_back') return 'refunded'
+  return 'pending'
+}
+
+router.post('/tryouts/mercadopago/webhook', async (req, res): Promise<void> => {
+  const body = (req.body ?? {}) as { type?: string; action?: string; data?: { id?: unknown } }
+  const topic = String(req.query['topic'] ?? req.query['type'] ?? body.type ?? '')
+  const paymentId = String(body.data?.id ?? req.query['data.id'] ?? req.query['id'] ?? '')
+
+  if (!topic.includes('payment') || !paymentId) {
+    req.log.info({ topic, paymentId }, 'Mercado Pago webhook ignored (not a payment event)')
+    res.status(200).json({ received: true })
+    return
+  }
+
+  const signature = verifyWebhookSignature(req as never)
+  if (!signature.ok) {
+    req.log.warn({ reason: signature.reason }, 'Mercado Pago webhook signature rejected')
+    res.status(401).json({ error: 'Invalid webhook signature' })
+    return
+  }
+
+  const accessToken = process.env.MERCADO_PAGO_ACCESS_TOKEN
+  if (!accessToken) {
+    req.log.warn('MERCADO_PAGO_ACCESS_TOKEN not set; cannot verify webhook payment')
+    res.status(503).json({ error: 'Payment verification not configured' })
+    return
+  }
+
+  const response = await fetch(`https://api.mercadopago.com/v1/payments/${encodeURIComponent(paymentId)}`, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  })
+
+  if (response.status === 404) {
+    req.log.warn({ paymentId }, 'Mercado Pago payment not found')
+    res.status(200).json({ received: true })
+    return
+  }
+  if (!response.ok) {
+    const text = await response.text()
+    req.log.warn({ paymentId, status: response.status, body: text.slice(0, 500) }, 'Mercado Pago payment lookup failed')
+    res.status(502).json({ error: 'Failed to verify payment with Mercado Pago' })
+    return
+  }
+
+  const payment = (await response.json()) as {
+    id?: number | string
+    status?: string
+    external_reference?: string
+  }
+
+  const registrationId = Number(payment.external_reference)
+  if (!payment.status || !Number.isInteger(registrationId) || registrationId <= 0) {
+    req.log.warn({ paymentId, externalReference: payment.external_reference }, 'Payment missing usable external_reference')
+    res.status(200).json({ received: true })
+    return
+  }
+
+  const [tryout] = await db.select().from(tryoutsTable).where(eq(tryoutsTable.id, registrationId))
+  if (!tryout) {
+    req.log.warn({ paymentId, registrationId }, 'Webhook references unknown tryout registration')
+    res.status(200).json({ received: true })
+    return
+  }
+
+  const newStatus = mapPaymentStatus(payment.status)
+
+  if (tryout.paymentStatus === 'paid' && newStatus === 'pending') {
+    req.log.info({ registrationId, mpStatus: payment.status }, 'Ignoring non-final status for already-paid registration')
+    res.status(200).json({ received: true })
+    return
+  }
+
+  await db
+    .update(tryoutsTable)
+    .set({
+      paymentStatus: newStatus,
+      mpPaymentId: String(payment.id ?? paymentId),
+      paidAt: newStatus === 'paid' ? (tryout.paidAt ?? new Date()) : tryout.paidAt,
+    })
+    .where(eq(tryoutsTable.id, registrationId))
+
+  req.log.info(
+    { registrationId, paymentId, mpStatus: payment.status, paymentStatus: newStatus },
+    'Tryout payment status updated from Mercado Pago webhook'
+  )
+  res.status(200).json({ received: true })
+})
 
 router.get('/tryouts', async (req, res): Promise<void> => {
   const staffToken = process.env.STAFF_API_TOKEN

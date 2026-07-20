@@ -8,6 +8,8 @@
 
 export * from './error';
 export * from './healthStatus';
+export * from './mercadoPagoNotification';
+export * from './mercadoPagoWebhook200';
 export * from './registration';
 export * from './registrationInput';
 export * from './trainingSession';
@@ -16,6 +18,7 @@ export * from './tryoutCategoria';
 export * from './tryoutInput';
 export * from './tryoutInputCategoria';
 export * from './tryoutInputSource';
+export * from './tryoutPaymentStatus';
 export * from './tryoutSource';
 export * from './waitlistEntry';
 export * from './waitlistEntryInput';

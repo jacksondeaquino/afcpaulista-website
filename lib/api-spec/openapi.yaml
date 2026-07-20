@@ -164,6 +164,51 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /tryouts/mercadopago/webhook:
+    post:
+      operationId: mercadoPagoWebhook
+      tags: [tryouts]
+      summary: Mercado Pago payment webhook
+      description: >
+        Receives Mercado Pago payment notifications, verifies the payment against the
+        Mercado Pago API and updates the tryout registration's payment status.
+        Called by Mercado Pago, not by app clients.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MercadoPagoNotification"
+      responses:
+        "200":
+          description: Notification received
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  received:
+                    type: boolean
+                required:
+                  - received
+        "401":
+          description: Invalid webhook signature
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "502":
+          description: Failed to verify payment with Mercado Pago
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Payment verification not configured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
 components:
   securitySchemes:
     staffToken:
@@ -177,6 +222,10 @@ components:
           type: string
       required:
         - status
+    MercadoPagoNotification:
+      type: object
+      additionalProperties: true
+      description: Raw Mercado Pago webhook notification payload
     Error:
       type: object
       properties:
@@ -339,6 +388,13 @@ components:
           type: ["string", "null"]
         paymentLink:
           type: ["string", "null"]
+        paymentStatus:
+          type: string
+          enum: [pending, paid, refunded]
+          description: Payment status, updated automatically by the Mercado Pago webhook
+        paidAt:
+          type: ["string", "null"]
+          description: When the payment was confirmed (ISO timestamp), or null
         createdAt:
           type: string
       required:
@@ -361,6 +417,8 @@ components:
         - valor
         - paymentId
         - paymentLink
+        - paymentStatus
+        - paidAt
         - createdAt
     TryoutInput:
       type: object

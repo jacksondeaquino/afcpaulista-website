@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { TryoutCategoria } from './tryoutCategoria';
+import type { TryoutPaymentStatus } from './tryoutPaymentStatus';
 import type { TryoutSource } from './tryoutSource';
 
 export interface Tryout {
@@ -35,5 +36,12 @@ export interface Tryout {
   paymentId: string | null;
   /** @nullable */
   paymentLink: string | null;
+  /** Payment status, updated automatically by the Mercado Pago webhook */
+  paymentStatus: TryoutPaymentStatus;
+  /**
+     * When the payment was confirmed (ISO timestamp), or null
+     * @nullable
+     */
+  paidAt: string | null;
   createdAt: string;
 }

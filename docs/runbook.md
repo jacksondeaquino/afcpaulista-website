@@ -71,6 +71,10 @@ Paths are **not** rewritten by the edge — each service handles its own prefix:
 | `NODE_ENV`      | api         | no       | `production` (disables pretty logging).                          |
 | `LOG_LEVEL`     | api         | no       | pino level, defaults to `info`.                                  |
 | `BASE_PATH`     | mobile      | **yes**  | Must match the build value (`/mobile`) so the server strips it.  |
+| `PUBLIC_DOMAIN` | api         | no       | Public hostname; used to build the Mercado Pago webhook `notification_url`. |
+| `STAFF_API_TOKEN` | api       | **yes**  | Bearer token for the staff panel (`GET /api/tryouts`).           |
+| `MERCADO_PAGO_ACCESS_TOKEN` | api | **yes** | Mercado Pago access token; generates payment links and verifies webhook payments. |
+| `MERCADO_PAGO_WEBHOOK_SECRET` | api | recommended | Webhook signing secret; when set, unsigned/invalid notifications are rejected. |
 | `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` | postgres | **yes** | Database bootstrap credentials. |
 | `SITE_ADDRESS`  | edge        | no (`:80`)| `:80` for HTTP, or a domain for automatic HTTPS.                |
 
@@ -83,7 +87,13 @@ Paths are **not** rewritten by the edge — each service handles its own prefix:
 
 ### External dependencies
 
-- **None server-side.** No payment, AI, auth, email or object-storage integrations.
+- **Mercado Pago** (payments): tryout registrations create a hosted checkout
+  preference via the REST API, and payment confirmation arrives via webhook at
+  `POST /api/tryouts/mercadopago/webhook`. Requires `MERCADO_PAGO_ACCESS_TOKEN`;
+  set `MERCADO_PAGO_WEBHOOK_SECRET` and register the webhook URL
+  (`https://<PUBLIC_DOMAIN>/api/tryouts/mercadopago/webhook`, event: Payments)
+  in the Mercado Pago dashboard. No other AI, auth, email or object-storage
+  integrations.
 - The WhatsApp contact number is **hardcoded** in the website source
   (`https://api.whatsapp.com/send?phone=...`). To change it, edit the website
   source and rebuild — it is not an environment variable.
