@@ -189,16 +189,10 @@ export default function EscolinhaScreen() {
       </Text>
       <View style={styles.priceCards}>
         <PriceCard
-          title="Geral"
+          title="Mensalidade"
           subtitle="Todos os municípios"
           monthlyPrice="R$ 219"
           kitPrice="R$ 179"
-        />
-        <PriceCard
-          title="BJ"
-          subtitle="Bom Jesus dos Perdões"
-          monthlyPrice="R$ 169"
-          kitPrice="R$ 129"
           highlight
         />
       </View>

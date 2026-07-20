@@ -161,20 +161,11 @@
     "geral_label": "General Public",
     "geral_price": "219",
     "geral_period": "/month",
-    "morador_label": "Bom Jesus dos Perdoes Residents",
-    "morador_price": "169",
-    "morador_period": "/month",
-    "morador_note": "*Proof of residence required",
     "features": [
       "Access to all training",
       "Technical coaching",
       "Development methodology",
       "Performance assessment"
-    ],
-    "morador_features": [
-      "Everything from the general plan",
-      "Special discount of R$50/month",
-      "Facilitated conditions"
     ],
     "not_included": "Not included",
     "uniforme": "Uniform (required)",
@@ -185,11 +176,7 @@
     "kit_subtitle": "1 Game Uniform + 1 Water Bottle",
     "kit_geral_label": "General Public",
     "kit_geral_price": "179",
-    "kit_morador_label": "Bom Jesus dos Perdoes Residents",
-    "kit_morador_price": "129",
     "kit_geral_desc": "Complete AFC Kit",
-    "kit_morador_desc": "With proof of residence",
-    "melhor_preco": "Best Price",
     "beneficios_title": "Here, Your Child Does Much More Than Play Football",
     "beneficios": {
       "humana": {
@@ -627,8 +614,8 @@
     "step1": "Choose Registration Type",
     "tipo_escolinha": "Youth Academy",
     "tipo_escolinha_sub": "Sub 7 to Sub 13",
-    "tipo_escolinha_kit": "+ Required kit R$ 179 (R$ 129 BJ)",
-    "tipo_escolinha_preco": "Starting at R$ 169/month",
+    "tipo_escolinha_kit": "+ Required kit R$ 179",
+    "tipo_escolinha_preco": "R$ 219/month",
     "tipo_categoria": "Base Categories",
     "tipo_categoria_sub": "Sub 15 / Sub 17 / Sub 20",
     "tipo_categoria_preco_sem": "Weekly: R$ 750 (R$ 375 residents)",
@@ -680,12 +667,8 @@
     ],
     "planos_escolinha": [
       {
-        "label": "General Public - R$ 219.00/month + Kit R$ 179.00",
+        "label": "Youth School - R$ 219.00/month + Kit R$ 179.00",
         "value": "escolinha-geral"
-      },
-      {
-        "label": "BJ Perdoes Residents - R$ 169.00/month + Kit R$ 129.00",
-        "value": "escolinha-morador"
       }
     ],
     "planos_categoria": [
@@ -798,9 +781,7 @@
     "escolinha_sub": "Sub 7 to Sub 13",
     "escolinha_geral": "General Public",
     "escolinha_geral_valor": "R$ 219.00/month",
-    "escolinha_morador": "BJ Perdoes Residents",
-    "escolinha_morador_valor": "R$ 169.00/month",
-    "escolinha_kit": "+ AFC Kit R$ 179 (R$ 129 BJ)",
+    "escolinha_kit": "+ AFC Kit R$ 179",
     "categorias_tit": "Weekly Tryout",
     "categorias_sub": "Sub 15 / Sub 17 / Sub 20",
     "cat_geral": "General Public",
@@ -819,7 +800,6 @@
     "aloj_premium_valor": "R$ 1,800.00/month",
     "kit_tit": "AFC Kit (Required)",
     "kit_geral_valor": "R$ 179.00",
-    "kit_morador_valor": "R$ 129.00",
     "pagar": "Pay via WhatsApp",
     "duvidas": "Questions? Talk directly to us:",
     "aviso": "All payments are processed via WhatsApp. Our team sends receipt and confirms your registration within 24h."

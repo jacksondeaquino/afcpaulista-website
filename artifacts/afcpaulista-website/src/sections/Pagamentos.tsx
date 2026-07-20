@@ -87,13 +87,7 @@ export default function Pagamentos() {
           label: t('pagamentos.escolinha_geral'),
           valor: t('pagamentos.escolinha_geral_valor'),
           extra: t('pagamentos.escolinha_kit'),
-          msg: 'Olá! Quero pagar a mensalidade da Escolinha AFC - Público Geral (R$ 219,00/mês). Meu nome é:',
-        },
-        {
-          label: t('pagamentos.escolinha_morador'),
-          valor: t('pagamentos.escolinha_morador_valor'),
-          extra: t('pagamentos.escolinha_kit'),
-          msg: 'Olá! Quero pagar a mensalidade da Escolinha AFC - Morador BJ Perdões (R$ 169,00/mês). Meu nome é:',
+          msg: 'Olá! Quero pagar a mensalidade da Escolinha AFC (R$ 219,00/mês). Meu nome é:',
         },
       ],
     },
@@ -147,16 +141,10 @@ export default function Pagamentos() {
       categoria: 'kit',
       itens: [
         {
-          label: 'Kit AFC - ' + t('pagamentos.escolinha_geral'),
+          label: 'Kit AFC',
           valor: t('pagamentos.kit_geral_valor'),
           extra: '1 Uniforme + Garrafa',
           msg: 'Olá! Quero comprar o Kit AFC Paulista (R$ 179,00). Meu nome é:',
-        },
-        {
-          label: 'Kit AFC - ' + t('pagamentos.escolinha_morador'),
-          valor: t('pagamentos.kit_morador_valor'),
-          extra: '1 Uniforme + Garrafa (morador)',
-          msg: 'Olá! Quero comprar o Kit AFC Paulista - Morador BJ (R$ 129,00). Meu nome é:',
         },
       ],
     },

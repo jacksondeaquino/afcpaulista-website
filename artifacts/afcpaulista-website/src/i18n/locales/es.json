@@ -161,20 +161,11 @@
     "geral_label": "Público General",
     "geral_price": "219",
     "geral_period": "/mes",
-    "morador_label": "Residentes de Bom Jesus dos Perdoes",
-    "morador_price": "169",
-    "morador_period": "/mes",
-    "morador_note": "*Comprobante de residencia necesario",
     "features": [
       "Acceso a todos los entrenamientos",
       "Acompañamiento técnico",
       "Metodología de desarrollo",
       "Evaluación de desempeño"
-    ],
-    "morador_features": [
-      "Todo del plan general",
-      "Descuento especial de R$50/mes",
-      "Condiciones facilitadas"
     ],
     "not_included": "No incluido",
     "uniforme": "Uniforme (obligatorio)",
@@ -185,11 +176,7 @@
     "kit_subtitle": "1 Juego de Uniforme + 1 Botella de Agua",
     "kit_geral_label": "Público General",
     "kit_geral_price": "179",
-    "kit_morador_label": "Residentes Bom Jesus dos Perdoes",
-    "kit_morador_price": "129",
     "kit_geral_desc": "Kit AFC completo",
-    "kit_morador_desc": "Con comprobante de residencia",
-    "melhor_preco": "Mejor Precio",
     "beneficios_title": "Aquí, Tu Hijo Hace Mucho Más Que Jugar Fútbol",
     "beneficios": {
       "humana": {
@@ -627,8 +614,8 @@
     "step1": "Elige el Tipo de Registro",
     "tipo_escolinha": "Escuelita",
     "tipo_escolinha_sub": "Sub 7 a Sub 13",
-    "tipo_escolinha_kit": "+ Kit obligatorio R$ 179 (R$ 129 BJ)",
-    "tipo_escolinha_preco": "Desde R$ 169/mes",
+    "tipo_escolinha_kit": "+ Kit obligatorio R$ 179",
+    "tipo_escolinha_preco": "R$ 219/mes",
     "tipo_categoria": "Categorías de Base",
     "tipo_categoria_sub": "Sub 15 / Sub 17 / Sub 20",
     "tipo_categoria_preco_sem": "Semanal: R$ 750 (R$ 375 residentes)",
@@ -680,12 +667,8 @@
     ],
     "planos_escolinha": [
       {
-        "label": "Público General - R$ 219,00/mes + Kit R$ 179,00",
+        "label": "Escuelita - R$ 219,00/mes + Kit R$ 179,00",
         "value": "escolinha-geral"
-      },
-      {
-        "label": "Residentes BJ Perdões - R$ 169,00/mes + Kit R$ 129,00",
-        "value": "escolinha-morador"
       }
     ],
     "planos_categoria": [
@@ -798,9 +781,7 @@
     "escolinha_sub": "Sub 7 a Sub 13",
     "escolinha_geral": "Público General",
     "escolinha_geral_valor": "R$ 219,00/mes",
-    "escolinha_morador": "Residentes BJ Perdões",
-    "escolinha_morador_valor": "R$ 169,00/mes",
-    "escolinha_kit": "+ Kit AFC R$ 179 (R$ 129 BJ)",
+    "escolinha_kit": "+ Kit AFC R$ 179",
     "categorias_tit": "Evaluación Semanal",
     "categorias_sub": "Sub 15 / Sub 17 / Sub 20",
     "cat_geral": "Público General",
@@ -819,7 +800,6 @@
     "aloj_premium_valor": "R$ 1.800,00/mes",
     "kit_tit": "Kit AFC (Obligatorio)",
     "kit_geral_valor": "R$ 179,00",
-    "kit_morador_valor": "R$ 129,00",
     "pagar": "Pagar por WhatsApp",
     "duvidas": "¿Dudas? Habla directo con nosotros:",
     "aviso": "Todos los pagos se procesan por WhatsApp. Nuestro equipo envía comprobante y confirma tu inscripción en hasta 24h."

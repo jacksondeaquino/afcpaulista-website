@@ -40,11 +40,6 @@ export default function Escolinha() {
 
   const kitPromoInfo = [
     { label: t('escolinha.kit_geral_label'), price: '179', desc: t('escolinha.kit_geral_desc') },
-    {
-      label: t('escolinha.kit_morador_label'),
-      price: '129',
-      desc: t('escolinha.kit_morador_desc'),
-    },
   ]
 
   useEffect(() => {
@@ -119,7 +114,7 @@ export default function Escolinha() {
       className="relative w-full bg-[#0A0A0A] py-24 md:py-32"
     >
       <div className="max-w-[1280px] mx-auto px-6 md:px-12 pt-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto mb-16">
+        <div className="max-w-md mx-auto mb-16">
           <div className="esc-card p-8 rounded-2xl bg-white/[0.02] border border-white/[0.08] hover:border-[#D4A017]/30 transition-all duration-500">
             <div className="font-body text-xs uppercase tracking-[0.15em] text-white/50 mb-4">
               {t('escolinha.geral_label')}
@@ -154,49 +149,6 @@ export default function Escolinha() {
               ))}
             </div>
           </div>
-
-          <div className="esc-card p-8 rounded-2xl bg-gradient-to-br from-[#D4A017]/20 to-[#B8860B]/5 border border-[#D4A017]/40 relative overflow-hidden">
-            <div className="absolute top-4 right-4 bg-[#D4A017] text-black font-body text-[10px] uppercase tracking-[0.1em] px-3 py-1 rounded-full font-semibold">
-              {t('escolinha.melhor_preco')}
-            </div>
-            <div className="font-body text-xs uppercase tracking-[0.15em] text-[#D4A017] mb-4">
-              {t('escolinha.morador_label')}
-            </div>
-            <div className="flex items-baseline gap-1">
-              <span className="font-body text-lg text-white/60">R$</span>
-              <span className="font-display text-5xl text-gold-gradient">
-                {t('escolinha.morador_price')}
-              </span>
-              <span className="font-body text-lg text-white/60">,00</span>
-              <span className="font-body text-sm text-white/40 ml-1">
-                {t('escolinha.morador_period')}
-              </span>
-            </div>
-            <p className="font-body text-xs text-white/40 mt-2">{t('escolinha.morador_note')}</p>
-            <ul className="mt-6 space-y-3">
-              {(t('escolinha.morador_features', { returnObjects: true }) as string[]).map(
-                (item: string) => (
-                  <li key={item} className="flex items-center gap-3">
-                    <Check size={16} className="text-[#D4A017] flex-shrink-0" />
-                    <span className="font-body text-sm text-white/70">{item}</span>
-                  </li>
-                )
-              )}
-            </ul>
-            <div className="mt-4 pt-4 border-t border-white/[0.06]">
-              <p className="font-body text-[10px] uppercase tracking-[0.1em] text-white/30 mb-2">
-                {t('escolinha.not_included')}
-              </p>
-              {escolinhaExtras.map((extra) => (
-                <div key={extra.name} className="flex items-center gap-2 mb-1">
-                  <extra.icon size={12} className="text-white/30" />
-                  <span className="font-body text-xs text-white/40">
-                    {extra.name}: {extra.desc}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
 
         <div className="esc-card p-6 rounded-2xl bg-gradient-to-r from-[#D4A017]/15 to-transparent border border-[#D4A017]/30 max-w-3xl mx-auto mb-16">
@@ -209,11 +161,11 @@ export default function Escolinha() {
             </h3>
             <p className="font-body text-sm text-white/60 mt-1">{t('escolinha.kit_subtitle')}</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="max-w-xs mx-auto">
             {kitPromoInfo.map((kit) => (
               <div
                 key={kit.label}
-                className={`p-4 rounded-xl text-center ${kit.price === '129' ? 'bg-[#D4A017]/10 border border-[#D4A017]/30' : 'bg-white/[0.02] border border-white/[0.06]'}`}
+                className="p-4 rounded-xl text-center bg-[#D4A017]/10 border border-[#D4A017]/30"
               >
                 <div className="font-body text-xs uppercase tracking-[0.1em] text-white/50 mb-1">
                   {kit.label}
