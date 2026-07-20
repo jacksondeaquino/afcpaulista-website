@@ -8,7 +8,6 @@ export default function Stats() {
     t('stats.categorias'),
     t('stats.atletas'),
     t('stats.refeicoes'),
-    t('stats.abertura'),
     t('stats.local'),
     t('stats.familia'),
   ]

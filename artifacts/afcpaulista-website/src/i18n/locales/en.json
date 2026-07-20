@@ -90,7 +90,6 @@
     "title2": "Paulista",
     "subtitle": "More than a club, a family. We form players for the future and men for life, with discipline, respect and purpose.",
     "location": "Bom Jesus dos Perdoes, SP",
-    "opening": "Opening: June 22, 2026",
     "cta1": "Enroll in the Academy",
     "cta2": "Player Tryout",
     "scroll": "Scroll to explore"
@@ -100,7 +99,6 @@
     "categorias": "CATEGORIES SUB 15 / 17 / 20",
     "atletas": "120 HOUSED ATHLETES",
     "refeicoes": "4 MEALS PER DAY",
-    "abertura": "OPENING JUNE 22, 2026",
     "local": "BOM JESUS DOS PERDOES - SP",
     "familia": "MORE THAN A CLUB, A FAMILY"
   },
@@ -210,10 +208,6 @@
     "title1": "Tryout",
     "title2": "Week",
     "subtitle": "Show your talent and be part of our project! We call up athletes for the base categories.",
-    "abertura_label": "Official Club Opening",
-    "abertura_data": "June 22",
-    "abertura_ano": "2026",
-    "abertura_text": "Come be part of a new story! Come be AFC!",
     "nascidos": "Born in",
     "anos": "years old",
     "valor_semanal": "Weekly Price",

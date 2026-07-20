@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ChevronDown, MapPin, Calendar } from 'lucide-react'
+import { ChevronDown, MapPin } from 'lucide-react'
 import { useScrollTriggerRefresh } from '../hooks/useScrollTriggerRefresh'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -131,10 +131,6 @@ export default function Hero() {
               <div className="flex items-center gap-2">
                 <MapPin size={16} className="text-[#D4A017]" />
                 <span className="font-body text-sm">{t('hero.location')}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Calendar size={16} className="text-[#D4A017]" />
-                <span className="font-body text-sm">{t('hero.opening')}</span>
               </div>
             </div>
           </div>

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Calendar, Users, Star, Award, Clock, MapPin } from 'lucide-react'
+import { Users, Star, Award, Clock, MapPin } from 'lucide-react'
 import {
   useScrollTriggerRefresh,
   revealInViewportOnMount,
@@ -96,22 +96,6 @@ export default function Categorias() {
       className="relative w-full bg-[#0A0A0A] py-24 md:py-32"
     >
       <div className="max-w-[1280px] mx-auto px-6 md:px-12 pt-8">
-        <div className="cat-card max-w-2xl mx-auto mb-16 p-8 rounded-2xl bg-gradient-to-r from-[#D4A017]/20 via-[#D4A017]/10 to-transparent border border-[#D4A017]/40 text-center">
-          <div className="flex items-center justify-center gap-3 mb-3">
-            <Calendar className="text-[#D4A017]" size={24} />
-            <span className="font-body text-sm uppercase tracking-[0.1em] text-[#D4A017]">
-              {t('categorias.abertura_label')}
-            </span>
-          </div>
-          <div className="font-display text-4xl md:text-5xl text-white uppercase">
-            {t('categorias.abertura_data')}
-          </div>
-          <div className="font-display text-2xl text-gold-gradient">
-            {t('categorias.abertura_ano')}
-          </div>
-          <p className="font-body text-sm text-white/60 mt-4">{t('categorias.abertura_text')}</p>
-        </div>
-
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           {categorias.map((cat) => {
             const Icon = cat.icon

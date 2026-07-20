@@ -90,7 +90,6 @@
     "title2": "Paulista",
     "subtitle": "Más que un club, una familia. Formamos jugadores para el futuro y hombres para la vida, con disciplina, respeto y propósito.",
     "location": "Bom Jesus dos Perdoes, SP",
-    "opening": "Apertura: 22 de Junio 2026",
     "cta1": "Inscríbete en la Escuelita",
     "cta2": "Evaluación de Atletas",
     "scroll": "Desplaza para explorar"
@@ -100,7 +99,6 @@
     "categorias": "CATEGORÍAS SUB 15 / 17 / 20",
     "atletas": "120 ATLETAS ALOJADOS",
     "refeicoes": "4 COMIDAS POR DÍA",
-    "abertura": "APERTURA 22 DE JUNIO 2026",
     "local": "BOM JESUS DOS PERDÕES - SP",
     "familia": "MÁS QUE UN CLUB, UNA FAMILIA"
   },
@@ -210,10 +208,6 @@
     "title1": "Semana de",
     "title2": "Evaluación",
     "subtitle": "¡Muestra tu talento y sé parte de nuestro proyecto! Convocamos atletas para las categorías de base.",
-    "abertura_label": "Apertura Oficial del Club",
-    "abertura_data": "22 de Junio",
-    "abertura_ano": "de 2026",
-    "abertura_text": "¡Ven a ser parte de una nueva historia! ¡Ven a ser AFC!",
     "nascidos": "Nacidos en",
     "anos": "años",
     "valor_semanal": "Precio Semanal",

@@ -90,7 +90,6 @@
     "title2": "Paulista",
     "subtitle": "Mais que um clube, uma família. Formamos jogadores para o futuro e homens para a vida, com disciplina, respeito e propósito.",
     "location": "Bom Jesus dos Perdões, SP",
-    "opening": "Abertura: 22 de Junho 2026",
     "cta1": "Inscreva-se na Escolinha",
     "cta2": "Avaliação de Atletas",
     "scroll": "Role para explorar"
@@ -100,7 +99,6 @@
     "categorias": "CATEGORIAS SUB 15 / 17 / 20",
     "atletas": "120 ATLETAS ALOJADOS",
     "refeicoes": "4 REFEIÇÕES POR DIA",
-    "abertura": "ABERTURA 22 DE JUNHO 2026",
     "local": "BOM JESUS DOS PERDÕES - SP",
     "familia": "MAIS QUE UM CLUBE, UMA FAMÍLIA"
   },
@@ -210,10 +208,6 @@
     "title1": "Semana de",
     "title2": "Avaliação",
     "subtitle": "Mostre seu talento e faça parte do nosso projeto! Convocamos atletas para as categorias de base.",
-    "abertura_label": "Abertura Oficial do Clube",
-    "abertura_data": "22 de Junho",
-    "abertura_ano": "de 2026",
-    "abertura_text": "Venha fazer parte de uma nova história! Venha ser AFC!",
     "nascidos": "Nascidos em",
     "anos": "anos",
     "valor_semanal": "Valor Semanal",
