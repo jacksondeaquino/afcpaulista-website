@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useListTryouts, ApiError } from '@workspace/api-client-react'
 import type { Tryout } from '@workspace/api-client-react'
-import { Lock, LogOut, RefreshCw, ExternalLink, Phone, Mail } from 'lucide-react'
+import { Lock, LogOut, RefreshCw, ExternalLink, Phone, Mail, Download } from 'lucide-react'
 
 const TOKEN_KEY = 'afc_staff_token'
 
@@ -25,6 +25,63 @@ function paymentStatus(t: Tryout): { label: string; className: string } {
     return { label: 'Aguardando pagamento', className: 'bg-[#D4A017]/15 text-[#D4A017] border-[#D4A017]/30' }
   }
   return { label: 'Sem link', className: 'bg-white/5 text-white/50 border-white/10' }
+}
+
+function csvEscape(value: string): string {
+  if (/[",\n\r;]/.test(value)) {
+    return '"' + value.replace(/"/g, '""') + '"'
+  }
+  return value
+}
+
+function exportCsv(rows: Tryout[], categoria: string) {
+  const header = [
+    'Nº',
+    'Nome',
+    'Categoria',
+    'Posição',
+    'Cidade',
+    'Valor',
+    'Pagamento',
+    'Pago em',
+    'Telefone',
+    'E-mail',
+    'Responsável',
+    'Telefone do responsável',
+    'Data da inscrição',
+  ]
+  const lines = rows.map((t) => {
+    const status = paymentStatus(t)
+    return [
+      String(t.id),
+      `${t.nome} ${t.sobrenome}`,
+      t.categoria,
+      t.posicao,
+      t.cidade,
+      formatBRL(t.valor),
+      status.label,
+      t.paymentStatus === 'paid' && t.paidAt ? formatDate(t.paidAt) : '',
+      t.telefone,
+      t.email,
+      t.nomeResponsavel ?? '',
+      t.telefoneResponsavel ?? '',
+      formatDate(t.createdAt),
+    ]
+      .map(csvEscape)
+      .join(',')
+  })
+  const csv = '\uFEFF' + [header.map(csvEscape).join(','), ...lines].join('\r\n')
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  const suffix = categoria === 'todas' ? 'todas' : categoria.toLowerCase().replace(/\s+/g, '-')
+  const date = new Date().toISOString().slice(0, 10)
+  a.href = url
+  a.download = `inscricoes-avaliacao-${suffix}-${date}.csv`
+  document.body.appendChild(a)
+  a.click()
+  document.body.removeChild(a)
+  URL.revokeObjectURL(url)
 }
 
 function TokenGate({ onSubmit, error }: { onSubmit: (token: string) => void; error: string | null }) {
@@ -135,6 +192,15 @@ export default function EquipeInscricoesPage() {
             <option value="Sub 17">Sub 17</option>
             <option value="Sub 20">Sub 20</option>
           </select>
+          <button
+            onClick={() => exportCsv(rows, categoria)}
+            disabled={rows.length === 0}
+            className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-lg px-3 py-2 font-body text-sm text-white/70 hover:text-white hover:border-white/30 transition-colors disabled:opacity-40 disabled:hover:text-white/70 disabled:hover:border-white/10"
+            title="Exportar CSV"
+          >
+            <Download className="w-4 h-4" />
+            Exportar CSV
+          </button>
           <button
             onClick={() => query.refetch()}
             className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-lg px-3 py-2 font-body text-sm text-white/70 hover:text-white hover:border-white/30 transition-colors"
