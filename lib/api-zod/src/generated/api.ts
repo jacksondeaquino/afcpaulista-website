@@ -140,6 +140,7 @@ export const ListTryoutsResponseItem = zod.object({
   "paymentId": zod.string().nullable(),
   "paymentLink": zod.string().nullable(),
   "paymentStatus": zod.enum(['pending', 'paid', 'refunded']).describe('Payment status, updated automatically by the Mercado Pago webhook'),
+  "paidManually": zod.boolean().describe('True when the current paid status was confirmed manually by staff'),
   "paidAt": zod.string().nullable().describe('When the payment was confirmed (ISO timestamp), or null'),
   "createdAt": zod.string()
 })
@@ -183,6 +184,48 @@ export const CreateTryoutBody = zod.object({
   "telefoneResponsavel": zod.string().optional(),
   "moradorBJ": zod.boolean(),
   "source": zod.enum(['website', 'app'])
+})
+
+
+/**
+ * Lets staff mark a registration as paid (e.g. Pix direto, dinheiro, acordo pelo WhatsApp) or revert a manual confirmation back to pending. Requires a staff bearer token.
+
+ * @summary Manually update a tryout registration's payment status (staff only)
+ */
+export const UpdateTryoutPaymentStatusParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const UpdateTryoutPaymentStatusBody = zod.object({
+  "paymentStatus": zod.enum(['pending', 'paid']).describe('New payment status set manually by staff')
+})
+
+export const UpdateTryoutPaymentStatusResponse = zod.object({
+  "id": zod.number(),
+  "nome": zod.string(),
+  "sobrenome": zod.string(),
+  "dataNascimento": zod.string(),
+  "endereco": zod.string(),
+  "documento": zod.string(),
+  "telefone": zod.string(),
+  "email": zod.string(),
+  "cidade": zod.string(),
+  "categoria": zod.enum(['Sub 15', 'Sub 18']),
+  "posicao": zod.string(),
+  "experiencia": zod.string(),
+  "motivacao": zod.string(),
+  "videoLink": zod.string(),
+  "nomeResponsavel": zod.string().nullish(),
+  "telefoneResponsavel": zod.string().nullish(),
+  "moradorBJ": zod.boolean(),
+  "source": zod.enum(['website', 'app']),
+  "valor": zod.number().describe('Tryout fee in BRL (flat R$199 video tryout fee)'),
+  "paymentId": zod.string().nullable(),
+  "paymentLink": zod.string().nullable(),
+  "paymentStatus": zod.enum(['pending', 'paid', 'refunded']).describe('Payment status, updated automatically by the Mercado Pago webhook'),
+  "paidManually": zod.boolean().describe('True when the current paid status was confirmed manually by staff'),
+  "paidAt": zod.string().nullable().describe('When the payment was confirmed (ISO timestamp), or null'),
+  "createdAt": zod.string()
 })
 
 

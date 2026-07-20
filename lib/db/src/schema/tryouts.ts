@@ -26,6 +26,7 @@ export const tryoutsTable = pgTable('tryouts', {
   paymentLink: text('payment_link'),
   paymentStatus: text('payment_status').notNull().default('pending'),
   mpPaymentId: text('mp_payment_id'),
+  paidManually: boolean('paid_manually').notNull().default(false),
   paidAt: timestamp('paid_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 })

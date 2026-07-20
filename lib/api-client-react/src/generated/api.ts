@@ -29,6 +29,7 @@ import type {
   TrainingSession,
   Tryout,
   TryoutInput,
+  UpdateTryoutPaymentStatusInput,
   WaitlistEntry,
   WaitlistEntryInput
 } from './api.schemas';
@@ -571,6 +572,80 @@ export const useCreateTryout = <TError = ErrorType<Error>,
         TContext
       > => {
       return useMutation(getCreateTryoutMutationOptions(options));
+    }
+
+export const getUpdateTryoutPaymentStatusUrl = (id: number,) => {
+
+
+
+
+  return `/api/tryouts/${id}/payment-status`
+}
+
+/**
+ * Lets staff mark a registration as paid (e.g. Pix direto, dinheiro, acordo pelo WhatsApp) or revert a manual confirmation back to pending. Requires a staff bearer token.
+
+ * @summary Manually update a tryout registration's payment status (staff only)
+ */
+export const updateTryoutPaymentStatus = async (id: number,
+    updateTryoutPaymentStatusInput: UpdateTryoutPaymentStatusInput, options?: RequestInit): Promise<Tryout> => {
+
+  return customFetch<Tryout>(getUpdateTryoutPaymentStatusUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      updateTryoutPaymentStatusInput,)
+  }
+);}
+
+
+
+
+export const getUpdateTryoutPaymentStatusMutationOptions = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateTryoutPaymentStatus>>, TError,{id: number;data: BodyType<UpdateTryoutPaymentStatusInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateTryoutPaymentStatus>>, TError,{id: number;data: BodyType<UpdateTryoutPaymentStatusInput>}, TContext> => {
+
+const mutationKey = ['updateTryoutPaymentStatus'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateTryoutPaymentStatus>>, {id: number;data: BodyType<UpdateTryoutPaymentStatusInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateTryoutPaymentStatus(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateTryoutPaymentStatusMutationResult = NonNullable<Awaited<ReturnType<typeof updateTryoutPaymentStatus>>>
+    export type UpdateTryoutPaymentStatusMutationBody = BodyType<UpdateTryoutPaymentStatusInput>
+    export type UpdateTryoutPaymentStatusMutationError = ErrorType<Error>
+
+    /**
+ * @summary Manually update a tryout registration's payment status (staff only)
+ */
+export const useUpdateTryoutPaymentStatus = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateTryoutPaymentStatus>>, TError,{id: number;data: BodyType<UpdateTryoutPaymentStatusInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateTryoutPaymentStatus>>,
+        TError,
+        {id: number;data: BodyType<UpdateTryoutPaymentStatusInput>},
+        TContext
+      > => {
+      return useMutation(getUpdateTryoutPaymentStatusMutationOptions(options));
     }
 
 export const getMercadoPagoWebhookUrl = () => {

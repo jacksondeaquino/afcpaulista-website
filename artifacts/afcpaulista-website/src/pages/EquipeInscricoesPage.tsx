@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useListTryouts, ApiError } from '@workspace/api-client-react'
+import { useQueryClient } from '@tanstack/react-query'
+import { useListTryouts, useUpdateTryoutPaymentStatus, ApiError } from '@workspace/api-client-react'
 import type { Tryout } from '@workspace/api-client-react'
-import { Lock, LogOut, RefreshCw, ExternalLink, Phone, Mail, Download } from 'lucide-react'
+import { Lock, LogOut, RefreshCw, ExternalLink, Phone, Mail, Download, CheckCircle2, Undo2 } from 'lucide-react'
 
 const TOKEN_KEY = 'afc_staff_token'
 
@@ -127,6 +128,40 @@ export default function EquipeInscricoesPage() {
   const [token, setToken] = useState<string | null>(() => sessionStorage.getItem(TOKEN_KEY))
   const [authError, setAuthError] = useState<string | null>(null)
   const [categoria, setCategoria] = useState<string>('todas')
+  const [mutationError, setMutationError] = useState<string | null>(null)
+  const queryClient = useQueryClient()
+
+  const updateStatus = useUpdateTryoutPaymentStatus({
+    request: token ? { headers: { Authorization: `Bearer ${token}` } } : undefined,
+    mutation: {
+      onSuccess: () => {
+        setMutationError(null)
+        void queryClient.invalidateQueries({ queryKey: ['listTryouts', token] })
+      },
+      onError: (err) => {
+        setMutationError(err instanceof Error ? err.message : 'Erro ao atualizar o pagamento')
+      },
+    },
+  })
+
+  function handleMarkPaid(t: Tryout) {
+    const confirmed = window.confirm(
+      `Marcar a inscrição #${t.id} (${t.nome} ${t.sobrenome}) como PAGA?\n\n` +
+        'Use apenas quando o pagamento foi recebido fora do Mercado Pago (Pix direto, dinheiro, acordo pelo WhatsApp). ' +
+        'O atleta receberá o e-mail de confirmação.'
+    )
+    if (!confirmed) return
+    updateStatus.mutate({ id: t.id, data: { paymentStatus: 'paid' } })
+  }
+
+  function handleUnmarkPaid(t: Tryout) {
+    const confirmed = window.confirm(
+      `Desfazer a confirmação manual da inscrição #${t.id} (${t.nome} ${t.sobrenome})?\n\n` +
+        'A inscrição voltará para "Aguardando pagamento".'
+    )
+    if (!confirmed) return
+    updateStatus.mutate({ id: t.id, data: { paymentStatus: 'pending' } })
+  }
 
   useEffect(() => {
     document.title = 'Inscrições de Avaliação — Área da Equipe'
@@ -233,6 +268,12 @@ export default function EquipeInscricoesPage() {
         </div>
       )}
 
+      {mutationError && (
+        <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-4 font-body text-sm text-red-300 mb-4">
+          Erro ao atualizar o pagamento: {mutationError}
+        </div>
+      )}
+
       {query.data && rows.length === 0 && (
         <p className="font-body text-white/50 py-12 text-center">Nenhuma inscrição encontrada.</p>
       )}
@@ -275,6 +316,7 @@ export default function EquipeInscricoesPage() {
                     <td className="px-4 py-3 whitespace-nowrap">
                       <span className={`inline-block px-2 py-1 rounded border text-xs ${status.className}`}>
                         {status.label}
+                        {t.paymentStatus === 'paid' && t.paidManually && ' (manual)'}
                       </span>
                       {t.paymentStatus === 'paid' && t.paidAt && (
                         <div className="text-xs text-white/40 mt-1">Confirmado em {formatDate(t.paidAt)}</div>
@@ -288,6 +330,26 @@ export default function EquipeInscricoesPage() {
                         >
                           Link <ExternalLink className="w-3 h-3" />
                         </a>
+                      )}
+                      {t.paymentStatus === 'pending' && (
+                        <button
+                          onClick={() => handleMarkPaid(t)}
+                          disabled={updateStatus.isPending}
+                          className="mt-1.5 flex items-center gap-1 text-xs text-emerald-400/80 hover:text-emerald-300 disabled:opacity-40 transition-colors"
+                          title="Marcar como pago (pagamento recebido fora do Mercado Pago)"
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5" /> Marcar como pago
+                        </button>
+                      )}
+                      {t.paymentStatus === 'paid' && t.paidManually && (
+                        <button
+                          onClick={() => handleUnmarkPaid(t)}
+                          disabled={updateStatus.isPending}
+                          className="mt-1.5 flex items-center gap-1 text-xs text-white/40 hover:text-white/70 disabled:opacity-40 transition-colors"
+                          title="Desfazer confirmação manual"
+                        >
+                          <Undo2 className="w-3.5 h-3.5" /> Desfazer
+                        </button>
                       )}
                     </td>
                     <td className="px-4 py-3">

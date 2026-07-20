@@ -20,5 +20,7 @@ export * from './tryoutInputCategoria';
 export * from './tryoutInputSource';
 export * from './tryoutPaymentStatus';
 export * from './tryoutSource';
+export * from './updateTryoutPaymentStatusInput';
+export * from './updateTryoutPaymentStatusInputPaymentStatus';
 export * from './waitlistEntry';
 export * from './waitlistEntryInput';

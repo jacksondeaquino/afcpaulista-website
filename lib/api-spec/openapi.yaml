@@ -164,6 +164,59 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /tryouts/{id}/payment-status:
+    patch:
+      operationId: updateTryoutPaymentStatus
+      tags: [tryouts]
+      summary: Manually update a tryout registration's payment status (staff only)
+      description: >
+        Lets staff mark a registration as paid (e.g. Pix direto, dinheiro, acordo pelo WhatsApp)
+        or revert a manual confirmation back to pending. Requires a staff bearer token.
+      security:
+        - staffToken: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTryoutPaymentStatusInput"
+      responses:
+        "200":
+          description: Updated tryout registration
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tryout"
+        "400":
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Missing or invalid staff token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Registration not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Staff access is not configured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /tryouts/mercadopago/webhook:
     post:
       operationId: mercadoPagoWebhook
@@ -392,6 +445,9 @@ components:
           type: string
           enum: [pending, paid, refunded]
           description: Payment status, updated automatically by the Mercado Pago webhook
+        paidManually:
+          type: boolean
+          description: True when the current paid status was confirmed manually by staff
         paidAt:
           type: ["string", "null"]
           description: When the payment was confirmed (ISO timestamp), or null
@@ -418,6 +474,7 @@ components:
         - paymentId
         - paymentLink
         - paymentStatus
+        - paidManually
         - paidAt
         - createdAt
     TryoutInput:
@@ -488,6 +545,15 @@ components:
         - videoLink
         - moradorBJ
         - source
+    UpdateTryoutPaymentStatusInput:
+      type: object
+      properties:
+        paymentStatus:
+          type: string
+          enum: [pending, paid]
+          description: New payment status set manually by staff
+      required:
+        - paymentStatus
     WaitlistEntry:
       type: object
       properties:

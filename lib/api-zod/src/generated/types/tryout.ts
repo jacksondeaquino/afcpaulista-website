@@ -38,6 +38,8 @@ export interface Tryout {
   paymentLink: string | null;
   /** Payment status, updated automatically by the Mercado Pago webhook */
   paymentStatus: TryoutPaymentStatus;
+  /** True when the current paid status was confirmed manually by staff */
+  paidManually: boolean;
   /**
      * When the payment was confirmed (ISO timestamp), or null
      * @nullable

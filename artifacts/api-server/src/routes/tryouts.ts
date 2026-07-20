@@ -3,7 +3,12 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 import { desc } from 'drizzle-orm'
 import { eq } from 'drizzle-orm'
 import { db, tryoutsTable, type Tryout } from '@workspace/db'
-import { CreateTryoutBody, ListTryoutsResponse, ListTryoutsResponseItem } from '@workspace/api-zod'
+import {
+  CreateTryoutBody,
+  ListTryoutsResponse,
+  ListTryoutsResponseItem,
+  UpdateTryoutPaymentStatusBody,
+} from '@workspace/api-zod'
 import { sendTryoutPaymentConfirmationEmail } from '../lib/tryoutEmails'
 
 const router: IRouter = Router()
@@ -216,6 +221,7 @@ router.post('/tryouts/mercadopago/webhook', async (req, res): Promise<void> => {
     .update(tryoutsTable)
     .set({
       paymentStatus: newStatus,
+      paidManually: newStatus === 'paid' ? false : tryout.paidManually,
       mpPaymentId: String(payment.id ?? paymentId),
       paidAt: newStatus === 'paid' ? (tryout.paidAt ?? new Date()) : tryout.paidAt,
     })
@@ -233,23 +239,88 @@ router.post('/tryouts/mercadopago/webhook', async (req, res): Promise<void> => {
   res.status(200).json({ received: true })
 })
 
-router.get('/tryouts', async (req, res): Promise<void> => {
+function checkStaffAuth(
+  req: { headers: { authorization?: string } },
+  res: { status: (code: number) => { json: (body: object) => unknown } }
+): boolean {
   const staffToken = process.env.STAFF_API_TOKEN
   if (!staffToken) {
     res.status(503).json({ error: 'Staff access is not configured' })
-    return
+    return false
   }
 
   const authHeader = req.headers.authorization ?? ''
   const provided = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : ''
   if (!provided || provided !== staffToken) {
     res.status(401).json({ error: 'Missing or invalid staff token' })
-    return
+    return false
   }
+  return true
+}
+
+router.get('/tryouts', async (req, res): Promise<void> => {
+  if (!checkStaffAuth(req, res)) return
 
   req.log.info('Listing tryout registrations')
   const rows = await db.select().from(tryoutsTable).orderBy(desc(tryoutsTable.createdAt))
   res.json(ListTryoutsResponse.parse(rows.map(serializeTryout)))
+})
+
+router.patch('/tryouts/:id/payment-status', async (req, res): Promise<void> => {
+  if (!checkStaffAuth(req, res)) return
+
+  const id = Number(req.params.id)
+  if (!Number.isInteger(id) || id <= 0) {
+    res.status(400).json({ error: 'ID de inscrição inválido' })
+    return
+  }
+
+  const parsed = UpdateTryoutPaymentStatusBody.safeParse(req.body)
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.message })
+    return
+  }
+  const newStatus = parsed.data.paymentStatus
+
+  const [tryout] = await db.select().from(tryoutsTable).where(eq(tryoutsTable.id, id))
+  if (!tryout) {
+    res.status(404).json({ error: 'Inscrição não encontrada' })
+    return
+  }
+
+  if (newStatus === 'paid') {
+    const wasPaid = tryout.paymentStatus === 'paid'
+    const [updated] = await db
+      .update(tryoutsTable)
+      .set({
+        paymentStatus: 'paid',
+        paidManually: wasPaid ? tryout.paidManually : true,
+        paidAt: tryout.paidAt ?? new Date(),
+      })
+      .where(eq(tryoutsTable.id, id))
+      .returning()
+
+    if (!wasPaid) {
+      await sendTryoutPaymentConfirmationEmail(req.log, updated)
+    }
+
+    req.log.info({ registrationId: id, wasPaid }, 'Tryout payment marked as paid manually by staff')
+    res.json(ListTryoutsResponseItem.parse(serializeTryout(updated)))
+    return
+  }
+
+  const [updated] = await db
+    .update(tryoutsTable)
+    .set({
+      paymentStatus: 'pending',
+      paidManually: false,
+      paidAt: tryout.paidManually ? null : tryout.paidAt,
+    })
+    .where(eq(tryoutsTable.id, id))
+    .returning()
+
+  req.log.info({ registrationId: id }, 'Tryout payment reverted to pending manually by staff')
+  res.json(ListTryoutsResponseItem.parse(serializeTryout(updated)))
 })
 
 router.post('/tryouts', async (req, res): Promise<void> => {
