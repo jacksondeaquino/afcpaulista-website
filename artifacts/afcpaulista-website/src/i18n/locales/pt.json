@@ -224,8 +224,6 @@
     "title1": "Casa dos",
     "title2": "Atletas",
     "description": "Estrutura completa para 120 atletas com alojamento, alimentação, acompanhamento e tudo que o jogador precisa para se desenvolver.",
-    "escolha_title1": "Escolha Seu",
-    "escolha_title2": "Pacote",
     "escolha_subtitle": "Alojamento e serviços para o desenvolvimento do atleta. Transporte e fisiologista são obrigatórios para todos os atletas.",
     "pacotes": {
       "essencial": {
@@ -290,7 +288,8 @@
       "jantar": "Jantar"
     },
     "cardapio_disclaimer": "*Cardápio sujeito a mudança devido à semana.",
-    "obrigatorio": "Obrigatório"
+    "obrigatorio": "Obrigatório",
+    "pacotes_titulo": "Pacotes"
   },
   "metodologia": {
     "label": "Metodologia",

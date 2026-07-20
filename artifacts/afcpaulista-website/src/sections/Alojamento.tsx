@@ -123,8 +123,7 @@ export default function Alojamento() {
       <div className="max-w-[1280px] mx-auto px-6 md:px-12 pt-8">
         <div className="aloj-title text-center mb-10">
           <h3 className="font-display text-2xl uppercase tracking-[0.04em] text-white">
-            {t('alojamento.escolha_title1')}{' '}
-            <span className="text-gold-gradient">{t('alojamento.escolha_title2')}</span>
+            <span className="text-gold-gradient">{t('alojamento.pacotes_titulo')}</span>
           </h3>
           <p className="font-body text-sm text-white/50 mt-2">{t('alojamento.escolha_subtitle')}</p>
         </div>
@@ -208,7 +207,7 @@ export default function Alojamento() {
                 {t('alojamento.label')}
               </span>
               <h3 className="font-display text-xl uppercase text-white mt-1">
-                {t('alojamento.escolha_title1')} + {t('alojamento.escolha_title2')}
+                {t('alojamento.pacotes_titulo')}
               </h3>
             </div>
           </div>
