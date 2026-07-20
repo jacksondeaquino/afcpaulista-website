@@ -217,6 +217,56 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /tryouts/{id}/payment-events:
+    get:
+      operationId: listTryoutPaymentEvents
+      tags: [tryouts]
+      summary: List a tryout registration's payment status history (staff only)
+      description: >
+        Returns the audit trail of payment status changes for a registration
+        (manual staff confirmations and Mercado Pago webhook updates), newest first.
+        Requires staff authentication.
+      security:
+        - staffToken: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Payment status change history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TryoutPaymentEvent"
+        "400":
+          description: Invalid registration id
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Missing or invalid staff credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Registration not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Staff access is not configured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /tryouts/mercadopago/webhook:
     post:
       operationId: mercadoPagoWebhook
@@ -545,6 +595,36 @@ components:
         - videoLink
         - moradorBJ
         - source
+    TryoutPaymentEvent:
+      type: object
+      properties:
+        id:
+          type: integer
+        tryoutId:
+          type: integer
+        fromStatus:
+          type: string
+          enum: [pending, paid, refunded]
+        toStatus:
+          type: string
+          enum: [pending, paid, refunded]
+        source:
+          type: string
+          enum: [manual, webhook]
+          description: manual = staff action in the panel; webhook = Mercado Pago notification
+        actorEmail:
+          type: ["string", "null"]
+          description: Staff member's e-mail for manual changes (null for the legacy shared token or webhook events)
+        createdAt:
+          type: string
+      required:
+        - id
+        - tryoutId
+        - fromStatus
+        - toStatus
+        - source
+        - actorEmail
+        - createdAt
     UpdateTryoutPaymentStatusInput:
       type: object
       properties:

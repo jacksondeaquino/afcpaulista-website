@@ -198,6 +198,50 @@ export interface TryoutInput {
   source: TryoutInputSource;
 }
 
+export type TryoutPaymentEventFromStatus = typeof TryoutPaymentEventFromStatus[keyof typeof TryoutPaymentEventFromStatus];
+
+
+export const TryoutPaymentEventFromStatus = {
+  pending: 'pending',
+  paid: 'paid',
+  refunded: 'refunded',
+} as const;
+
+export type TryoutPaymentEventToStatus = typeof TryoutPaymentEventToStatus[keyof typeof TryoutPaymentEventToStatus];
+
+
+export const TryoutPaymentEventToStatus = {
+  pending: 'pending',
+  paid: 'paid',
+  refunded: 'refunded',
+} as const;
+
+/**
+ * manual = staff action in the panel; webhook = Mercado Pago notification
+ */
+export type TryoutPaymentEventSource = typeof TryoutPaymentEventSource[keyof typeof TryoutPaymentEventSource];
+
+
+export const TryoutPaymentEventSource = {
+  manual: 'manual',
+  webhook: 'webhook',
+} as const;
+
+export interface TryoutPaymentEvent {
+  id: number;
+  tryoutId: number;
+  fromStatus: TryoutPaymentEventFromStatus;
+  toStatus: TryoutPaymentEventToStatus;
+  /** manual = staff action in the panel; webhook = Mercado Pago notification */
+  source: TryoutPaymentEventSource;
+  /**
+     * Staff member's e-mail for manual changes (null for the legacy shared token or webhook events)
+     * @nullable
+     */
+  actorEmail: string | null;
+  createdAt: string;
+}
+
 /**
  * New payment status set manually by staff
  */

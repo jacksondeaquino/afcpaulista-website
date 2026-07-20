@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import { useUser, useClerk } from '@clerk/react'
-import { useListTryouts, useUpdateTryoutPaymentStatus, ApiError } from '@workspace/api-client-react'
-import type { Tryout } from '@workspace/api-client-react'
-import { Lock, LogOut, RefreshCw, ExternalLink, Phone, Mail, Download, CheckCircle2, Undo2, ShieldX, MessageCircle } from 'lucide-react'
+import { useListTryouts, useListTryoutPaymentEvents, useUpdateTryoutPaymentStatus, ApiError } from '@workspace/api-client-react'
+import type { Tryout, TryoutPaymentEvent } from '@workspace/api-client-react'
+import { Lock, LogOut, RefreshCw, ExternalLink, Phone, Mail, Download, CheckCircle2, Undo2, ShieldX, MessageCircle, History } from 'lucide-react'
 import { basePath } from '../clerk'
 
 function formatBRL(valor: number): string {
@@ -113,6 +113,58 @@ function exportCsv(rows: Tryout[], categoria: string) {
   URL.revokeObjectURL(url)
 }
 
+const STATUS_LABEL: Record<string, string> = {
+  pending: 'Aguardando pagamento',
+  paid: 'Pago',
+  refunded: 'Reembolsado',
+}
+
+function eventDescription(e: TryoutPaymentEvent): string {
+  const from = STATUS_LABEL[e.fromStatus] ?? e.fromStatus
+  const to = STATUS_LABEL[e.toStatus] ?? e.toStatus
+  const who =
+    e.source === 'webhook'
+      ? 'Mercado Pago (automático)'
+      : e.actorEmail ?? 'equipe (token compartilhado)'
+  return `${from} → ${to} · por ${who}`
+}
+
+function PaymentHistoryRow({ tryoutId, colSpan }: { tryoutId: number; colSpan: number }) {
+  const events = useListTryoutPaymentEvents(tryoutId, {
+    query: { queryKey: [`/tryouts/${tryoutId}/payment-events`], retry: false },
+  })
+  return (
+    <tr className="bg-white/[0.02]">
+      <td colSpan={colSpan} className="px-4 py-3">
+        <div className="font-body text-xs uppercase tracking-wider text-white/40 mb-2">
+          Histórico de pagamento — inscrição #{tryoutId}
+        </div>
+        {events.isLoading && <p className="font-body text-xs text-white/40">Carregando histórico…</p>}
+        {events.error && (
+          <p className="font-body text-xs text-red-300">
+            Erro ao carregar o histórico: {events.error instanceof Error ? events.error.message : 'erro desconhecido'}
+          </p>
+        )}
+        {events.data && events.data.length === 0 && (
+          <p className="font-body text-xs text-white/40">
+            Nenhuma mudança de pagamento registrada ainda para esta inscrição.
+          </p>
+        )}
+        {events.data && events.data.length > 0 && (
+          <ul className="space-y-1.5">
+            {events.data.map((e) => (
+              <li key={e.id} className="font-body text-xs text-white/70 flex flex-wrap gap-x-2">
+                <span className="text-white/40 whitespace-nowrap">{formatDate(e.createdAt)}</span>
+                <span>{eventDescription(e)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </td>
+    </tr>
+  )
+}
+
 function SignInGate() {
   return (
     <div className="max-w-md mx-auto px-6 py-24 text-center">
@@ -156,6 +208,7 @@ export default function EquipeInscricoesPage() {
   const { user, isLoaded, isSignedIn } = useUser()
   const { signOut } = useClerk()
   const [categoria, setCategoria] = useState<string>('todas')
+  const [historyId, setHistoryId] = useState<number | null>(null)
   const [mutationError, setMutationError] = useState<string | null>(null)
   const queryClient = useQueryClient()
 
@@ -166,6 +219,10 @@ export default function EquipeInscricoesPage() {
       onSuccess: () => {
         setMutationError(null)
         void queryClient.invalidateQueries({ queryKey: ['listTryouts', userId] })
+        void queryClient.invalidateQueries({
+          predicate: (q) =>
+            typeof q.queryKey[0] === 'string' && q.queryKey[0].endsWith('/payment-events'),
+        })
       },
       onError: (err) => {
         setMutationError(err instanceof Error ? err.message : 'Erro ao atualizar o pagamento')
@@ -326,7 +383,8 @@ export default function EquipeInscricoesPage() {
               {rows.map((t) => {
                 const status = paymentStatus(t)
                 return (
-                  <tr key={t.id} className="text-white/80 hover:bg-white/[0.03]">
+                  <React.Fragment key={t.id}>
+                  <tr className="text-white/80 hover:bg-white/[0.03]">
                     <td className="px-4 py-3 font-semibold text-[#D4A017] whitespace-nowrap">#{t.id}</td>
                     <td className="px-4 py-3">
                       <div className="text-white">{t.nome} {t.sobrenome}</div>
@@ -408,8 +466,19 @@ export default function EquipeInscricoesPage() {
                         <span className="break-all">{t.email}</span>
                       </a>
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap text-white/60">{formatDate(t.createdAt)}</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-white/60">
+                      {formatDate(t.createdAt)}
+                      <button
+                        onClick={() => setHistoryId(historyId === t.id ? null : t.id)}
+                        className={`mt-1.5 flex items-center gap-1 text-xs transition-colors ${historyId === t.id ? 'text-[#D4A017]' : 'text-white/40 hover:text-white/70'}`}
+                        title="Ver histórico de mudanças de pagamento"
+                      >
+                        <History className="w-3.5 h-3.5" /> Histórico
+                      </button>
+                    </td>
                   </tr>
+                  {historyId === t.id && <PaymentHistoryRow tryoutId={t.id} colSpan={7} />}
+                  </React.Fragment>
                 )
               })}
             </tbody>

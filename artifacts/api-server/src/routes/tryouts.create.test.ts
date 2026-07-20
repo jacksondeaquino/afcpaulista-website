@@ -54,6 +54,7 @@ vi.mock('@workspace/db', () => {
     db,
     pool: {},
     tryoutsTable: { id: Symbol('id'), createdAt: Symbol('createdAt') },
+    tryoutPaymentEventsTable: { id: Symbol('eventId'), tryoutId: Symbol('tryoutId'), createdAt: Symbol('eventCreatedAt') },
   }
 })
 

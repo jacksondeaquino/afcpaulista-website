@@ -29,6 +29,7 @@ import type {
   TrainingSession,
   Tryout,
   TryoutInput,
+  TryoutPaymentEvent,
   UpdateTryoutPaymentStatusInput,
   WaitlistEntry,
   WaitlistEntryInput
@@ -647,6 +648,85 @@ export const useUpdateTryoutPaymentStatus = <TError = ErrorType<Error>,
       > => {
       return useMutation(getUpdateTryoutPaymentStatusMutationOptions(options));
     }
+
+export const getListTryoutPaymentEventsUrl = (id: number,) => {
+
+
+
+
+  return `/api/tryouts/${id}/payment-events`
+}
+
+/**
+ * Returns the audit trail of payment status changes for a registration (manual staff confirmations and Mercado Pago webhook updates), newest first. Requires staff authentication.
+
+ * @summary List a tryout registration's payment status history (staff only)
+ */
+export const listTryoutPaymentEvents = async (id: number, options?: RequestInit): Promise<TryoutPaymentEvent[]> => {
+
+  return customFetch<TryoutPaymentEvent[]>(getListTryoutPaymentEventsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListTryoutPaymentEventsQueryKey = (id: number,) => {
+    return [
+    `/api/tryouts/${id}/payment-events`
+    ] as const;
+    }
+
+
+export const getListTryoutPaymentEventsQueryOptions = <TData = Awaited<ReturnType<typeof listTryoutPaymentEvents>>, TError = ErrorType<Error>>(id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTryoutPaymentEvents>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListTryoutPaymentEventsQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listTryoutPaymentEvents>>> = ({ signal }) => listTryoutPaymentEvents(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTryoutPaymentEvents>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListTryoutPaymentEventsQueryResult = NonNullable<Awaited<ReturnType<typeof listTryoutPaymentEvents>>>
+export type ListTryoutPaymentEventsQueryError = ErrorType<Error>
+
+
+/**
+ * @summary List a tryout registration's payment status history (staff only)
+ */
+
+export function useListTryoutPaymentEvents<TData = Awaited<ReturnType<typeof listTryoutPaymentEvents>>, TError = ErrorType<Error>>(
+ id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTryoutPaymentEvents>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListTryoutPaymentEventsQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
 
 export const getMercadoPagoWebhookUrl = () => {
 

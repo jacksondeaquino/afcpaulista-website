@@ -38,8 +38,15 @@ async function primaryEmailForUser(userId: string): Promise<string | null> {
  * member (email listed in STAFF_EMAILS) or, as a temporary legacy fallback,
  * the shared STAFF_API_TOKEN bearer token.
  */
+/** Email of the authenticated staff member, or null for the legacy shared token. */
+export function staffActorEmail(res: Response): string | null {
+  const email = (res.locals as Record<string, unknown>)['staffActorEmail']
+  return typeof email === 'string' ? email : null
+}
+
 export async function requireStaff(req: Request, res: Response, next: NextFunction): Promise<void> {
   if (legacyTokenMatches(req)) {
+    res.locals['staffActorEmail'] = null
     next()
     return
   }
@@ -77,5 +84,6 @@ export async function requireStaff(req: Request, res: Response, next: NextFuncti
     return
   }
 
+  res.locals['staffActorEmail'] = email
   next()
 }

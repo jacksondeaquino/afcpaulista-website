@@ -6,6 +6,7 @@ const dbState = vi.hoisted(() => ({
   selectResult: [] as unknown[],
   updateReturning: [] as unknown[],
   lastUpdateSet: null as Record<string, unknown> | null,
+  insertedEvents: [] as Record<string, unknown>[],
 }))
 
 vi.mock('@workspace/db', () => {
@@ -30,16 +31,28 @@ vi.mock('@workspace/db', () => {
         }
       },
     }),
-    insert: () => ({
-      values: () => ({
-        returning: async () => dbState.updateReturning,
-      }),
+    insert: (table: unknown) => ({
+      values: (values: Record<string, unknown>) => {
+        if (table === eventsTable) {
+          dbState.insertedEvents.push(values)
+          return Promise.resolve()
+        }
+        return {
+          returning: async () => dbState.updateReturning,
+        }
+      },
     }),
+  }
+  const eventsTable = {
+    id: Symbol('eventId'),
+    tryoutId: Symbol('tryoutId'),
+    createdAt: Symbol('eventCreatedAt'),
   }
   return {
     db,
     pool: {},
     tryoutsTable: { id: Symbol('id'), createdAt: Symbol('createdAt') },
+    tryoutPaymentEventsTable: eventsTable,
   }
 })
 
@@ -95,6 +108,7 @@ beforeEach(() => {
   dbState.selectResult = []
   dbState.updateReturning = []
   dbState.lastUpdateSet = null
+  dbState.insertedEvents = []
   sendEmailMock.mockClear()
 })
 
@@ -200,6 +214,15 @@ describe('POST /api/tryouts/mercadopago/webhook', () => {
     })
     expect(dbState.lastUpdateSet?.paidAt).toBeInstanceOf(Date)
     expect(sendEmailMock).toHaveBeenCalledTimes(1)
+    expect(dbState.insertedEvents).toEqual([
+      {
+        tryoutId: 42,
+        fromStatus: 'pending',
+        toStatus: 'paid',
+        source: 'webhook',
+        actorEmail: null,
+      },
+    ])
   })
 
   it('marks a registration as refunded on refunded status without sending email', async () => {
@@ -216,6 +239,15 @@ describe('POST /api/tryouts/mercadopago/webhook', () => {
     expect(dbState.lastUpdateSet).toMatchObject({ paymentStatus: 'refunded' })
     expect(dbState.lastUpdateSet?.paidAt).toBe(paidAt)
     expect(sendEmailMock).not.toHaveBeenCalled()
+    expect(dbState.insertedEvents).toEqual([
+      {
+        tryoutId: 42,
+        fromStatus: 'paid',
+        toStatus: 'refunded',
+        source: 'webhook',
+        actorEmail: null,
+      },
+    ])
   })
 
   it('keeps a rejected payment as pending', async () => {
@@ -257,6 +289,7 @@ describe('POST /api/tryouts/mercadopago/webhook', () => {
     expect(res.status).toBe(200)
     expect(dbState.lastUpdateSet?.paidAt).toBe(originalPaidAt)
     expect(sendEmailMock).not.toHaveBeenCalled()
+    expect(dbState.insertedEvents).toEqual([])
   })
 
   it('clears the manual-payment flag when the webhook confirms payment', async () => {

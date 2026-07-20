@@ -230,6 +230,27 @@ export const UpdateTryoutPaymentStatusResponse = zod.object({
 
 
 /**
+ * Returns the audit trail of payment status changes for a registration (manual staff confirmations and Mercado Pago webhook updates), newest first. Requires staff authentication.
+
+ * @summary List a tryout registration's payment status history (staff only)
+ */
+export const ListTryoutPaymentEventsParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const ListTryoutPaymentEventsResponseItem = zod.object({
+  "id": zod.number(),
+  "tryoutId": zod.number(),
+  "fromStatus": zod.enum(['pending', 'paid', 'refunded']),
+  "toStatus": zod.enum(['pending', 'paid', 'refunded']),
+  "source": zod.enum(['manual', 'webhook']).describe('manual = staff action in the panel; webhook = Mercado Pago notification'),
+  "actorEmail": zod.string().nullable().describe('Staff member\'s e-mail for manual changes (null for the legacy shared token or webhook events)'),
+  "createdAt": zod.string()
+})
+export const ListTryoutPaymentEventsResponse = zod.array(ListTryoutPaymentEventsResponseItem)
+
+
+/**
  * Receives Mercado Pago payment notifications, verifies the payment against the Mercado Pago API and updates the tryout registration's payment status. Called by Mercado Pago, not by app clients.
 
  * @summary Mercado Pago payment webhook

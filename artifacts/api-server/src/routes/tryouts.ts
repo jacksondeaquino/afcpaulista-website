@@ -2,15 +2,16 @@ import { Router, type IRouter } from 'express'
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { desc } from 'drizzle-orm'
 import { eq } from 'drizzle-orm'
-import { db, tryoutsTable, type Tryout } from '@workspace/db'
+import { db, tryoutsTable, tryoutPaymentEventsTable, type Tryout } from '@workspace/db'
 import {
   CreateTryoutBody,
   ListTryoutsResponse,
   ListTryoutsResponseItem,
+  ListTryoutPaymentEventsResponse,
   UpdateTryoutPaymentStatusBody,
 } from '@workspace/api-zod'
 import { sendTryoutPaymentConfirmationEmail, sendTryoutRegistrationEmail } from '../lib/tryoutEmails'
-import { requireStaff } from '../middlewares/staffAuth'
+import { requireStaff, staffActorEmail } from '../middlewares/staffAuth'
 
 const router: IRouter = Router()
 
@@ -21,6 +22,26 @@ function serializeTryout(row: Tryout) {
     ...row,
     createdAt: row.createdAt.toISOString(),
     paidAt: row.paidAt ? row.paidAt.toISOString() : null,
+  }
+}
+
+async function recordPaymentEvent(
+  log: { warn: (obj: object, msg: string) => void },
+  event: {
+    tryoutId: number
+    fromStatus: string
+    toStatus: string
+    source: 'manual' | 'webhook'
+    actorEmail: string | null
+  }
+): Promise<void> {
+  try {
+    await db.insert(tryoutPaymentEventsTable).values(event)
+  } catch (err) {
+    log.warn(
+      { ...event, err: err instanceof Error ? err.message : String(err) },
+      'Failed to record tryout payment event'
+    )
   }
 }
 
@@ -229,6 +250,16 @@ router.post('/tryouts/mercadopago/webhook', async (req, res): Promise<void> => {
     .where(eq(tryoutsTable.id, registrationId))
     .returning()
 
+  if (newStatus !== tryout.paymentStatus) {
+    await recordPaymentEvent(req.log, {
+      tryoutId: registrationId,
+      fromStatus: tryout.paymentStatus,
+      toStatus: newStatus,
+      source: 'webhook',
+      actorEmail: null,
+    })
+  }
+
   if (newStatus === 'paid' && tryout.paymentStatus !== 'paid') {
     await sendTryoutPaymentConfirmationEmail(req.log, updatedTryout ?? tryout)
   }
@@ -279,6 +310,13 @@ router.patch('/tryouts/:id/payment-status', requireStaff, async (req, res): Prom
       .returning()
 
     if (!wasPaid) {
+      await recordPaymentEvent(req.log, {
+        tryoutId: id,
+        fromStatus: tryout.paymentStatus,
+        toStatus: 'paid',
+        source: 'manual',
+        actorEmail: staffActorEmail(res),
+      })
       await sendTryoutPaymentConfirmationEmail(req.log, updated)
     }
 
@@ -297,8 +335,44 @@ router.patch('/tryouts/:id/payment-status', requireStaff, async (req, res): Prom
     .where(eq(tryoutsTable.id, id))
     .returning()
 
+  if (tryout.paymentStatus !== 'pending') {
+    await recordPaymentEvent(req.log, {
+      tryoutId: id,
+      fromStatus: tryout.paymentStatus,
+      toStatus: 'pending',
+      source: 'manual',
+      actorEmail: staffActorEmail(res),
+    })
+  }
+
   req.log.info({ registrationId: id }, 'Tryout payment reverted to pending manually by staff')
   res.json(ListTryoutsResponseItem.parse(serializeTryout(updated)))
+})
+
+router.get('/tryouts/:id/payment-events', requireStaff, async (req, res): Promise<void> => {
+  const id = Number(req.params.id)
+  if (!Number.isInteger(id) || id <= 0) {
+    res.status(400).json({ error: 'ID de inscrição inválido' })
+    return
+  }
+
+  const [tryout] = await db.select().from(tryoutsTable).where(eq(tryoutsTable.id, id))
+  if (!tryout) {
+    res.status(404).json({ error: 'Inscrição não encontrada' })
+    return
+  }
+
+  const events = await db
+    .select()
+    .from(tryoutPaymentEventsTable)
+    .where(eq(tryoutPaymentEventsTable.tryoutId, id))
+    .orderBy(desc(tryoutPaymentEventsTable.createdAt), desc(tryoutPaymentEventsTable.id))
+
+  res.json(
+    ListTryoutPaymentEventsResponse.parse(
+      events.map((e) => ({ ...e, createdAt: e.createdAt.toISOString() }))
+    )
+  )
 })
 
 router.post('/tryouts', async (req, res): Promise<void> => {
