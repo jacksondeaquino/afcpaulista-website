@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
+import { useUser, useClerk } from '@clerk/react'
 import { useListTryouts, useUpdateTryoutPaymentStatus, ApiError } from '@workspace/api-client-react'
 import type { Tryout } from '@workspace/api-client-react'
-import { Lock, LogOut, RefreshCw, ExternalLink, Phone, Mail, Download, CheckCircle2, Undo2 } from 'lucide-react'
-
-const TOKEN_KEY = 'afc_staff_token'
+import { Lock, LogOut, RefreshCw, ExternalLink, Phone, Mail, Download, CheckCircle2, Undo2, ShieldX } from 'lucide-react'
+import { basePath } from '../clerk'
 
 function formatBRL(valor: number): string {
   return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -85,8 +86,7 @@ function exportCsv(rows: Tryout[], categoria: string) {
   URL.revokeObjectURL(url)
 }
 
-function TokenGate({ onSubmit, error }: { onSubmit: (token: string) => void; error: string | null }) {
-  const [value, setValue] = useState('')
+function SignInGate() {
   return (
     <div className="max-w-md mx-auto px-6 py-24 text-center">
       <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#D4A017]/10 border border-[#D4A017]/30 mb-6">
@@ -94,49 +94,51 @@ function TokenGate({ onSubmit, error }: { onSubmit: (token: string) => void; err
       </div>
       <h1 className="font-display text-3xl text-white uppercase mb-2">Área da Equipe</h1>
       <p className="font-body text-sm text-white/50 mb-8">
-        Insira o token de acesso da equipe para ver as inscrições de avaliação.
+        Entre com a sua conta da equipe para ver as inscrições de avaliação.
       </p>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          if (value.trim()) onSubmit(value.trim())
-        }}
-        className="space-y-4"
+      <Link
+        to="/equipe/entrar"
+        className="inline-block w-full bg-[#D4A017] text-black font-body font-semibold rounded-lg px-4 py-3 uppercase tracking-wider text-sm hover:bg-[#e0b02e] transition-colors"
       >
-        <input
-          type="password"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          placeholder="Token de acesso"
-          autoFocus
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 font-body text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4A017]/60"
-        />
-        {error && <p className="font-body text-sm text-red-400">{error}</p>}
-        <button
-          type="submit"
-          disabled={!value.trim()}
-          className="w-full bg-[#D4A017] text-black font-body font-semibold rounded-lg px-4 py-3 uppercase tracking-wider text-sm disabled:opacity-40 hover:bg-[#e0b02e] transition-colors"
-        >
-          Entrar
-        </button>
-      </form>
+        Entrar
+      </Link>
+    </div>
+  )
+}
+
+function NotAuthorized({ email, message, onSignOut }: { email: string | null; message: string; onSignOut: () => void }) {
+  return (
+    <div className="max-w-md mx-auto px-6 py-24 text-center">
+      <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-red-500/10 border border-red-500/30 mb-6">
+        <ShieldX className="w-6 h-6 text-red-400" />
+      </div>
+      <h1 className="font-display text-3xl text-white uppercase mb-2">Acesso não autorizado</h1>
+      <p className="font-body text-sm text-white/50 mb-2">{message}</p>
+      {email && <p className="font-body text-xs text-white/40 mb-8">Conectado como {email}</p>}
+      <button
+        onClick={onSignOut}
+        className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-lg px-4 py-3 font-body text-sm text-white/70 hover:text-white hover:border-white/30 transition-colors"
+      >
+        <LogOut className="w-4 h-4" /> Sair da conta
+      </button>
     </div>
   )
 }
 
 export default function EquipeInscricoesPage() {
-  const [token, setToken] = useState<string | null>(() => sessionStorage.getItem(TOKEN_KEY))
-  const [authError, setAuthError] = useState<string | null>(null)
+  const { user, isLoaded, isSignedIn } = useUser()
+  const { signOut } = useClerk()
   const [categoria, setCategoria] = useState<string>('todas')
   const [mutationError, setMutationError] = useState<string | null>(null)
   const queryClient = useQueryClient()
 
+  const userId = user?.id ?? null
+
   const updateStatus = useUpdateTryoutPaymentStatus({
-    request: token ? { headers: { Authorization: `Bearer ${token}` } } : undefined,
     mutation: {
       onSuccess: () => {
         setMutationError(null)
-        void queryClient.invalidateQueries({ queryKey: ['listTryouts', token] })
+        void queryClient.invalidateQueries({ queryKey: ['listTryouts', userId] })
       },
       onError: (err) => {
         setMutationError(err instanceof Error ? err.message : 'Erro ao atualizar o pagamento')
@@ -168,19 +170,8 @@ export default function EquipeInscricoesPage() {
   }, [])
 
   const query = useListTryouts({
-    query: { queryKey: ['listTryouts', token], enabled: Boolean(token), retry: false },
-    request: token ? { headers: { Authorization: `Bearer ${token}` } } : undefined,
+    query: { queryKey: ['listTryouts', userId], enabled: Boolean(isSignedIn), retry: false },
   })
-
-  useEffect(() => {
-    if (query.error) {
-      if (query.error instanceof ApiError && query.error.status === 401) {
-        sessionStorage.removeItem(TOKEN_KEY)
-        setToken(null)
-        setAuthError('Token inválido. Tente novamente.')
-      }
-    }
-  }, [query.error])
 
   const rows = useMemo(() => {
     const data = query.data ?? []
@@ -188,15 +179,25 @@ export default function EquipeInscricoesPage() {
     return data.filter((t) => t.categoria === categoria)
   }, [query.data, categoria])
 
-  if (!token) {
+  function handleSignOut() {
+    void signOut({ redirectUrl: `${basePath}/equipe/inscricoes` || '/equipe/inscricoes' })
+  }
+
+  if (!isLoaded) {
+    return <p className="font-body text-white/50 py-24 text-center">Carregando…</p>
+  }
+
+  if (!isSignedIn) {
+    return <SignInGate />
+  }
+
+  if (query.error instanceof ApiError && (query.error.status === 401 || query.error.status === 403)) {
+    const body = query.error.data as { error?: string } | null
     return (
-      <TokenGate
-        error={authError}
-        onSubmit={(value) => {
-          sessionStorage.setItem(TOKEN_KEY, value)
-          setAuthError(null)
-          setToken(value)
-        }}
+      <NotAuthorized
+        email={user?.primaryEmailAddress?.emailAddress ?? null}
+        message={body?.error ?? 'Sua conta não tem acesso à área da equipe. Fale com a coordenação para liberar o seu e-mail.'}
+        onSignOut={handleSignOut}
       />
     )
   }
@@ -245,10 +246,7 @@ export default function EquipeInscricoesPage() {
             Atualizar
           </button>
           <button
-            onClick={() => {
-              sessionStorage.removeItem(TOKEN_KEY)
-              setToken(null)
-            }}
+            onClick={handleSignOut}
             className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-lg px-3 py-2 font-body text-sm text-white/70 hover:text-white hover:border-white/30 transition-colors"
             title="Sair"
           >
@@ -258,11 +256,17 @@ export default function EquipeInscricoesPage() {
         </div>
       </div>
 
+      {user?.primaryEmailAddress?.emailAddress && (
+        <p className="font-body text-xs text-white/40 -mt-4 mb-6">
+          Conectado como {user.primaryEmailAddress.emailAddress}
+        </p>
+      )}
+
       {query.isLoading && (
         <p className="font-body text-white/50 py-12 text-center">Carregando inscrições…</p>
       )}
 
-      {query.error && !(query.error instanceof ApiError && query.error.status === 401) && (
+      {query.error && !(query.error instanceof ApiError && (query.error.status === 401 || query.error.status === 403)) && (
         <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-4 font-body text-sm text-red-300">
           Erro ao carregar inscrições: {query.error instanceof Error ? query.error.message : 'erro desconhecido'}
         </div>

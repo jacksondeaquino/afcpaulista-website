@@ -71,3 +71,4 @@ channel = "stable-25_05"
 
 [userenv.development]
 STAFF_API_TOKEN = "dev-staff-token"
+STAFF_EMAILS = "staff.teste@afcpaulista.com"

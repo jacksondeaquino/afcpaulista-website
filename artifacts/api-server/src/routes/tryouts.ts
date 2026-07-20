@@ -10,6 +10,7 @@ import {
   UpdateTryoutPaymentStatusBody,
 } from '@workspace/api-zod'
 import { sendTryoutPaymentConfirmationEmail } from '../lib/tryoutEmails'
+import { requireStaff } from '../middlewares/staffAuth'
 
 const router: IRouter = Router()
 
@@ -239,36 +240,13 @@ router.post('/tryouts/mercadopago/webhook', async (req, res): Promise<void> => {
   res.status(200).json({ received: true })
 })
 
-function checkStaffAuth(
-  req: { headers: { authorization?: string } },
-  res: { status: (code: number) => { json: (body: object) => unknown } }
-): boolean {
-  const staffToken = process.env.STAFF_API_TOKEN
-  if (!staffToken) {
-    res.status(503).json({ error: 'Staff access is not configured' })
-    return false
-  }
-
-  const authHeader = req.headers.authorization ?? ''
-  const provided = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : ''
-  if (!provided || provided !== staffToken) {
-    res.status(401).json({ error: 'Missing or invalid staff token' })
-    return false
-  }
-  return true
-}
-
-router.get('/tryouts', async (req, res): Promise<void> => {
-  if (!checkStaffAuth(req, res)) return
-
+router.get('/tryouts', requireStaff, async (req, res): Promise<void> => {
   req.log.info('Listing tryout registrations')
   const rows = await db.select().from(tryoutsTable).orderBy(desc(tryoutsTable.createdAt))
   res.json(ListTryoutsResponse.parse(rows.map(serializeTryout)))
 })
 
-router.patch('/tryouts/:id/payment-status', async (req, res): Promise<void> => {
-  if (!checkStaffAuth(req, res)) return
-
+router.patch('/tryouts/:id/payment-status', requireStaff, async (req, res): Promise<void> => {
   const id = Number(req.params.id)
   if (!Number.isInteger(id) || id <= 0) {
     res.status(400).json({ error: 'ID de inscrição inválido' })
