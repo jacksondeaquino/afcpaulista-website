@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useUser, useClerk } from '@clerk/react'
 import { useListTryouts, useUpdateTryoutPaymentStatus, ApiError } from '@workspace/api-client-react'
 import type { Tryout } from '@workspace/api-client-react'
-import { Lock, LogOut, RefreshCw, ExternalLink, Phone, Mail, Download, CheckCircle2, Undo2, ShieldX } from 'lucide-react'
+import { Lock, LogOut, RefreshCw, ExternalLink, Phone, Mail, Download, CheckCircle2, Undo2, ShieldX, MessageCircle } from 'lucide-react'
 import { basePath } from '../clerk'
 
 function formatBRL(valor: number): string {
@@ -27,6 +27,33 @@ function paymentStatus(t: Tryout): { label: string; className: string } {
     return { label: 'Aguardando pagamento', className: 'bg-[#D4A017]/15 text-[#D4A017] border-[#D4A017]/30' }
   }
   return { label: 'Sem link', className: 'bg-white/5 text-white/50 border-white/10' }
+}
+
+function whatsappNumber(telefone: string): string | null {
+  const digits = telefone.replace(/\D/g, '')
+  if (digits.length < 10) return null
+  return digits.startsWith('55') && digits.length >= 12 ? digits : `55${digits}`
+}
+
+function whatsappConfirmationUrl(t: Tryout): string | null {
+  const numero = whatsappNumber(t.telefone)
+  if (!numero) return null
+  const message = [
+    `Olá, ${t.nome}! Aqui é da equipe do AFC Paulista. ⚽`,
+    '',
+    `Confirmamos o pagamento da sua inscrição para a Avaliação por Vídeo.`,
+    '',
+    `Nº da inscrição: #${t.id}`,
+    `Categoria: ${t.categoria}`,
+    '',
+    'Próximos passos:',
+    '1. Nossa comissão técnica vai analisar o seu vídeo de avaliação.',
+    '2. Você receberá o resultado por e-mail ou WhatsApp em até 15 dias úteis.',
+    '3. Se o vídeo estiver indisponível ou com problema, entraremos em contato.',
+    '',
+    'Guarde o número da inscrição para qualquer contato com a equipe. Bola pra frente!',
+  ].join('\n')
+  return `https://wa.me/${numero}?text=${encodeURIComponent(message)}`
 }
 
 function csvEscape(value: string): string {
@@ -225,8 +252,7 @@ export default function EquipeInscricoesPage() {
           >
             <option value="todas">Todas as categorias</option>
             <option value="Sub 15">Sub 15</option>
-            <option value="Sub 17">Sub 17</option>
-            <option value="Sub 20">Sub 20</option>
+            <option value="Sub 18">Sub 18</option>
           </select>
           <button
             onClick={() => exportCsv(rows, categoria)}
@@ -344,6 +370,17 @@ export default function EquipeInscricoesPage() {
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" /> Marcar como pago
                         </button>
+                      )}
+                      {t.paymentStatus === 'paid' && whatsappConfirmationUrl(t) && (
+                        <a
+                          href={whatsappConfirmationUrl(t) ?? undefined}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1.5 flex items-center gap-1 text-xs text-emerald-400/80 hover:text-emerald-300 transition-colors"
+                          title="Enviar confirmação de pagamento pelo WhatsApp"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5" /> Confirmar no WhatsApp
+                        </a>
                       )}
                       {t.paymentStatus === 'paid' && t.paidManually && (
                         <button
