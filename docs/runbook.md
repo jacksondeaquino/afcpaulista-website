@@ -75,6 +75,8 @@ Paths are **not** rewritten by the edge — each service handles its own prefix:
 | `STAFF_API_TOKEN` | api       | **yes**  | Bearer token for the staff panel (`GET /api/tryouts`).           |
 | `MERCADO_PAGO_ACCESS_TOKEN` | api | **yes** | Mercado Pago access token; generates payment links and verifies webhook payments. |
 | `MERCADO_PAGO_WEBHOOK_SECRET` | api | recommended | Webhook signing secret; when set, unsigned/invalid notifications are rejected. |
+| `RESEND_API_KEY` | api | recommended | Resend API key; emails the athlete a confirmation when a tryout payment is marked paid. If unset, the email is skipped (warning logged). |
+| `TRYOUT_EMAIL_FROM` | api | recommended | From address for the confirmation email (must be Resend-verified). Default `onboarding@resend.dev` only delivers to the Resend account owner. |
 | `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` | postgres | **yes** | Database bootstrap credentials. |
 | `SITE_ADDRESS`  | edge        | no (`:80`)| `:80` for HTTP, or a domain for automatic HTTPS.                |
 
@@ -92,7 +94,12 @@ Paths are **not** rewritten by the edge — each service handles its own prefix:
   `POST /api/tryouts/mercadopago/webhook`. Requires `MERCADO_PAGO_ACCESS_TOKEN`;
   set `MERCADO_PAGO_WEBHOOK_SECRET` and register the webhook URL
   (`https://<PUBLIC_DOMAIN>/api/tryouts/mercadopago/webhook`, event: Payments)
-  in the Mercado Pago dashboard. No other AI, auth, email or object-storage
+  in the Mercado Pago dashboard.
+- **Resend** (transactional email): when the webhook marks a tryout registration
+  as paid, the API emails the athlete a confirmation (registration number,
+  category, next steps). Requires `RESEND_API_KEY` and a verified sender in
+  `TRYOUT_EMAIL_FROM`. Without the key the webhook still works — the email is
+  skipped and a warning is logged. No other AI, auth or object-storage
   integrations.
 - The WhatsApp contact number is **hardcoded** in the website source
   (`https://api.whatsapp.com/send?phone=...`). To change it, edit the website

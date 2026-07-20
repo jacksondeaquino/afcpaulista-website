@@ -48,6 +48,8 @@ services:
       STAFF_API_TOKEN: ${STAFF_API_TOKEN:-}
       MERCADO_PAGO_ACCESS_TOKEN: ${MERCADO_PAGO_ACCESS_TOKEN:-}
       MERCADO_PAGO_WEBHOOK_SECRET: ${MERCADO_PAGO_WEBHOOK_SECRET:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      TRYOUT_EMAIL_FROM: ${TRYOUT_EMAIL_FROM:-}
     depends_on:
       postgres:
         condition: service_healthy

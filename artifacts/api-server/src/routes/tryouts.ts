@@ -4,6 +4,7 @@ import { desc } from 'drizzle-orm'
 import { eq } from 'drizzle-orm'
 import { db, tryoutsTable, type Tryout } from '@workspace/db'
 import { CreateTryoutBody, ListTryoutsResponse, ListTryoutsResponseItem } from '@workspace/api-zod'
+import { sendTryoutPaymentConfirmationEmail } from '../lib/tryoutEmails'
 
 const router: IRouter = Router()
 
@@ -211,7 +212,7 @@ router.post('/tryouts/mercadopago/webhook', async (req, res): Promise<void> => {
     return
   }
 
-  await db
+  const [updatedTryout] = await db
     .update(tryoutsTable)
     .set({
       paymentStatus: newStatus,
@@ -219,6 +220,11 @@ router.post('/tryouts/mercadopago/webhook', async (req, res): Promise<void> => {
       paidAt: newStatus === 'paid' ? (tryout.paidAt ?? new Date()) : tryout.paidAt,
     })
     .where(eq(tryoutsTable.id, registrationId))
+    .returning()
+
+  if (newStatus === 'paid' && tryout.paymentStatus !== 'paid') {
+    await sendTryoutPaymentConfirmationEmail(req.log, updatedTryout ?? tryout)
+  }
 
   req.log.info(
     { registrationId, paymentId, mpStatus: payment.status, paymentStatus: newStatus },

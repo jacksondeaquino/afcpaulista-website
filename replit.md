@@ -31,6 +31,7 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 ## Product
 
 - Staff panel at `/equipe/inscricoes` (website) lists tryout registrations; gated by a token checked against `STAFF_API_TOKEN` (Bearer auth on `GET /api/tryouts`). Dev token is set as a development-only env var; production token must be configured before launch.
+- When the webhook transitions a registration to `paid`, the server emails the athlete a payment confirmation (registration number, category, next steps) via the Resend API. Requires `RESEND_API_KEY` (+ optional `TRYOUT_EMAIL_FROM`, a Resend-verified sender; default `onboarding@resend.dev` only delivers to the Resend account owner). Email failures never fail the webhook — they are logged and the payment status still updates. Sent only on the pending→paid transition (idempotent on webhook retries).
 - Tryout payments confirm automatically: Mercado Pago calls `POST /api/tryouts/mercadopago/webhook`, the server re-fetches the payment from the Mercado Pago API (never trusts the payload) and sets `paymentStatus` (`pending`/`paid`/`refunded`) + `paidAt` on the registration. The checkout preference includes a `notification_url` derived from `PUBLIC_URL`/`PUBLIC_DOMAIN`/`REPLIT_DOMAINS`. Optional `MERCADO_PAGO_WEBHOOK_SECRET` enables x-signature validation (recommended in production).
 
 ## User preferences
