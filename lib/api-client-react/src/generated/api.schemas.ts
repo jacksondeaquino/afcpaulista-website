@@ -80,8 +80,7 @@ export type TryoutCategoria = typeof TryoutCategoria[keyof typeof TryoutCategori
 
 export const TryoutCategoria = {
   Sub_15: 'Sub 15',
-  Sub_17: 'Sub 17',
-  Sub_20: 'Sub 20',
+  Sub_18: 'Sub 18',
 } as const;
 
 export type TryoutSource = typeof TryoutSource[keyof typeof TryoutSource];
@@ -113,7 +112,7 @@ export interface Tryout {
   telefoneResponsavel?: string | null;
   moradorBJ: boolean;
   source: TryoutSource;
-  /** Tryout fee in BRL (750 general, 375 for Bom Jesus dos Perdões residents) */
+  /** Tryout fee in BRL (flat R$199 video tryout fee) */
   valor: number;
   /** @nullable */
   paymentId: string | null;
@@ -127,8 +126,7 @@ export type TryoutInputCategoria = typeof TryoutInputCategoria[keyof typeof Tryo
 
 export const TryoutInputCategoria = {
   Sub_15: 'Sub 15',
-  Sub_17: 'Sub 17',
-  Sub_20: 'Sub 20',
+  Sub_18: 'Sub 18',
 } as const;
 
 export type TryoutInputSource = typeof TryoutInputSource[keyof typeof TryoutInputSource];

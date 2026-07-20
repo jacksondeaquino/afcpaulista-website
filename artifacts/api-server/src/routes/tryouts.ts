@@ -6,8 +6,7 @@ import { CreateTryoutBody, ListTryoutsResponse, ListTryoutsResponseItem } from '
 
 const router: IRouter = Router()
 
-const TRYOUT_FEE_GENERAL = 750
-const TRYOUT_FEE_BJ_RESIDENT = 375
+const TRYOUT_FEE = 199
 
 function serializeTryout(row: Tryout) {
   return { ...row, createdAt: row.createdAt.toISOString() }
@@ -125,7 +124,7 @@ router.post('/tryouts', async (req, res): Promise<void> => {
     return
   }
 
-  const valor = input.moradorBJ ? TRYOUT_FEE_BJ_RESIDENT : TRYOUT_FEE_GENERAL
+  const valor = TRYOUT_FEE
 
   const [tryout] = await db
     .insert(tryoutsTable)
@@ -141,7 +140,7 @@ router.post('/tryouts', async (req, res): Promise<void> => {
 
   const payment = await createMercadoPagoPreference(req.log, {
     registrationId: tryout.id,
-    title: `Avaliação AFC Paulista - ${tryout.categoria} - Inscrição #${tryout.id}`,
+    title: `Avaliação por Vídeo AFC Paulista - ${tryout.categoria} - Inscrição #${tryout.id}`,
     amount: valor,
     payerEmail: tryout.email,
   })

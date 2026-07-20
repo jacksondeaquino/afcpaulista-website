@@ -21,7 +21,7 @@ import { useColors } from "@/hooks/useColors";
 
 const WHATSAPP_NUMBER = "5511947408876";
 
-const CATEGORIAS = ["Sub 15", "Sub 17", "Sub 20"] as const;
+const CATEGORIAS = ["Sub 15", "Sub 18"] as const;
 
 const POSICOES = [
   "Goleiro",
@@ -134,7 +134,6 @@ type Step =
       mask?: "date" | "phone";
     }
   | { kind: "posicao" }
-  | { kind: "moradorBJ" }
   | { kind: "review" };
 
 export default function AvaliacaoScreen() {
@@ -162,7 +161,6 @@ export default function AvaliacaoScreen() {
   });
   const [categoria, setCategoria] = useState("");
   const [posicao, setPosicao] = useState("");
-  const [moradorBJ, setMoradorBJ] = useState<boolean | null>(null);
 
   const birthDate = useMemo(
     () => parseDate(form.dataNascimento),
@@ -288,7 +286,6 @@ export default function AvaliacaoScreen() {
         keyboardType: "url",
         autoCapitalize: "none",
       },
-      { kind: "moradorBJ" },
       { kind: "review" },
     );
     return list;
@@ -299,7 +296,6 @@ export default function AvaliacaoScreen() {
   function currentValid(): boolean {
     if (step.kind === "categoria") return !!categoria;
     if (step.kind === "posicao") return !!posicao;
-    if (step.kind === "moradorBJ") return moradorBJ !== null;
     if (step.kind === "review") return true;
     const value = form[step.id].trim();
     if (!value) return false;
@@ -340,7 +336,7 @@ export default function AvaliacaoScreen() {
       experiencia: form.experiencia.trim(),
       motivacao: form.motivacao.trim(),
       videoLink: form.videoLink.trim(),
-      moradorBJ: moradorBJ === true,
+      moradorBJ: false,
       source: "app",
       ...(isMinor
         ? {
@@ -367,7 +363,7 @@ export default function AvaliacaoScreen() {
   }
 
   const topPadding = Platform.OS === "web" ? 24 : insets.top;
-  const feePreview = moradorBJ === true ? 375 : 750;
+  const feePreview = 199;
 
   if (result) {
     const whatsMessage = [
@@ -631,49 +627,6 @@ export default function AvaliacaoScreen() {
                 );
               })}
             </View>
-          </View>
-        )}
-
-        {step.kind === "moradorBJ" && (
-          <View style={styles.stepBlock}>
-            <Text style={[styles.stepTitle, { color: colors.foreground }]}>
-              Você mora em Bom Jesus dos Perdões?
-            </Text>
-            <Text style={[styles.hint, { color: colors.mutedForeground }]}>
-              Moradores têm 50% de desconto na taxa de avaliação.
-            </Text>
-            {(
-              [
-                { value: true, label: "Sim, moro em BJ Perdões", fee: "R$ 375" },
-                { value: false, label: "Não", fee: "R$ 750" },
-              ] as const
-            ).map((opt) => {
-              const selected = moradorBJ === opt.value;
-              return (
-                <Pressable
-                  key={String(opt.value)}
-                  onPress={() => {
-                    Haptics.selectionAsync();
-                    setMoradorBJ(opt.value);
-                  }}
-                  style={[
-                    styles.optionCard,
-                    {
-                      backgroundColor: selected ? colors.secondary : colors.card,
-                      borderColor: selected ? colors.primary : colors.border,
-                    },
-                  ]}
-                  testID={`morador-${String(opt.value)}`}
-                >
-                  <Text style={[styles.optionLabel, { color: colors.foreground }]}>
-                    {opt.label}
-                  </Text>
-                  <Text style={[styles.optionFee, { color: colors.primary }]}>
-                    {opt.fee}
-                  </Text>
-                </Pressable>
-              );
-            })}
           </View>
         )}
 

@@ -19,7 +19,7 @@
     },
     "alojamento": {
       "title": "Athlete Housing & Facilities | AFC Paulista",
-      "description": "Complete structure for 120 athletes: housing, 4 meals a day, coaching and packages from Essential to Premium at AFC Paulista."
+      "description": "Complete structure for 120 athletes: housing, 3 meals a day, coaching and complete athlete services at AFC Paulista."
     },
     "metodologia": {
       "title": "Training Methodology & Small-Sided Games | AFC Paulista",
@@ -95,10 +95,10 @@
     "scroll": "Scroll to explore"
   },
   "stats": {
-    "escolinha": "ACADEMY SUB 7 TO SUB 13 + BASE SUB 15/17/20",
-    "categorias": "CATEGORIES SUB 15 / 17 / 20",
+    "escolinha": "ACADEMY SUB 7 TO SUB 13 + BASE SUB 15/18",
+    "categorias": "CATEGORIES SUB 15 / 18",
     "atletas": "120 HOUSED ATHLETES",
-    "refeicoes": "4 MEALS PER DAY",
+    "refeicoes": "3 MEALS PER DAY",
     "local": "BOM JESUS DOS PERDOES - SP",
     "familia": "MORE THAN A CLUB, A FAMILY"
   },
@@ -211,16 +211,13 @@
     "nascidos": "Born in",
     "anos": "years old",
     "valor_semanal": "Weekly Price",
-    "semanal_price": "750",
+    "semanal_price": "800",
     "semanal_period": "per tryout week",
     "pagar_agora": "Pay Now",
-    "morador_label": "For Bom Jesus dos Perdoes Athletes",
-    "morador_price": "375",
-    "morador_period": "per week (50% discount!)",
-    "morador_note": "*Proof of residence required",
     "info1": "1 Tryout Week",
     "info2": "TC: Bom Jesus dos Perdoes",
-    "info3": "Experienced Coaching Staff"
+    "info3": "Experienced Coaching Staff",
+    "kits_note": "Required for all athletes: Game Kit R$ 179 + Travel Kit R$ 179 — needed to travel and stay at the training center."
   },
   "alojamento": {
     "label": "Housing & Structure",
@@ -229,64 +226,34 @@
     "description": "Complete structure for 120 athletes with housing, meals, monitoring and everything the player needs to develop.",
     "escolha_title1": "Choose Your",
     "escolha_title2": "Package",
-    "escolha_subtitle": "From basic to premium, the ideal package for the athlete's development",
+    "escolha_subtitle": "Housing and services for the athlete's development",
     "pacotes": {
       "essencial": {
         "name": "Essential",
-        "price": "1,100",
+        "price": "1.100",
         "includes": [
-          "Complete housing",
-          "4 meals/day",
-          "Wi-Fi & Studies",
+          "Full housing",
+          "3 meals/day",
+          "Wi-Fi & Study area",
           "Family environment"
         ],
-        "extras": [
-          "Gym",
-          "Nutritional monitoring",
-          "Swimming",
-          "Sand box conditioning",
-          "Private physical trainer",
-          "Private football classes"
-        ]
+        "extras": []
       },
-      "performance": {
-        "name": "Performance",
-        "price": "1,250",
+      "transporte": {
+        "name": "Transport",
+        "price": "279",
         "includes": [
-          "Everything from Essential",
-          "Complete gym",
-          "Nutritional monitoring",
-          "Medical monitoring"
+          "Transport to matches",
+          "Transport to training"
         ],
-        "extras": [
-          "Swimming",
-          "Sand box conditioning",
-          "Private physical trainer",
-          "Private football classes"
-        ]
+        "extras": []
       },
-      "elite": {
-        "name": "Elite",
-        "price": "1,500",
+      "fisiologista": {
+        "name": "Physiologist",
+        "price": "85",
         "includes": [
-          "Everything from Performance",
-          "Swimming included",
-          "Sand box conditioning",
-          "Private physical trainer (2x/week)"
-        ],
-        "extras": [
-          "Private football classes"
-        ]
-      },
-      "premium": {
-        "name": "Premium",
-        "price": "1,800",
-        "includes": [
-          "Everything from Elite",
-          "Private football classes",
-          "Private physical trainer (unlimited)",
-          "Sports psychology",
-          "Preventive physiotherapy"
+          "Physiologist follow-up",
+          "Performance monitoring"
         ],
         "extras": []
       }
@@ -294,7 +261,6 @@
     "recomendado": "Recommended",
     "incluido": "Included",
     "nao_incluido": "Not included",
-    "completo": "Complete package - no limits",
     "mes": "/month",
     "comodidades": {
       "alojamento": {
@@ -302,8 +268,8 @@
         "desc": "Capacity for 120 athletes with comfort and safety."
       },
       "refeicoes": {
-        "title": "4 Meals/Day",
-        "desc": "Breakfast, lunch, pre-training snack and complete dinner."
+        "title": "3 Meals/Day",
+        "desc": "Full breakfast, lunch and dinner."
       },
       "wifi": {
         "title": "Wi-Fi & Studies",
@@ -316,15 +282,14 @@
     },
     "cardapio_title1": "Weekly",
     "cardapio_title2": "Player Menu",
-    "cardapio_subtitle": "4 meals per day for more performance, muscle recovery and energy!",
+    "cardapio_subtitle": "3 meals per day for more performance, muscle recovery and energy!",
     "cardapio_header": {
       "dia": "Day",
       "cafe": "Breakfast",
       "almoco": "Lunch",
-      "lanche": "Pre-Training Snack",
       "jantar": "Dinner"
     },
-    "cardapio_disclaimer": "*Menu may undergo weekly changes. Full menu available at the office."
+    "cardapio_disclaimer": "*Menu subject to change depending on the week."
   },
   "metodologia": {
     "label": "Methodology",
@@ -611,16 +576,16 @@
     "tipo_escolinha_kit": "+ Required kit R$ 179",
     "tipo_escolinha_preco": "R$ 219/month",
     "tipo_categoria": "Base Categories",
-    "tipo_categoria_sub": "Sub 15 / Sub 17 / Sub 20",
-    "tipo_categoria_preco_sem": "Weekly: R$ 750 (R$ 375 residents)",
-    "tipo_categoria_preco": "Starting at R$ 375/week",
+    "tipo_categoria_sub": "Sub 15 / Sub 18",
+    "tipo_categoria_preco_sem": "Weekly: R$ 800",
+    "tipo_categoria_preco": "R$ 800/week",
     "tipo_alojamento": "Housing",
-    "tipo_alojamento_sub": "4 packages available",
-    "tipo_alojamento_range": "From R$ 1,100 to R$ 1,800/month",
+    "tipo_alojamento_sub": "Essential + services",
+    "tipo_alojamento_range": "R$ 1,100/month + optional services",
     "tipo_alojamento_preco": "Starting at R$ 1,100/month",
     "form_tipo_badge": {
       "escolinha": "Academy - Sub 7 to Sub 13",
-      "categoria": "Base Categories - Sub 15/17/20",
+      "categoria": "Youth Categories - Sub 15/18",
       "alojamento": "Housing"
     },
     "dados_atleta": "Athlete Information",
@@ -667,12 +632,8 @@
     ],
     "planos_categoria": [
       {
-        "label": "General Public - R$ 750.00/week",
+        "label": "Tryout Week - R$ 800.00/week",
         "value": "categoria-geral"
-      },
-      {
-        "label": "BJ Perdoes Residents - R$ 375.00/week",
-        "value": "categoria-morador"
       }
     ],
     "planos_alojamento": [
@@ -681,16 +642,12 @@
         "value": "alojamento-essencial"
       },
       {
-        "label": "Performance - R$ 1,250.00/month",
-        "value": "alojamento-performance"
+        "label": "Match/Training Transport - R$ 279.00/month",
+        "value": "alojamento-transporte"
       },
       {
-        "label": "Elite - R$ 1,500.00/month",
-        "value": "alojamento-elite"
-      },
-      {
-        "label": "Premium - R$ 1,800.00/month",
-        "value": "alojamento-premium"
+        "label": "Physiologist - R$ 85.00/month",
+        "value": "alojamento-fisiologista"
       }
     ],
     "submit": "Submit Registration",
@@ -777,26 +734,24 @@
     "escolinha_geral_valor": "R$ 219.00/month",
     "escolinha_kit": "+ AFC Kit R$ 179",
     "categorias_tit": "Weekly Tryout",
-    "categorias_sub": "Sub 15 / Sub 17 / Sub 20",
+    "categorias_sub": "Sub 15 / Sub 18",
     "cat_geral": "General Public",
-    "cat_geral_valor": "R$ 750.00/week",
-    "cat_morador": "BJ Perdoes Residents",
-    "cat_morador_valor": "R$ 375.00/week",
+    "cat_geral_valor": "R$ 800.00/week",
     "alojamento_tit": "Housing",
     "alojamento_sub": "Monthly Housing Fee",
     "aloj_essencial": "Essential",
     "aloj_essencial_valor": "R$ 1,100.00/month",
-    "aloj_performance": "Performance",
-    "aloj_performance_valor": "R$ 1,250.00/month",
-    "aloj_elite": "Elite",
-    "aloj_elite_valor": "R$ 1,500.00/month",
-    "aloj_premium": "Premium",
-    "aloj_premium_valor": "R$ 1,800.00/month",
-    "kit_tit": "AFC Kit (Required)",
+    "kit_tit": "AFC Kits (Required)",
     "kit_geral_valor": "R$ 179.00",
     "pagar": "Pay via WhatsApp",
     "duvidas": "Questions? Talk directly to us:",
-    "aviso": "All payments are processed via WhatsApp. Our team sends receipt and confirms your registration within 24h."
+    "aviso": "All payments are processed via WhatsApp. Our team sends receipt and confirms your registration within 24h.",
+    "aloj_transporte": "Match/Training Transport",
+    "aloj_transporte_valor": "R$ 279.00/month",
+    "aloj_fisiologista": "Physiologist",
+    "aloj_fisiologista_valor": "R$ 85.00/month",
+    "kit_jogo": "Game Kit",
+    "kit_viagem": "Travel Kit"
   },
   "doacoes": {
     "label": "Donations",
@@ -1055,10 +1010,6 @@
     "q_videoLink": "Paste the link to your tryout video.",
     "h_videoLink": "YouTube, Google Drive or another public link.",
     "ph_videoLink": "https://...",
-    "q_moradorBJ": "Do you live in Bom Jesus dos Perdões?",
-    "h_moradorBJ": "Residents get 50% off the tryout fee.",
-    "morador_sim": "Yes, I live in BJ Perdões",
-    "morador_nao": "No",
     "q_review": "Review your details before submitting:",
     "r_categoria": "Category",
     "r_nome": "Name",

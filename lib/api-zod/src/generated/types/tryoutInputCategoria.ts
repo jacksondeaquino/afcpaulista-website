@@ -11,6 +11,5 @@ export type TryoutInputCategoria = typeof TryoutInputCategoria[keyof typeof Tryo
 
 export const TryoutInputCategoria = {
   Sub_15: 'Sub 15',
-  Sub_17: 'Sub 17',
-  Sub_20: 'Sub 20',
+  Sub_18: 'Sub 18',
 } as const;

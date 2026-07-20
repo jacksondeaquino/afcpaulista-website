@@ -45,7 +45,7 @@ const reviewsIniciais: Review[] = [
   },
   {
     nome: 'Fernando Gomes',
-    role: 'Pai do Matheus, Sub 17',
+    role: 'Pai do Matheus, Sub 15',
     texto:
       'Sou patrocinador e pai de atleta. O clube é transparente com os recursos e realmente investe nos meninos. Ver o desenvolvimento dos garotos é a maior recompensa. Parabéns à diretoria!',
     estrelas: 5,

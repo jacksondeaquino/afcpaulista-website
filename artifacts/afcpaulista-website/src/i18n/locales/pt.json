@@ -3,7 +3,7 @@
   "seo": {
     "home": {
       "title": "AFC Paulista | Clube e Escola de Futebol em Bom Jesus dos Perdões",
-      "description": "Mais que um clube, uma família. Escolinha Sub-7 ao Sub-13, categorias de base Sub-15/17/20 e alojamento para 120 atletas em Bom Jesus dos Perdões, SP."
+      "description": "Mais que um clube, uma família. Escolinha Sub-7 ao Sub-13, categorias de base Sub-15/Sub-18 e alojamento para 120 atletas em Bom Jesus dos Perdões, SP."
     },
     "clube": {
       "title": "O Clube | AFC Paulista",
@@ -14,12 +14,12 @@
       "description": "Escolinha AFC Paulista para meninos e meninas do Sub-7 ao Sub-13. Treinos, metodologia e acompanhamento técnico em Bom Jesus dos Perdões, SP."
     },
     "categorias": {
-      "title": "Categorias de Base Sub-15/17/20 | AFC Paulista",
-      "description": "Semana de avaliação para as categorias de base Sub-15, Sub-17 e Sub-20 da AFC Paulista. Mostre seu talento e faça parte do nosso projeto."
+      "title": "Categorias de Base Sub-15/Sub-18 | AFC Paulista",
+      "description": "Semana de avaliação para as categorias de base Sub-15 e Sub-18 da AFC Paulista. Mostre seu talento e faça parte do nosso projeto."
     },
     "alojamento": {
       "title": "Alojamento e Estrutura para Atletas | AFC Paulista",
-      "description": "Estrutura completa para 120 atletas: alojamento, 4 refeições por dia, acompanhamento e pacotes do Essencial ao Premium na AFC Paulista."
+      "description": "Estrutura completa para 120 atletas: alojamento, 3 refeições por dia, acompanhamento e serviços completos para o atleta na AFC Paulista."
     },
     "metodologia": {
       "title": "Metodologia de Treino e Jogos Reduzidos | AFC Paulista",
@@ -95,10 +95,10 @@
     "scroll": "Role para explorar"
   },
   "stats": {
-    "escolinha": "ESCOLINHA SUB 7 AO SUB 13 + BASE SUB 15/17/20",
-    "categorias": "CATEGORIAS SUB 15 / 17 / 20",
+    "escolinha": "ESCOLINHA SUB 7 AO SUB 13 + BASE SUB 15/18",
+    "categorias": "CATEGORIAS SUB 15 / 18",
     "atletas": "120 ATLETAS ALOJADOS",
-    "refeicoes": "4 REFEIÇÕES POR DIA",
+    "refeicoes": "3 REFEIÇÕES POR DIA",
     "local": "BOM JESUS DOS PERDÕES - SP",
     "familia": "MAIS QUE UM CLUBE, UMA FAMÍLIA"
   },
@@ -211,16 +211,13 @@
     "nascidos": "Nascidos em",
     "anos": "anos",
     "valor_semanal": "Valor Semanal",
-    "semanal_price": "750",
+    "semanal_price": "800",
     "semanal_period": "por semana de avaliação",
     "pagar_agora": "Pagar Agora",
-    "morador_label": "Para Atletas de Bom Jesus dos Perdões",
-    "morador_price": "375",
-    "morador_period": "por semana (50% de desconto!)",
-    "morador_note": "*Necessário comprovante de residência",
     "info1": "1 Semana de Avaliação",
     "info2": "CT: Bom Jesus dos Perdões",
-    "info3": "Comissão Técnica Experiente"
+    "info3": "Comissão Técnica Experiente",
+    "kits_note": "Obrigatório para todos os atletas: Kit Jogo R$ 179 + Kit Viagem R$ 179 — necessários para viajar e ficar no CT."
   },
   "alojamento": {
     "label": "Alojamento & Estrutura",
@@ -229,64 +226,34 @@
     "description": "Estrutura completa para 120 atletas com alojamento, alimentação, acompanhamento e tudo que o jogador precisa para se desenvolver.",
     "escolha_title1": "Escolha Seu",
     "escolha_title2": "Pacote",
-    "escolha_subtitle": "Do básico ao premium, o pacote ideal para o desenvolvimento do atleta",
+    "escolha_subtitle": "Alojamento e serviços para o desenvolvimento do atleta",
     "pacotes": {
       "essencial": {
         "name": "Essencial",
         "price": "1.100",
         "includes": [
           "Alojamento completo",
-          "4 refeições/dia",
+          "3 refeições/dia",
           "Wi-Fi & Estudos",
           "Ambiente familiar"
         ],
-        "extras": [
-          "Academia",
-          "Acompanhamento nutricional",
-          "Natação",
-          "Condicionamento caixa de areia",
-          "Preparador físico privado",
-          "Aulas de futebol privadas"
-        ]
+        "extras": []
       },
-      "performance": {
-        "name": "Performance",
-        "price": "1.250",
+      "transporte": {
+        "name": "Transporte",
+        "price": "279",
         "includes": [
-          "Tudo do Essencial",
-          "Academia completa",
-          "Acompanhamento nutricional",
-          "Acompanhamento médico"
+          "Transporte para jogos",
+          "Transporte para treinos"
         ],
-        "extras": [
-          "Natação",
-          "Condicionamento caixa de areia",
-          "Preparador físico privado",
-          "Aulas de futebol privadas"
-        ]
+        "extras": []
       },
-      "elite": {
-        "name": "Elite",
-        "price": "1.500",
+      "fisiologista": {
+        "name": "Fisiologista",
+        "price": "85",
         "includes": [
-          "Tudo do Performance",
-          "Natação inclusa",
-          "Condicionamento caixa de areia",
-          "Preparador físico privado (2x/semana)"
-        ],
-        "extras": [
-          "Aulas de futebol privadas"
-        ]
-      },
-      "premium": {
-        "name": "Premium",
-        "price": "1.800",
-        "includes": [
-          "Tudo do Elite",
-          "Aulas de futebol privadas",
-          "Preparador físico privado (ilimitado)",
-          "Psicologia esportiva",
-          "Fisioterapia preventiva"
+          "Acompanhamento com fisiologista",
+          "Monitoramento de desempenho"
         ],
         "extras": []
       }
@@ -294,7 +261,6 @@
     "recomendado": "Recomendado",
     "incluido": "Incluído",
     "nao_incluido": "Não incluso",
-    "completo": "Pacote completo - sem limitações",
     "mes": "/mês",
     "comodidades": {
       "alojamento": {
@@ -302,8 +268,8 @@
         "desc": "Capacidade para 120 atletas com conforto e segurança."
       },
       "refeicoes": {
-        "title": "4 Refeições/Dia",
-        "desc": "Café da manhã, almoço, lanche pré-treino e jantar completos."
+        "title": "3 Refeições/Dia",
+        "desc": "Café da manhã, almoço e jantar completos."
       },
       "wifi": {
         "title": "Wi-Fi & Estudos",
@@ -316,15 +282,14 @@
     },
     "cardapio_title1": "Cardápio Semanal do",
     "cardapio_title2": "Jogador",
-    "cardapio_subtitle": "4 refeições por dia para mais desempenho, recuperação muscular e energia!",
+    "cardapio_subtitle": "3 refeições por dia para mais desempenho, recuperação muscular e energia!",
     "cardapio_header": {
       "dia": "Dia",
       "cafe": "Café da Manhã",
       "almoco": "Almoço",
-      "lanche": "Lanche (Pré-Treino)",
       "jantar": "Jantar"
     },
-    "cardapio_disclaimer": "*Cardápio pode sofrer alterações semanais. Cardápio completo disponível na secretaria."
+    "cardapio_disclaimer": "*Cardápio sujeito a mudança devido à semana."
   },
   "metodologia": {
     "label": "Metodologia",
@@ -611,16 +576,16 @@
     "tipo_escolinha_kit": "+ Kit obrigatório R$ 179",
     "tipo_escolinha_preco": "R$ 219/mês",
     "tipo_categoria": "Categorias de Base",
-    "tipo_categoria_sub": "Sub 15 / Sub 17 / Sub 20",
-    "tipo_categoria_preco_sem": "Semanal: R$ 750 (R$ 375 moradores)",
-    "tipo_categoria_preco": "A partir de R$ 375/semana",
+    "tipo_categoria_sub": "Sub 15 / Sub 18",
+    "tipo_categoria_preco_sem": "Semanal: R$ 800",
+    "tipo_categoria_preco": "R$ 800/semana",
     "tipo_alojamento": "Alojamento",
-    "tipo_alojamento_sub": "4 pacotes disponíveis",
-    "tipo_alojamento_range": "De R$ 1.100 até R$ 1.800/mês",
+    "tipo_alojamento_sub": "Essencial + serviços",
+    "tipo_alojamento_range": "R$ 1.100/mês + serviços opcionais",
     "tipo_alojamento_preco": "A partir de R$ 1.100/mês",
     "form_tipo_badge": {
       "escolinha": "Escolinha - Sub 7 ao Sub 13",
-      "categoria": "Categorias de Base - Sub 15/17/20",
+      "categoria": "Categorias de Base - Sub 15/18",
       "alojamento": "Alojamento"
     },
     "dados_atleta": "Dados do Atleta",
@@ -667,12 +632,8 @@
     ],
     "planos_categoria": [
       {
-        "label": "Público Geral - R$ 750,00/semana",
+        "label": "Semana de Avaliação - R$ 800,00/semana",
         "value": "categoria-geral"
-      },
-      {
-        "label": "Moradores BJ Perdões - R$ 375,00/semana",
-        "value": "categoria-morador"
       }
     ],
     "planos_alojamento": [
@@ -681,16 +642,12 @@
         "value": "alojamento-essencial"
       },
       {
-        "label": "Performance - R$ 1.250,00/mês",
-        "value": "alojamento-performance"
+        "label": "Transporte Jogos/Treinos - R$ 279,00/mês",
+        "value": "alojamento-transporte"
       },
       {
-        "label": "Elite - R$ 1.500,00/mês",
-        "value": "alojamento-elite"
-      },
-      {
-        "label": "Premium - R$ 1.800,00/mês",
-        "value": "alojamento-premium"
+        "label": "Fisiologista - R$ 85,00/mês",
+        "value": "alojamento-fisiologista"
       }
     ],
     "submit": "Enviar Cadastro",
@@ -777,26 +734,24 @@
     "escolinha_geral_valor": "R$ 219,00/mês",
     "escolinha_kit": "+ Kit AFC R$ 179",
     "categorias_tit": "Avaliação Semanal",
-    "categorias_sub": "Sub 15 / Sub 17 / Sub 20",
+    "categorias_sub": "Sub 15 / Sub 18",
     "cat_geral": "Público Geral",
-    "cat_geral_valor": "R$ 750,00/semana",
-    "cat_morador": "Moradores BJ Perdões",
-    "cat_morador_valor": "R$ 375,00/semana",
+    "cat_geral_valor": "R$ 800,00/semana",
     "alojamento_tit": "Alojamento",
     "alojamento_sub": "Mensalidade dos Alojados",
     "aloj_essencial": "Essencial",
     "aloj_essencial_valor": "R$ 1.100,00/mês",
-    "aloj_performance": "Performance",
-    "aloj_performance_valor": "R$ 1.250,00/mês",
-    "aloj_elite": "Elite",
-    "aloj_elite_valor": "R$ 1.500,00/mês",
-    "aloj_premium": "Premium",
-    "aloj_premium_valor": "R$ 1.800,00/mês",
-    "kit_tit": "Kit AFC (Obrigatório)",
+    "kit_tit": "Kits AFC (Obrigatórios)",
     "kit_geral_valor": "R$ 179,00",
     "pagar": "Pagar pelo WhatsApp",
     "duvidas": "Dúvidas? Fale direto com a gente:",
-    "aviso": "Todos os pagamentos são processados via WhatsApp. Nossa equipe envia comprovante e confirma sua inscrição em até 24h."
+    "aviso": "Todos os pagamentos são processados via WhatsApp. Nossa equipe envia comprovante e confirma sua inscrição em até 24h.",
+    "aloj_transporte": "Transporte Jogos/Treinos",
+    "aloj_transporte_valor": "R$ 279,00/mês",
+    "aloj_fisiologista": "Fisiologista",
+    "aloj_fisiologista_valor": "R$ 85,00/mês",
+    "kit_jogo": "Kit Jogo",
+    "kit_viagem": "Kit Viagem"
   },
   "doacoes": {
     "label": "Doações",
@@ -1055,10 +1010,6 @@
     "q_videoLink": "Cole o link do seu vídeo de avaliação.",
     "h_videoLink": "YouTube, Google Drive ou outro link público.",
     "ph_videoLink": "https://...",
-    "q_moradorBJ": "Você mora em Bom Jesus dos Perdões?",
-    "h_moradorBJ": "Moradores têm 50% de desconto na taxa de avaliação.",
-    "morador_sim": "Sim, moro em BJ Perdões",
-    "morador_nao": "Não",
     "q_review": "Confira seus dados antes de enviar:",
     "r_categoria": "Categoria",
     "r_nome": "Nome",

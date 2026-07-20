@@ -29,32 +29,37 @@ const ESCOLINHA_CATEGORIES = [
 const BASE_CATEGORIES = [
   {
     sub: "Sub-15",
-    age: "14 anos",
+    age: "15 anos",
     description: "Iniciação competitiva. Foco em técnica e tática.",
-    avaliacao: "R$ 750",
-    avaliacaoBJ: "R$ 375",
+    avaliacao: "R$ 800",
   },
   {
-    sub: "Sub-17",
-    age: "16 anos",
+    sub: "Sub-18",
+    age: "18 anos",
     description: "Desenvolvimento avançado. Competições regionais.",
-    avaliacao: "R$ 750",
-    avaliacaoBJ: "R$ 375",
-  },
-  {
-    sub: "Sub-20",
-    age: "19 anos",
-    description: "Categoria profissionalizante. Alto rendimento.",
-    avaliacao: "R$ 750",
-    avaliacaoBJ: "R$ 375",
+    avaliacao: "R$ 800",
   },
 ];
 
 const HOUSING_PACKAGES = [
-  { name: "Essencial", price: "R$ 1.100", color: "#888888" },
-  { name: "Performance", price: "R$ 1.250", color: "#aaaaaa" },
-  { name: "Elite", price: "R$ 1.500", color: "#d4a017" },
-  { name: "Premium", price: "R$ 1.800", color: "#ffd700" },
+  {
+    name: "Essencial",
+    price: "R$ 1.100",
+    color: "#d4a017",
+    features: "Hospedagem + 3 refeições/dia + Estudo",
+  },
+  {
+    name: "Transporte",
+    price: "R$ 279",
+    color: "#aaaaaa",
+    features: "Transporte para jogos e treinos",
+  },
+  {
+    name: "Fisiologista",
+    price: "R$ 85",
+    color: "#888888",
+    features: "Acompanhamento com fisiologista",
+  },
 ];
 
 export default function CategoriasScreen() {
@@ -238,14 +243,6 @@ export default function CategoriasScreen() {
                     >
                       {cat.avaliacao}
                     </Text>
-                    <Text
-                      style={[
-                        styles.basePriceBJ,
-                        { color: colors.mutedForeground },
-                      ]}
-                    >
-                      {cat.avaliacaoBJ} BJ
-                    </Text>
                   </View>
                 </View>
                 <Text
@@ -321,7 +318,7 @@ export default function CategoriasScreen() {
                   <Text
                     style={[styles.housingFeatures, { color: colors.mutedForeground }]}
                   >
-                    Hospedagem + Alimentação + Estudo
+                    {pkg.features}
                   </Text>
                 </View>
                 <Text style={[styles.housingPrice, { color: pkg.color }]}>
@@ -348,8 +345,8 @@ export default function CategoriasScreen() {
               </Text>
               <Text style={[styles.infoText, { color: colors.mutedForeground }]}>
                 Alojamento para atletas de fora da cidade, com refeitório,
-                área de estudo e acompanhamento pedagógico incluídos em todos
-                os pacotes.
+                área de estudo e acompanhamento pedagógico. Kit Jogo (R$ 179)
+                e Kit Viagem (R$ 179) obrigatórios para viajar e ficar no CT.
               </Text>
             </View>
           </>
@@ -468,7 +465,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     fontFamily: "Inter_700Bold",
   },
-  basePriceBJ: { fontSize: 10, fontFamily: "Inter_400Regular", marginTop: 2 },
   baseDescription: {
     fontSize: 13,
     lineHeight: 20,

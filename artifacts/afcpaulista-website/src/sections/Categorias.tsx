@@ -18,9 +18,8 @@ export default function Categorias() {
   useScrollTriggerRefresh(sectionRef)
 
   const categorias = [
-    { name: 'Sub 15', anos: '2010 / 2011', idade: '14-15', icon: Users },
-    { name: 'Sub 17', anos: '2008 / 2009', idade: '16-17', icon: Star },
-    { name: 'Sub 20', anos: '2005 / 2006 / 2007', idade: '18-20', icon: Award },
+    { name: 'Sub 15', anos: '2011 / 2012', idade: '14-15', icon: Users },
+    { name: 'Sub 18', anos: '2008 / 2009 / 2010', idade: '16-18', icon: Award },
   ]
 
   useEffect(() => {
@@ -121,7 +120,7 @@ export default function Categorias() {
           })}
         </div>
 
-        <div className="cat-card grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+        <div className="cat-card grid grid-cols-1 gap-6 max-w-md mx-auto">
           <div className="p-6 rounded-xl bg-white/[0.02] border border-white/[0.08]">
             <div className="font-body text-xs uppercase tracking-[0.1em] text-white/50 mb-3">
               {t('categorias.valor_semanal')}
@@ -135,45 +134,7 @@ export default function Categorias() {
             </div>
             <p className="font-body text-xs text-white/40 mt-2">{t('categorias.semanal_period')}</p>
             <a
-              href="https://api.whatsapp.com/send?phone=5511947408876&text=Quero%20pagar%20a%20avaliação%20semanal%20-%20R$750"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 font-body text-xs uppercase tracking-[0.06em] bg-green-500/10 border border-green-500/30 text-green-400 px-4 py-2 rounded-full hover:bg-green-500/20 transition-colors"
-            >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              {t('categorias.pagar_agora')}
-            </a>
-          </div>
-          <div className="p-6 rounded-xl bg-gradient-to-br from-[#D4A017]/20 to-[#B8860B]/5 border border-[#D4A017]/40">
-            <div className="font-body text-xs uppercase tracking-[0.1em] text-[#D4A017] mb-3">
-              {t('categorias.morador_label')}
-            </div>
-            <div className="flex items-baseline gap-1">
-              <span className="font-body text-white/60">R$</span>
-              <span className="font-display text-4xl text-gold-gradient">
-                {t('categorias.morador_price')}
-              </span>
-              <span className="font-body text-white/60">,00</span>
-            </div>
-            <p className="font-body text-xs text-white/40 mt-2">{t('categorias.morador_period')}</p>
-            <p className="font-body text-[10px] text-white/30 mt-1">
-              {t('categorias.morador_note')}
-            </p>
-            <a
-              href="https://api.whatsapp.com/send?phone=5511947408876&text=Quero%20pagar%20a%20avaliação%20semanal%20-%20R$375%20(morador%20BJ%20Perdões)"
+              href="https://api.whatsapp.com/send?phone=5511947408876&text=Quero%20pagar%20a%20avaliação%20semanal%20-%20R$800"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-3 inline-flex items-center gap-2 font-body text-xs uppercase tracking-[0.06em] bg-green-500/10 border border-green-500/30 text-green-400 px-4 py-2 rounded-full hover:bg-green-500/20 transition-colors"
@@ -196,6 +157,10 @@ export default function Categorias() {
             </a>
           </div>
         </div>
+
+        <p className="font-body text-xs text-white/40 text-center mt-6 max-w-xl mx-auto">
+          {t('categorias.kits_note')}
+        </p>
 
         <div className="mt-12 flex flex-wrap justify-center gap-8">
           {[

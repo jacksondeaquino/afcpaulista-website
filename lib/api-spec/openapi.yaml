@@ -314,7 +314,7 @@ components:
           type: string
         categoria:
           type: string
-          enum: [Sub 15, Sub 17, Sub 20]
+          enum: [Sub 15, Sub 18]
         posicao:
           type: string
         experiencia:
@@ -334,7 +334,7 @@ components:
           enum: [website, app]
         valor:
           type: integer
-          description: Tryout fee in BRL (750 general, 375 for Bom Jesus dos Perdões residents)
+          description: Tryout fee in BRL (flat R$199 video tryout fee)
         paymentId:
           type: ["string", "null"]
         paymentLink:
@@ -392,7 +392,7 @@ components:
           minLength: 1
         categoria:
           type: string
-          enum: [Sub 15, Sub 17, Sub 20]
+          enum: [Sub 15, Sub 18]
         posicao:
           type: string
           minLength: 1

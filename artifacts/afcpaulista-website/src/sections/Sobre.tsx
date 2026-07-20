@@ -86,7 +86,7 @@ export default function Sobre() {
           {[
             { value: '120', label: t('sobre.stat1') },
             { value: '11', label: t('sobre.stat2') },
-            { value: '4', label: t('sobre.stat3') },
+            { value: '3', label: t('sobre.stat3') },
             { value: '2024', label: t('sobre.stat4') },
           ].map((stat) => (
             <div key={stat.label} className="text-center p-6 rounded-xl shield-bg">

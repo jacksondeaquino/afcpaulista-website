@@ -18,10 +18,9 @@ export default function Alojamento() {
   ]
 
   const pacotes = [
-    { key: 'essencial', highlighted: false },
-    { key: 'performance', highlighted: false },
-    { key: 'elite', highlighted: true },
-    { key: 'premium', highlighted: true },
+    { key: 'essencial', highlighted: true },
+    { key: 'transporte', highlighted: false },
+    { key: 'fisiologista', highlighted: false },
   ]
 
   const semanaCardapio = [
@@ -29,49 +28,42 @@ export default function Alojamento() {
       dia: 'Segunda',
       cafe: 'Pao com manteiga + cafe com leite + fruta',
       almoco: 'Arroz, feijao, frango grelhado, salada',
-      lanche: 'Bolacha + suco',
       jantar: 'Macarrao com carne moida + suco',
     },
     {
       dia: 'Terca',
       cafe: 'Cuscuz com cafe + fruta',
       almoco: 'Arroz, feijao, carne de porco ensopada + salada',
-      lanche: 'Bolo caseiro + suco',
       jantar: 'Arroz, ovos e legumes refogados',
     },
     {
       dia: 'Quarta',
       cafe: 'Pao com requeijao + cafe + fruta',
       almoco: 'Arroz, feijao, frango a passarinho, batata frita',
-      lanche: 'Bolacha + achocolatado',
       jantar: 'Sopa de legumes + pao',
     },
     {
       dia: 'Quinta',
       cafe: 'Mingau de milho + pao + cafe',
       almoco: 'Arroz, feijao, carne de porco assada, couve',
-      lanche: 'Fruta + suco',
       jantar: 'Lasanha de frango + suco',
     },
     {
       dia: 'Sexta',
       cafe: 'Pao com margarina + cafe + fruta',
       almoco: 'Arroz, feijao tropeiro, linguica, farofa',
-      lanche: 'Bolo + suco',
       jantar: 'Estrogonofe de frango + arroz + batata palha',
     },
     {
       dia: 'Sabado',
       cafe: 'Tapioca + cafe + fruta',
       almoco: 'Arroz, feijao, churrasco misto, farofa, salada',
-      lanche: 'Salgado + suco',
       jantar: 'Feijao tropeiro + arroz + ovo + torresmo',
     },
     {
       dia: 'Domingo',
       cafe: 'Pao de queijo + cafe + fruta',
       almoco: 'Feijoada completa + arroz + couve + laranja',
-      lanche: 'Paçoca + suco',
       jantar: 'Sopa de frango + legumes + pao',
     },
   ]
@@ -137,7 +129,7 @@ export default function Alojamento() {
           <p className="font-body text-sm text-white/50 mt-2">{t('alojamento.escolha_subtitle')}</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-16 max-w-4xl mx-auto">
           {pacotes.map((p) => {
             const name = t(`alojamento.pacotes.${p.key}.name`)
             const price = t(`alojamento.pacotes.${p.key}.price`)
@@ -149,12 +141,8 @@ export default function Alojamento() {
             }) as string[]
             const colors =
               p.key === 'essencial'
-                ? 'from-white/[0.02] to-transparent border-white/[0.08]'
-                : p.key === 'performance'
-                  ? 'from-[#D4A017]/10 to-[#B8860B]/5 border-[#D4A017]/30'
-                  : p.key === 'elite'
-                    ? 'from-[#D4A017]/15 to-[#B8860B]/10 border-[#D4A017]/40'
-                    : 'from-purple-500/15 to-purple-900/5 border-purple-500/40'
+                ? 'from-[#D4A017]/15 to-[#B8860B]/10 border-[#D4A017]/40'
+                : 'from-white/[0.02] to-transparent border-white/[0.08]'
 
             return (
               <div
@@ -196,13 +184,6 @@ export default function Alojamento() {
                         <span className="font-body text-xs text-white/40">{extra}</span>
                       </div>
                     ))}
-                  </div>
-                )}
-                {extras.length === 0 && (
-                  <div className="pt-3 border-t border-white/[0.06]">
-                    <p className="font-body text-[10px] uppercase tracking-[0.1em] text-[#D4A017] mb-0">
-                      {t('alojamento.completo')}
-                    </p>
                   </div>
                 )}
               </div>
@@ -262,7 +243,7 @@ export default function Alojamento() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[700px] text-left">
+          <table className="w-full min-w-[600px] text-left">
             <thead>
               <tr className="border-b border-[#D4A017]/30">
                 <th className="font-display text-sm uppercase tracking-[0.06em] text-[#D4A017] py-4 px-4">
@@ -273,9 +254,6 @@ export default function Alojamento() {
                 </th>
                 <th className="font-display text-sm uppercase tracking-[0.06em] text-[#D4A017] py-4 px-4">
                   {t('alojamento.cardapio_header.almoco')}
-                </th>
-                <th className="font-display text-sm uppercase tracking-[0.06em] text-[#D4A017] py-4 px-4">
-                  {t('alojamento.cardapio_header.lanche')}
                 </th>
                 <th className="font-display text-sm uppercase tracking-[0.06em] text-[#D4A017] py-4 px-4">
                   {t('alojamento.cardapio_header.jantar')}
@@ -293,7 +271,6 @@ export default function Alojamento() {
                   </td>
                   <td className="font-body text-xs text-white/60 py-4 px-4">{row.cafe}</td>
                   <td className="font-body text-xs text-white/60 py-4 px-4">{row.almoco}</td>
-                  <td className="font-body text-xs text-white/60 py-4 px-4">{row.lanche}</td>
                   <td className="font-body text-xs text-white/60 py-4 px-4">{row.jantar}</td>
                 </tr>
               ))}

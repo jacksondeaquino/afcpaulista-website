@@ -114,7 +114,7 @@ export default function HomeScreen() {
       <View style={[styles.statsRow, { backgroundColor: colors.card, borderColor: colors.border }]}>
         <StatItem value="Sub-7" label="Mais jovem" />
         <View style={[styles.statDivider, { backgroundColor: colors.border }]} />
-        <StatItem value="Sub-20" label="Mais velho" />
+        <StatItem value="Sub-18" label="Mais velho" />
         <View style={[styles.statDivider, { backgroundColor: colors.border }]} />
         <StatItem value="120" label="Atletas" />
       </View>
@@ -171,7 +171,7 @@ export default function HomeScreen() {
           <QuickAction
             icon={<Ionicons name="people" size={22} color={colors.primary} />}
             title="Categorias"
-            subtitle="Sub-7 ao Sub-20"
+            subtitle="Sub-7 ao Sub-18"
             onPress={() => router.navigate("/(tabs)/categorias")}
           />
           <QuickAction

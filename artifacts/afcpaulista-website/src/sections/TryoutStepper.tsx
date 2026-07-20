@@ -6,7 +6,7 @@ import { useCreateTryout } from '@workspace/api-client-react'
 import type { Tryout } from '@workspace/api-client-react'
 
 const WHATSAPP = '5511947408876'
-const CATEGORIAS = ['Sub 15', 'Sub 17', 'Sub 20'] as const
+const CATEGORIAS = ['Sub 15', 'Sub 18'] as const
 
 type FormState = {
   categoria: string
@@ -76,7 +76,6 @@ type Step =
   | { kind: 'categoria' }
   | { kind: 'text'; id: TextStepId; inputType?: string; multiline?: boolean }
   | { kind: 'posicao' }
-  | { kind: 'moradorBJ' }
   | { kind: 'review' }
 
 export default function TryoutStepper() {
@@ -112,7 +111,6 @@ export default function TryoutStepper() {
       { kind: 'text', id: 'experiencia', multiline: true },
       { kind: 'text', id: 'motivacao', multiline: true },
       { kind: 'text', id: 'videoLink', inputType: 'url' },
-      { kind: 'moradorBJ' },
       { kind: 'review' }
     )
     return list
@@ -146,7 +144,6 @@ export default function TryoutStepper() {
   const stepValue = (s: Step): string | boolean | null => {
     if (s.kind === 'categoria') return form.categoria
     if (s.kind === 'posicao') return form.posicao
-    if (s.kind === 'moradorBJ') return form.moradorBJ
     if (s.kind === 'text') return form[s.id]
     return null
   }
@@ -154,7 +151,6 @@ export default function TryoutStepper() {
   const validateCurrent = (): string | null => {
     if (step.kind === 'categoria' && !form.categoria) return t('tryout.err_obrigatorio')
     if (step.kind === 'posicao' && !form.posicao) return t('tryout.err_obrigatorio')
-    if (step.kind === 'moradorBJ' && form.moradorBJ === null) return t('tryout.err_obrigatorio')
     if (step.kind === 'text') {
       const value = form[step.id].trim()
       if (!value) return t('tryout.err_obrigatorio')
@@ -204,7 +200,7 @@ export default function TryoutStepper() {
           videoLink: form.videoLink.trim(),
           nomeResponsavel: isMinor ? form.nomeResponsavel.trim() : undefined,
           telefoneResponsavel: isMinor ? form.telefoneResponsavel.trim() : undefined,
-          moradorBJ: form.moradorBJ === true,
+          moradorBJ: false,
           source: 'website',
         },
       },
@@ -220,7 +216,7 @@ export default function TryoutStepper() {
     )
   }
 
-  const feePreview = form.moradorBJ === true ? 375 : 750
+  const feePreview = 199
 
   if (result) {
     const whatsText = encodeURIComponent(
@@ -370,39 +366,6 @@ export default function TryoutStepper() {
                   {p}
                 </button>
               ))}
-            </div>
-          </div>
-        )}
-
-        {step.kind === 'moradorBJ' && (
-          <div>
-            <p className="font-body text-sm text-white/80 mb-1">{t('tryout.q_moradorBJ')}</p>
-            <p className="font-body text-xs text-white/35 mb-4">{t('tryout.h_moradorBJ')}</p>
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setForm((p) => ({ ...p, moradorBJ: true }))}
-                className={`font-body text-sm py-4 rounded-xl border transition-all ${
-                  form.moradorBJ === true
-                    ? 'bg-[#D4A017]/20 border-[#D4A017]/50 text-[#D4A017]'
-                    : 'bg-white/[0.03] border-white/[0.08] text-white/60 hover:border-[#D4A017]/30'
-                }`}
-              >
-                {t('tryout.morador_sim')}
-                <span className="block font-display text-lg mt-1">R$ 375</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setForm((p) => ({ ...p, moradorBJ: false }))}
-                className={`font-body text-sm py-4 rounded-xl border transition-all ${
-                  form.moradorBJ === false
-                    ? 'bg-[#D4A017]/20 border-[#D4A017]/50 text-[#D4A017]'
-                    : 'bg-white/[0.03] border-white/[0.08] text-white/60 hover:border-[#D4A017]/30'
-                }`}
-              >
-                {t('tryout.morador_nao')}
-                <span className="block font-display text-lg mt-1">R$ 750</span>
-              </button>
             </div>
           </div>
         )}

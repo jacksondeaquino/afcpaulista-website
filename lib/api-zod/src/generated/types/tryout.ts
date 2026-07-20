@@ -29,7 +29,7 @@ export interface Tryout {
   telefoneResponsavel?: string | null;
   moradorBJ: boolean;
   source: TryoutSource;
-  /** Tryout fee in BRL (750 general, 375 for Bom Jesus dos Perdões residents) */
+  /** Tryout fee in BRL (flat R$199 video tryout fee) */
   valor: number;
   /** @nullable */
   paymentId: string | null;
