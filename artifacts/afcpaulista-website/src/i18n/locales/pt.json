@@ -843,7 +843,9 @@
       "structure": "Estrutura",
       "reform": "Reforma",
       "identity": "Identidade",
-      "board": "Diretoria"
+      "board": "Diretoria",
+      "athletes": "Atletas",
+      "training": "Treinos"
     },
     "photos": {
       "logo_oficial": "Logo Oficial AFC Paulista",
@@ -865,7 +867,23 @@
       "cacamba": "Limpeza do terreno",
       "area_verde": "Área verde do clube",
       "diretoria_4": "Diretoria AFC Paulista",
-      "diretoria_3": "Família AFC Paulista"
+      "diretoria_3": "Família AFC Paulista",
+      "atleta_camisa_1": "Atleta com o manto oficial",
+      "atleta_camisa_2": "Atleta na sede do clube",
+      "atleta_comissao": "Atleta com a comissão técnica",
+      "atleta_boas_vindas": "Boas-vindas ao novo atleta",
+      "treino_campo_1": "Treino no campo",
+      "treino_campo_2": "Trabalho tático no gramado",
+      "presidente_camisa": "Presidente com o novo uniforme",
+      "uniformes_novos": "Novos uniformes de treino",
+      "banners_entrada": "Banners na entrada do CT",
+      "quadro_escudo_1": "Quadro oficial do escudo",
+      "quadro_escudo_2": "Quadro do escudo com versículo",
+      "flyer_avaliacoes": "Avaliações abertas",
+      "flyer_5_dias": "5 dias vivendo como atleta",
+      "flyer_sonho": "Seja um atleta AFC",
+      "flyer_captadores": "Captadores e parcerias",
+      "flyer_fotos_avaliacao": "Fotos da avaliação no ar"
     },
     "photos_count": "fotos"
   },

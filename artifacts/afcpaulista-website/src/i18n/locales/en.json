@@ -843,7 +843,9 @@
       "structure": "Structure",
       "reform": "Renovation",
       "identity": "Identity",
-      "board": "Board"
+      "board": "Board",
+      "athletes": "Athletes",
+      "training": "Training"
     },
     "photos": {
       "logo_oficial": "Official AFC Paulista Logo",
@@ -865,7 +867,23 @@
       "cacamba": "Terrain cleanup",
       "area_verde": "Green area of the club",
       "diretoria_4": "AFC Paulista Board",
-      "diretoria_3": "AFC Paulista Family"
+      "diretoria_3": "AFC Paulista Family",
+      "atleta_camisa_1": "Athlete in the official kit",
+      "atleta_camisa_2": "Athlete at the club headquarters",
+      "atleta_comissao": "Athlete with the coaching staff",
+      "atleta_boas_vindas": "Welcoming a new athlete",
+      "treino_campo_1": "Training on the pitch",
+      "treino_campo_2": "Tactical work on the field",
+      "presidente_camisa": "President with the new kit",
+      "uniformes_novos": "New training uniforms",
+      "banners_entrada": "Banners at the training center entrance",
+      "quadro_escudo_1": "Official crest frame",
+      "quadro_escudo_2": "Crest frame with verse",
+      "flyer_avaliacoes": "Tryouts open",
+      "flyer_5_dias": "5 days living as an athlete",
+      "flyer_sonho": "Become an AFC athlete",
+      "flyer_captadores": "Scouts and partnerships",
+      "flyer_fotos_avaliacao": "Tryout photos online"
     },
     "photos_count": "photos"
   },

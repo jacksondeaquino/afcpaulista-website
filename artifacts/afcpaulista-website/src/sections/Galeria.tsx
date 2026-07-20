@@ -11,6 +11,8 @@ import {
   Wrench,
   Users,
   Award,
+  Shirt,
+  Dumbbell,
 } from 'lucide-react'
 import {
   useScrollTriggerRefresh,
@@ -36,6 +38,8 @@ export default function Galeria() {
 
   const categories = [
     { key: 'all', icon: Grid3X3 },
+    { key: 'athletes', icon: Shirt },
+    { key: 'training', icon: Dumbbell },
     { key: 'structure', icon: Building2 },
     { key: 'reform', icon: Wrench },
     { key: 'identity', icon: Award },
@@ -43,6 +47,86 @@ export default function Galeria() {
   ]
 
   const photos: Photo[] = [
+    {
+      src: '/images/galeria/atleta-camisa-1.jpg',
+      title: t('galeria.photos.atleta_camisa_1'),
+      category: 'athletes',
+    },
+    {
+      src: '/images/galeria/atleta-camisa-2.jpg',
+      title: t('galeria.photos.atleta_camisa_2'),
+      category: 'athletes',
+    },
+    {
+      src: '/images/galeria/atleta-comissao.jpg',
+      title: t('galeria.photos.atleta_comissao'),
+      category: 'athletes',
+    },
+    {
+      src: '/images/galeria/atleta-boas-vindas.jpg',
+      title: t('galeria.photos.atleta_boas_vindas'),
+      category: 'athletes',
+    },
+    {
+      src: '/images/galeria/treino-campo-1.jpg',
+      title: t('galeria.photos.treino_campo_1'),
+      category: 'training',
+    },
+    {
+      src: '/images/galeria/treino-campo-2.jpg',
+      title: t('galeria.photos.treino_campo_2'),
+      category: 'training',
+    },
+    {
+      src: '/images/galeria/presidente-camisa.jpg',
+      title: t('galeria.photos.presidente_camisa'),
+      category: 'board',
+    },
+    {
+      src: '/images/galeria/uniformes-novos.jpg',
+      title: t('galeria.photos.uniformes_novos'),
+      category: 'identity',
+    },
+    {
+      src: '/images/galeria/banners-entrada.jpg',
+      title: t('galeria.photos.banners_entrada'),
+      category: 'identity',
+    },
+    {
+      src: '/images/galeria/quadro-escudo-1.jpg',
+      title: t('galeria.photos.quadro_escudo_1'),
+      category: 'identity',
+    },
+    {
+      src: '/images/galeria/quadro-escudo-2.jpg',
+      title: t('galeria.photos.quadro_escudo_2'),
+      category: 'identity',
+    },
+    {
+      src: '/images/galeria/flyer-avaliacoes.jpg',
+      title: t('galeria.photos.flyer_avaliacoes'),
+      category: 'identity',
+    },
+    {
+      src: '/images/galeria/flyer-5-dias.jpg',
+      title: t('galeria.photos.flyer_5_dias'),
+      category: 'identity',
+    },
+    {
+      src: '/images/galeria/flyer-sonho.jpg',
+      title: t('galeria.photos.flyer_sonho'),
+      category: 'identity',
+    },
+    {
+      src: '/images/galeria/flyer-captadores.jpg',
+      title: t('galeria.photos.flyer_captadores'),
+      category: 'identity',
+    },
+    {
+      src: '/images/galeria/flyer-fotos-avaliacao.jpg',
+      title: t('galeria.photos.flyer_fotos_avaliacao'),
+      category: 'identity',
+    },
     {
       src: '/images/galeria/logo-oficial.jpg',
       title: t('galeria.photos.logo_oficial'),
