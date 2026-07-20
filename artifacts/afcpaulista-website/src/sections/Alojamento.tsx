@@ -149,11 +149,13 @@ export default function Alojamento() {
                 key={p.key}
                 className={`aloj-card p-6 rounded-2xl bg-gradient-to-br ${colors} transition-all duration-500 card-hover ${p.highlighted ? 'md:-mt-2 md:mb-2' : ''}`}
               >
-                {p.highlighted && (
-                  <span className="inline-block font-body text-[10px] uppercase tracking-[0.1em] bg-[#D4A017] text-black px-2 py-0.5 rounded-full mb-3 font-semibold">
-                    {t('alojamento.recomendado')}
-                  </span>
-                )}
+                <span
+                  className={`inline-block font-body text-[10px] uppercase tracking-[0.1em] px-2 py-0.5 rounded-full mb-3 font-semibold ${p.highlighted ? 'bg-[#D4A017] text-black' : 'bg-white/10 text-white/70'}`}
+                >
+                  {p.highlighted
+                    ? t('alojamento.recomendado')
+                    : t('alojamento.obrigatorio')}
+                </span>
                 <h4 className="font-display text-lg uppercase tracking-[0.04em] text-white mb-2">
                   {name}
                 </h4>

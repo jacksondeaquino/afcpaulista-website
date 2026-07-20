@@ -114,13 +114,13 @@ export default function Pagamentos() {
         {
           label: t('pagamentos.aloj_transporte'),
           valor: t('pagamentos.aloj_transporte_valor'),
-          extra: 'Jogos + Treinos',
+          extra: 'Obrigatório - Jogos + Treinos',
           msg: 'Olá! Quero pagar o Transporte para Jogos e Treinos AFC (R$ 279,00/mês). Meu nome é:',
         },
         {
           label: t('pagamentos.aloj_fisiologista'),
           valor: t('pagamentos.aloj_fisiologista_valor'),
-          extra: 'Acompanhamento mensal',
+          extra: 'Obrigatório - Acompanhamento mensal',
           msg: 'Olá! Quero pagar o Fisiologista AFC (R$ 85,00/mês). Meu nome é:',
         },
       ],

@@ -226,7 +226,7 @@
     "description": "Complete structure for 120 athletes with housing, meals, monitoring and everything the player needs to develop.",
     "escolha_title1": "Choose Your",
     "escolha_title2": "Package",
-    "escolha_subtitle": "Housing and services for the athlete's development",
+    "escolha_subtitle": "Housing and services for the athlete's development. Transport and physiologist are mandatory for all athletes.",
     "pacotes": {
       "essencial": {
         "name": "Essential",
@@ -289,7 +289,8 @@
       "almoco": "Lunch",
       "jantar": "Dinner"
     },
-    "cardapio_disclaimer": "*Menu subject to change depending on the week."
+    "cardapio_disclaimer": "*Menu subject to change depending on the week.",
+    "obrigatorio": "Mandatory"
   },
   "metodologia": {
     "label": "Methodology",

@@ -226,7 +226,7 @@
     "description": "Estructura completa para 120 atletas con alojamiento, alimentación, acompañamiento y todo lo que el jugador necesita para desarrollarse.",
     "escolha_title1": "Elige Tu",
     "escolha_title2": "Paquete",
-    "escolha_subtitle": "Alojamiento y servicios para el desarrollo del atleta",
+    "escolha_subtitle": "Alojamiento y servicios para el desarrollo del atleta. El transporte y el fisiólogo son obligatorios para todos los atletas.",
     "pacotes": {
       "essencial": {
         "name": "Esencial",
@@ -289,7 +289,8 @@
       "almoco": "Almuerzo",
       "jantar": "Cena"
     },
-    "cardapio_disclaimer": "*Menú sujeto a cambios según la semana."
+    "cardapio_disclaimer": "*Menú sujeto a cambios según la semana.",
+    "obrigatorio": "Obligatorio"
   },
   "metodologia": {
     "label": "Metodología",

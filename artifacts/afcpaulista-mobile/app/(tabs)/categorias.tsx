@@ -52,13 +52,13 @@ const HOUSING_PACKAGES = [
     name: "Transporte",
     price: "R$ 279",
     color: "#aaaaaa",
-    features: "Transporte para jogos e treinos",
+    features: "Obrigatório - Transporte para jogos e treinos",
   },
   {
     name: "Fisiologista",
     price: "R$ 85",
     color: "#888888",
-    features: "Acompanhamento com fisiologista",
+    features: "Obrigatório - Acompanhamento com fisiologista",
   },
 ];
 
