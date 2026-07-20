@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useUser, useClerk } from '@clerk/react'
 import { useListTryouts, useListTryoutPaymentEvents, useUpdateTryoutPaymentStatus, ApiError } from '@workspace/api-client-react'
 import type { Tryout, TryoutPaymentEvent } from '@workspace/api-client-react'
-import { Lock, LogOut, RefreshCw, ExternalLink, Phone, Mail, Download, CheckCircle2, Undo2, ShieldX, MessageCircle, History } from 'lucide-react'
+import { Lock, LogOut, RefreshCw, ExternalLink, Phone, Mail, Download, CheckCircle2, Undo2, ShieldX, MessageCircle, History, Search, X } from 'lucide-react'
 import { basePath } from '../clerk'
 
 function formatBRL(valor: number): string {
@@ -54,6 +54,13 @@ function whatsappConfirmationUrl(t: Tryout): string | null {
     'Guarde o número da inscrição para qualquer contato com a equipe. Bola pra frente!',
   ].join('\n')
   return `https://wa.me/${numero}?text=${encodeURIComponent(message)}`
+}
+
+function normalize(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
 }
 
 function csvEscape(value: string): string {
@@ -209,6 +216,7 @@ export default function EquipeInscricoesPage() {
   const { signOut } = useClerk()
   const [categoria, setCategoria] = useState<string>('todas')
   const [historyId, setHistoryId] = useState<number | null>(null)
+  const [busca, setBusca] = useState('')
   const [mutationError, setMutationError] = useState<string | null>(null)
   const queryClient = useQueryClient()
 
@@ -258,10 +266,27 @@ export default function EquipeInscricoesPage() {
   })
 
   const rows = useMemo(() => {
-    const data = query.data ?? []
-    if (categoria === 'todas') return data
-    return data.filter((t) => t.categoria === categoria)
-  }, [query.data, categoria])
+    let data = query.data ?? []
+    if (categoria !== 'todas') {
+      data = data.filter((t) => t.categoria === categoria)
+    }
+    const termo = normalize(busca.trim())
+    if (termo) {
+      data = data.filter((t) => {
+        const campos = [
+          String(t.id),
+          `#${t.id}`,
+          `${t.nome} ${t.sobrenome}`,
+          t.email,
+          t.telefone,
+          t.nomeResponsavel ?? '',
+          t.telefoneResponsavel ?? '',
+        ]
+        return campos.some((c) => normalize(c).includes(termo))
+      })
+    }
+    return data
+  }, [query.data, categoria, busca])
 
   function handleSignOut() {
     void signOut({ redirectUrl: `${basePath}/equipe/inscricoes` || '/equipe/inscricoes' })
@@ -297,11 +322,32 @@ export default function EquipeInscricoesPage() {
           {query.data && (
             <p className="font-body text-sm text-white/50 mt-2">
               {rows.length} inscrição{rows.length === 1 ? '' : 'ões'}
-              {categoria !== 'todas' ? ` em ${categoria}` : ' no total'}
+              {categoria !== 'todas' ? ` em ${categoria}` : busca.trim() ? '' : ' no total'}
+              {busca.trim() ? ` para "${busca.trim()}"` : ''}
             </p>
           )}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="relative">
+            <Search className="w-4 h-4 text-white/40 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={busca}
+              onChange={(e) => setBusca(e.target.value)}
+              placeholder="Buscar por nome, e-mail, telefone ou nº"
+              className="w-64 bg-white/5 border border-white/10 rounded-lg pl-9 pr-8 py-2 font-body text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4A017]/60"
+            />
+            {busca && (
+              <button
+                onClick={() => setBusca('')}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors"
+                title="Limpar busca"
+                aria-label="Limpar busca"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
           <select
             value={categoria}
             onChange={(e) => setCategoria(e.target.value)}
@@ -362,7 +408,11 @@ export default function EquipeInscricoesPage() {
       )}
 
       {query.data && rows.length === 0 && (
-        <p className="font-body text-white/50 py-12 text-center">Nenhuma inscrição encontrada.</p>
+        <p className="font-body text-white/50 py-12 text-center">
+          {busca.trim()
+            ? `Nenhuma inscrição encontrada para "${busca.trim()}".`
+            : 'Nenhuma inscrição encontrada.'}
+        </p>
       )}
 
       {rows.length > 0 && (
