@@ -18,6 +18,7 @@ const GaleriaPage = lazy(() => import('./pages/GaleriaPage'))
 const ReviewsPage = lazy(() => import('./pages/ReviewsPage'))
 const PrivacidadePage = lazy(() => import('./pages/PrivacidadePage'))
 const ContatoPage = lazy(() => import('./pages/ContatoPage'))
+const EquipeInscricoesPage = lazy(() => import('./pages/EquipeInscricoesPage'))
 
 export default function App() {
   return (
@@ -39,6 +40,7 @@ export default function App() {
         <Route path="/reviews" element={<ReviewsPage />} />
         <Route path="/privacidade" element={<PrivacidadePage />} />
         <Route path="/contato" element={<ContatoPage />} />
+        <Route path="/equipe/inscricoes" element={<EquipeInscricoesPage />} />
       </Route>
     </Routes>
   )

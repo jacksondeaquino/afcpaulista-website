@@ -66,3 +66,8 @@ externalPort = 3002
 
 [nix]
 channel = "stable-25_05"
+
+[userenv]
+
+[userenv.development]
+STAFF_API_TOKEN = "dev-staff-token"

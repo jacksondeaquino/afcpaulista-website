@@ -1,0 +1,243 @@
+import { useEffect, useMemo, useState } from 'react'
+import { useListTryouts, ApiError } from '@workspace/api-client-react'
+import type { Tryout } from '@workspace/api-client-react'
+import { Lock, LogOut, RefreshCw, ExternalLink, Phone, Mail } from 'lucide-react'
+
+const TOKEN_KEY = 'afc_staff_token'
+
+function formatBRL(valor: number): string {
+  return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+}
+
+function formatDate(iso: string): string {
+  const d = new Date(iso)
+  return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+}
+
+function paymentStatus(t: Tryout): { label: string; className: string } {
+  if (t.paymentLink) {
+    return { label: 'Link gerado', className: 'bg-[#D4A017]/15 text-[#D4A017] border-[#D4A017]/30' }
+  }
+  return { label: 'Sem link', className: 'bg-white/5 text-white/50 border-white/10' }
+}
+
+function TokenGate({ onSubmit, error }: { onSubmit: (token: string) => void; error: string | null }) {
+  const [value, setValue] = useState('')
+  return (
+    <div className="max-w-md mx-auto px-6 py-24 text-center">
+      <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#D4A017]/10 border border-[#D4A017]/30 mb-6">
+        <Lock className="w-6 h-6 text-[#D4A017]" />
+      </div>
+      <h1 className="font-display text-3xl text-white uppercase mb-2">Área da Equipe</h1>
+      <p className="font-body text-sm text-white/50 mb-8">
+        Insira o token de acesso da equipe para ver as inscrições de avaliação.
+      </p>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          if (value.trim()) onSubmit(value.trim())
+        }}
+        className="space-y-4"
+      >
+        <input
+          type="password"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          placeholder="Token de acesso"
+          autoFocus
+          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 font-body text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4A017]/60"
+        />
+        {error && <p className="font-body text-sm text-red-400">{error}</p>}
+        <button
+          type="submit"
+          disabled={!value.trim()}
+          className="w-full bg-[#D4A017] text-black font-body font-semibold rounded-lg px-4 py-3 uppercase tracking-wider text-sm disabled:opacity-40 hover:bg-[#e0b02e] transition-colors"
+        >
+          Entrar
+        </button>
+      </form>
+    </div>
+  )
+}
+
+export default function EquipeInscricoesPage() {
+  const [token, setToken] = useState<string | null>(() => sessionStorage.getItem(TOKEN_KEY))
+  const [authError, setAuthError] = useState<string | null>(null)
+  const [categoria, setCategoria] = useState<string>('todas')
+
+  useEffect(() => {
+    document.title = 'Inscrições de Avaliação — Área da Equipe'
+  }, [])
+
+  const query = useListTryouts({
+    query: { queryKey: ['listTryouts', token], enabled: Boolean(token), retry: false },
+    request: token ? { headers: { Authorization: `Bearer ${token}` } } : undefined,
+  })
+
+  useEffect(() => {
+    if (query.error) {
+      if (query.error instanceof ApiError && query.error.status === 401) {
+        sessionStorage.removeItem(TOKEN_KEY)
+        setToken(null)
+        setAuthError('Token inválido. Tente novamente.')
+      }
+    }
+  }, [query.error])
+
+  const rows = useMemo(() => {
+    const data = query.data ?? []
+    if (categoria === 'todas') return data
+    return data.filter((t) => t.categoria === categoria)
+  }, [query.data, categoria])
+
+  if (!token) {
+    return (
+      <TokenGate
+        error={authError}
+        onSubmit={(value) => {
+          sessionStorage.setItem(TOKEN_KEY, value)
+          setAuthError(null)
+          setToken(value)
+        }}
+      />
+    )
+  }
+
+  return (
+    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <span className="font-body text-xs uppercase tracking-[0.2em] text-[#D4A017]">Área da Equipe</span>
+          <h1 className="font-display text-3xl sm:text-4xl text-white uppercase mt-2">
+            Inscrições de <span className="text-gold-gradient">Avaliação</span>
+          </h1>
+          {query.data && (
+            <p className="font-body text-sm text-white/50 mt-2">
+              {rows.length} inscrição{rows.length === 1 ? '' : 'ões'}
+              {categoria !== 'todas' ? ` em ${categoria}` : ' no total'}
+            </p>
+          )}
+        </div>
+        <div className="flex items-center gap-2">
+          <select
+            value={categoria}
+            onChange={(e) => setCategoria(e.target.value)}
+            className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 font-body text-sm text-white focus:outline-none focus:border-[#D4A017]/60 [&>option]:bg-[#111]"
+          >
+            <option value="todas">Todas as categorias</option>
+            <option value="Sub 15">Sub 15</option>
+            <option value="Sub 17">Sub 17</option>
+            <option value="Sub 20">Sub 20</option>
+          </select>
+          <button
+            onClick={() => query.refetch()}
+            className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-lg px-3 py-2 font-body text-sm text-white/70 hover:text-white hover:border-white/30 transition-colors"
+            title="Atualizar"
+          >
+            <RefreshCw className={`w-4 h-4 ${query.isFetching ? 'animate-spin' : ''}`} />
+            Atualizar
+          </button>
+          <button
+            onClick={() => {
+              sessionStorage.removeItem(TOKEN_KEY)
+              setToken(null)
+            }}
+            className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-lg px-3 py-2 font-body text-sm text-white/70 hover:text-white hover:border-white/30 transition-colors"
+            title="Sair"
+          >
+            <LogOut className="w-4 h-4" />
+            Sair
+          </button>
+        </div>
+      </div>
+
+      {query.isLoading && (
+        <p className="font-body text-white/50 py-12 text-center">Carregando inscrições…</p>
+      )}
+
+      {query.error && !(query.error instanceof ApiError && query.error.status === 401) && (
+        <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-4 font-body text-sm text-red-300">
+          Erro ao carregar inscrições: {query.error instanceof Error ? query.error.message : 'erro desconhecido'}
+        </div>
+      )}
+
+      {query.data && rows.length === 0 && (
+        <p className="font-body text-white/50 py-12 text-center">Nenhuma inscrição encontrada.</p>
+      )}
+
+      {rows.length > 0 && (
+        <div className="overflow-x-auto rounded-lg border border-white/10">
+          <table className="w-full text-left font-body text-sm">
+            <thead>
+              <tr className="bg-white/5 text-white/50 uppercase text-xs tracking-wider">
+                <th className="px-4 py-3 whitespace-nowrap">Nº</th>
+                <th className="px-4 py-3">Nome</th>
+                <th className="px-4 py-3 whitespace-nowrap">Categoria</th>
+                <th className="px-4 py-3 whitespace-nowrap">Valor</th>
+                <th className="px-4 py-3 whitespace-nowrap">Pagamento</th>
+                <th className="px-4 py-3">Contato</th>
+                <th className="px-4 py-3 whitespace-nowrap">Data</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/5">
+              {rows.map((t) => {
+                const status = paymentStatus(t)
+                return (
+                  <tr key={t.id} className="text-white/80 hover:bg-white/[0.03]">
+                    <td className="px-4 py-3 font-semibold text-[#D4A017] whitespace-nowrap">#{t.id}</td>
+                    <td className="px-4 py-3">
+                      <div className="text-white">{t.nome} {t.sobrenome}</div>
+                      <div className="text-xs text-white/40">{t.cidade} · {t.posicao}</div>
+                      {t.nomeResponsavel && (
+                        <div className="text-xs text-white/40">
+                          Resp.: {t.nomeResponsavel}
+                          {t.telefoneResponsavel ? ` (${t.telefoneResponsavel})` : ''}
+                        </div>
+                      )}
+                    </td>
+                    <td className="px-4 py-3 whitespace-nowrap">{t.categoria}</td>
+                    <td className="px-4 py-3 whitespace-nowrap">
+                      {formatBRL(t.valor)}
+                      {t.moradorBJ && <div className="text-xs text-white/40">Morador BJ</div>}
+                    </td>
+                    <td className="px-4 py-3 whitespace-nowrap">
+                      <span className={`inline-block px-2 py-1 rounded border text-xs ${status.className}`}>
+                        {status.label}
+                      </span>
+                      {t.paymentLink && (
+                        <a
+                          href={t.paymentLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="ml-2 inline-flex items-center gap-1 text-xs text-[#D4A017] hover:underline align-middle"
+                        >
+                          Link <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                    </td>
+                    <td className="px-4 py-3">
+                      <a
+                        href={`tel:${t.telefone}`}
+                        className="flex items-center gap-1.5 text-white/70 hover:text-white whitespace-nowrap"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-[#D4A017]" /> {t.telefone}
+                      </a>
+                      <a
+                        href={`mailto:${t.email}`}
+                        className="flex items-center gap-1.5 text-white/70 hover:text-white mt-1"
+                      >
+                        <Mail className="w-3.5 h-3.5 text-[#D4A017]" />
+                        <span className="break-all">{t.email}</span>
+                      </a>
+                    </td>
+                    <td className="px-4 py-3 whitespace-nowrap text-white/60">{formatDate(t.createdAt)}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  )
+}

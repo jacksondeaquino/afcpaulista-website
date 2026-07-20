@@ -30,7 +30,7 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Staff panel at `/equipe/inscricoes` (website) lists tryout registrations; gated by a token checked against `STAFF_API_TOKEN` (Bearer auth on `GET /api/tryouts`). Dev token is set as a development-only env var; production token must be configured before launch.
 
 ## User preferences
 
